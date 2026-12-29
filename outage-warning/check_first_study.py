@@ -6,3 +6,4 @@ mine={str(d):v for d,v in db.execute("""WITH x AS (SELECT DISTINCT * FROM read_p
 n=bad=0
 for r in csv.DictReader(open('fonte/results/test_2026_daily_predictions.csv')):
     a=float(r['core5_chi_total']); b=mine.get(r['date'],0); n+=1; bad+=abs(a-b)>1
+print(n,'dias; diferentes:',bad)
