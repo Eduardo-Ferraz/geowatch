@@ -12,7 +12,6 @@ CAPITALS = {"AC": "RIO BRANCO", "AL": "MACEIO", "AP": "MACAPA", "AM": "MANAUS", 
             "RN": "NATAL", "RS": "PORTO ALEGRE", "RO": "PORTO VELHO", "RR": "BOA VISTA", "SC": "FLORIANOPOLIS", "SP": "SAO PAULO",
             "SE": "ARACAJU", "TO": "PALMAS"}
 YEARS = range(2012, 2026)
-RENAMED = {"A521", "A621"}  # Pampulha and Vila Militar: older files give the neighborhood without the city
 WEST = {"AC": 5, "AM": 4, "MT": 4, "MS": 4, "RO": 4, "RR": 4}  # hours behind UTC, 3 in the other states
 plain = lambda s: unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode().upper()
 
@@ -35,13 +34,16 @@ def highs(data, state):
 
 if __name__ == "__main__":
     os.makedirs("capitals", exist_ok=True)
-    for year in YEARS:
+    # Older files give some stations only the name of the neighborhood. Newest first, so a station is then known by its code
+    known = {name[5:-4] for name in os.listdir("capitals") if name.endswith(".csv")}
+    for year in reversed(YEARS):
         if os.path.exists(f"capitals/{year}.all"):
             continue
         archive = zipfile.ZipFile(io.BufferedReader(Remote(INMET.format(year)), 1 << 18))
         for name in archive.namelist():
             found = re.search(r"INMET_\w+?_([A-Z]{2})_([A-Z]\d{3})_(.+?)_\d\d-\d\d-\d{4}", plain(name))
-            if found and found[1] in CAPITALS and (found[3].strip().startswith(CAPITALS[found[1]]) or found[2] in RENAMED):
+            if found and found[1] in CAPITALS and (found[3].strip().startswith(CAPITALS[found[1]]) or f"{found[1]}_{found[2]}" in known):
+                known.add(f"{found[1]}_{found[2]}")
                 if os.path.exists(f"capitals/{year}_{found[1]}_{found[2]}.csv"):
                     continue
                 with open(f"capitals/{year}_{found[1]}_{found[2]}.csv", "wb") as out:

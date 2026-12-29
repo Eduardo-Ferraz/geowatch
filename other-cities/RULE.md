@@ -40,4 +40,4 @@ One station is not the city. Air pollution, humidity and warm nights are not tes
 
 ## Changes after publishing
 
-- December 29, 2026, 12:30, Brasília time. No temperature had been compared and no death record opened. The first reading looked for stations by the name of the city. Older INMET files call the Pampulha station, in Belo Horizonte, only by its neighborhood, so it would have been left out of those years. It is now also found by its code.
+- December 29, 2026, before any temperature was compared and before any death record of these cities was opened. The first reading looked for stations by the name of the city. Older INMET files give some stations only the name of the neighborhood, such as Pampulha, in Belo Horizonte, so those years would have been left out. A station found once by name is now followed by its code in every year.
