@@ -37,3 +37,7 @@ If a capital has more than one station, use the one with the most valid days. Th
 ## Known limits
 
 One station is not the city. Air pollution, humidity and warm nights are not tested. Same sources and same family of AI model as the Rio counts.
+
+## Changes after publishing
+
+- December 29, 2026, 12:30, Brasília time. No temperature had been compared and no death record opened. The first reading looked for stations by the name of the city. Older INMET files call the Pampulha station, in Belo Horizonte, only by its neighborhood, so it would have been left out of those years. It is now also found by its code.

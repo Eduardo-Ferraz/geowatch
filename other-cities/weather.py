@@ -12,6 +12,7 @@ CAPITALS = {"AC": "RIO BRANCO", "AL": "MACEIO", "AP": "MACAPA", "AM": "MANAUS", 
             "RN": "NATAL", "RS": "PORTO ALEGRE", "RO": "PORTO VELHO", "RR": "BOA VISTA", "SC": "FLORIANOPOLIS", "SP": "SAO PAULO",
             "SE": "ARACAJU", "TO": "PALMAS"}
 YEARS = range(2012, 2026)
+RENAMED = {"A521", "A621"}  # Pampulha and Vila Militar: older files give the neighborhood without the city
 WEST = {"AC": 5, "AM": 4, "MT": 4, "MS": 4, "RO": 4, "RR": 4}  # hours behind UTC, 3 in the other states
 plain = lambda s: unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode().upper()
 
@@ -35,14 +36,16 @@ def highs(data, state):
 if __name__ == "__main__":
     os.makedirs("capitals", exist_ok=True)
     for year in YEARS:
-        if os.path.exists(f"capitals/{year}.done"):
+        if os.path.exists(f"capitals/{year}.all"):
             continue
         archive = zipfile.ZipFile(io.BufferedReader(Remote(INMET.format(year)), 1 << 18))
         for name in archive.namelist():
             found = re.search(r"INMET_\w+?_([A-Z]{2})_([A-Z]\d{3})_(.+?)_\d\d-\d\d-\d{4}", plain(name))
-            if found and found[1] in CAPITALS and found[3].strip().startswith(CAPITALS[found[1]]):
+            if found and found[1] in CAPITALS and (found[3].strip().startswith(CAPITALS[found[1]]) or found[2] in RENAMED):
+                if os.path.exists(f"capitals/{year}_{found[1]}_{found[2]}.csv"):
+                    continue
                 with open(f"capitals/{year}_{found[1]}_{found[2]}.csv", "wb") as out:
                     out.write(archive.read(name))
                 print(year, found[1], found[2], found[3], flush=True)
-        open(f"capitals/{year}.done", "w").close()
+        open(f"capitals/{year}.all", "w").close()
     print("ALL READ")
