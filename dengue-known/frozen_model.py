@@ -25,11 +25,15 @@ if __name__ == "__main__":
     cities = {name: Cases(rows[code]) for code, name in CITIES.items()}
     miss = {name: [[[], []] for _ in VERSIONS] for name in cities}
     said = [[0, 0] for _ in VERSIONS]
+    later = {name: [[], [], [], []] for name in cities}  # explored after the results, on the reviewer's suggestion
     rises = 0
     for year in range(2022, 2026):
         # fit() itself leaves out the last 12 weeks of the history it gets
         history = {name: [{"start": sunday(w).isoformat(), "cases": c.final[w]} for w in range(week(date(year, 1, 1)))] for name, c in cities.items()}
         codes, weights = pr.fit(history)
+        pr.AHEAD = 5  # the same model without the newest week, so five weeks ahead of the last one it sees
+        weights_skip = pr.fit(history)[1]
+        pr.AHEAD = 4
         for name, c in cities.items():
             for target in range(FIRST, LAST + 1):
                 if sunday(target).year != year:
@@ -44,6 +48,13 @@ if __name__ == "__main__":
                         miss[name][v][m].append(abs(math.log1p(max(forecast, 0)) - math.log1p(true)))
                     if guess >= 50 and guess >= 2 * latest[0]:
                         said[v][not rose] += 1
+                pr.AHEAD = 5
+                seen = [c.corrected(k + 1, at) for k in range(4)]
+                skip = math.expm1(sum(w * x for w, x in zip(weights_skip, pr.describe(name, codes, seen, sunday(at - 1).isoformat()))))
+                full = math.expm1(sum(w * x for w, x in zip(weights_skip, pr.describe(name, codes, [c.final[at - 1 - k] for k in range(4)], sunday(at - 1).isoformat()))))
+                pr.AHEAD = 4
+                for k, forecast in enumerate((skip, seen[0], full, c.final[at - 1])):
+                    later[name][k].append(abs(math.log1p(max(forecast, 0)) - math.log1p(true)))
     print("TEST 4. The model of pull request 65, four weeks ahead. Average distance between logarithms: model / same as this week")
     print("  city | weeks |", " | ".join(VERSIONS))
     mean = {name: [[statistics.mean(x) for x in v] for v in m] for name, m in miss.items()}
@@ -54,3 +65,10 @@ if __name__ == "__main__":
     print(f"  weeks when cases at least doubled in four weeks, to 50 or more: {rises}")
     for v, (right, wrong) in enumerate(said):
         print(f"    {VERSIONS[v]}: the model said so and was right {right} times, wrong {wrong}")
+    print("\nEXPLORED AFTER THE RESULTS, not part of the rule. The newest week left out, same target week")
+    print("  city | model with the newest week, corrected | model without it, corrected | last week's corrected count | model without it, final numbers")
+    rest = {name: [statistics.mean(x) for x in v] for name, v in later.items()}
+    for name, m in rest.items():
+        print(f"  {name} | {mean[name][2][0]:.3f} | {m[0]:.3f} | {m[1]:.3f} | {m[2]:.3f}")
+    print(f"  all six | {statistics.mean(m[2][0] for m in mean.values()):.3f} |", " | ".join(f"{statistics.mean(m[k] for m in rest.values()):.3f}" for k in (0, 1, 2)))
+    print(f"  weeks with nothing typed at the end of the week:", ", ".join(f"{name} {sum(c.known(w, w) == 0 for w in range(FIRST - AHEAD, LAST - AHEAD + 1))}" for name, c in cities.items()))

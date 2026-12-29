@@ -12,3 +12,14 @@ TEST 4. The model of pull request 65, four weeks ahead. Average distance between
     final numbers: the model said so and was right 18 times, wrong 23
     typed by then: the model said so and was right 35 times, wrong 25
     corrected: the model said so and was right 14 times, wrong 22
+
+EXPLORED AFTER THE RESULTS, not part of the rule. The newest week left out, same target week
+  city | model with the newest week, corrected | model without it, corrected | last week's corrected count | model without it, final numbers
+  Rio de Janeiro | 0.472 | 0.433 | 0.584 | 0.434
+  São Paulo | 0.599 | 0.516 | 0.836 | 0.462
+  Belo Horizonte | 1.231 | 0.741 | 1.063 | 0.556
+  Brasília | 0.415 | 0.467 | 0.525 | 0.474
+  Fortaleza | 1.128 | 0.641 | 0.721 | 0.493
+  Manaus | 0.837 | 0.540 | 0.619 | 0.499
+  all six | 0.780 | 0.557 | 0.725 | 0.486
+  weeks with nothing typed at the end of the week: Rio de Janeiro 4, São Paulo 2, Belo Horizonte 64, Brasília 0, Fortaleza 52, Manaus 36
