@@ -1,0 +1,35 @@
+name: Fork tests
+on:
+  push:
+    branches: ["ci/**"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/p"
+          "$RUNNER_TEMP/p/bin/python" -m pip install -q --only-binary=:all: osmium==4.4.0 openpyxl==3.1.5
+          "$RUNNER_TEMP/p/bin/python" -m unittest discover -s scripts -p 'test_*.py'
+      - name: Community check
+        run: |
+          python3 -m venv "$RUNNER_TEMP/c"
+          "$RUNNER_TEMP/c/bin/python" -m pip install -q --only-binary=:all: --disable-pip-version-check lingua-language-detector==2.0.2
+          git remote add upstream https://github.com/Tokens4Humanity/geowatch.git
+          git fetch -q upstream main
+          if ! "$RUNNER_TEMP/c/bin/python" -I .github/community.py "$(git merge-base upstream/main HEAD)" > "$RUNNER_TEMP/out" 2>&1; then
+            sed 's/^/::error::/' "$RUNNER_TEMP/out"
+            exit 1
+          fi
