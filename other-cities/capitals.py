@@ -67,8 +67,8 @@ def deaths(state, which="true"):
 
 
 class City:
-    def __init__(self, heat, dead, hot=None, skip=lambda d: False):
-        self.dead = dead
+    def __init__(self, heat, dead, hot=None, skip=lambda d: False, reach=28):
+        self.dead, self.reach = dead, reach
         self.heat = {d: t for d, t in heat.items() if d in dead and not skip(d)}
         self.hot = hot or sorted(self.heat.values(), reverse=True)[round(0.03 * len(self.heat)) - 1]
         peaks = sorted(d for d, t in self.heat.items() if t >= self.hot)
@@ -83,10 +83,11 @@ class City:
             if pair:
                 self.waves[-1].append((d, pair))
         self.waves = [w for w in self.waves if w]
+        self.all = sum(not pandemic(d) for d in peaks)
 
     def usual(self, day):
         if day not in self.memory:
-            around = [self.dead[day + k * DAY] for k in range(-28, 29) if k and day + k * DAY in self.calm]
+            around = [self.dead[day + k * DAY] for k in range(-self.reach, self.reach + 1) if k and day + k * DAY in self.calm]
             self.memory[day] = mean(around) if len(around) >= 20 else None
         return self.memory[day]
 
@@ -118,7 +119,7 @@ def report(title, cities, draws=2000, quiet=False):
     for state, city in cities.items():
         found = sorted(percent(city.drawn(draw)) for _ in range(draws))
         pairs = city.pairs()
-        line = (f"  {CAPITALS[state]}: {city.hot:.1f} °C or more, {len(pairs)} hot days in {len(city.waves)} waves, {percent(pairs):+.1f}% "
+        line = (f"  {CAPITALS[state]}: {city.hot:.1f} °C or more, {len(pairs)} of {city.all} hot days in {len(city.waves)} waves, {percent(pairs):+.1f}% "
                 f"(95% range {found[draws // 40]:+.1f} to {found[-draws // 40 - 1]:+.1f}), {mean(e for _, e in pairs) / 2:.0f} deaths on a usual day")
         if quiet:
             middle, low, high = city.quiet(draw)
@@ -150,6 +151,7 @@ if __name__ == "__main__":
     dead = {s: deaths(s) for s in others}
     report("MAIN TEST. The hottest 3% of the days of each city", {s: City(t, dead[s]) for s, t in others.items()}, quiet=True)
     report("Second test. 38 °C or more", {s: City(t, dead[s], 38) for s, t in others.items()})
+    report("Added later, see RULE.md. The hottest 3%, usual days from 60 days each side", {s: City(t, dead[s], reach=60) for s, t in others.items()}, quiet=True)
     report("The hottest 3%, without November 2023", {s: City(t, dead[s], skip=november) for s, t in others.items()})
     report("The hottest 3%, aged 65 or more", {s: City(t, deaths(s, OLD)) for s, t in others.items()})
     report("For comparison: Rio de Janeiro, the hottest 3%", {"RJ": City(heat["RJ", "A621"], deaths("RJ"))}, quiet=True)
