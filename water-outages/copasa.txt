@@ -1,0 +1,4 @@
+50 notices on the first page. City, cause, start and expected end, with the hour, read in 50. Neighborhoods or places named in 28. 37 cities
+Causes: {'manutenção emergencial': 33, 'falta de energia por parte da concessionária': 10, 'falta de energia programada pela concessionária': 7}
+Labels, first and last: 30/12 - MONJOLOS - Situação do Abastecimento ... 28/12 - FERNANDES TOURINHO - Situação do Abastecimento
+Not read: none
