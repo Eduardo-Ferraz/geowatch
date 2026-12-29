@@ -41,3 +41,24 @@ If more than half of the chosen pairs lose the lead in 2025, a gap of this size 
 ## Changes after publishing
 
 December 29, 2026, after the first result. The INSE of a city covers the pupils of 5th and of 9th grade. Santo André and São Bernardo have city schools only up to 5th grade, and most of the peers go up to 9th. So a check was added: peers with fewer than 5% of the pupils in 6th to 9th grade (IBGE, 2023), and pairs with similar shares. **It changes the reading of question 1**: with all peers, São Bernardo looked clearly above and Santo André in the middle. With similar networks, both are closer to the middle, one on each side. Both results are in the output, and the text must lead with the second.
+
+## Question 3, added later: do the clues of the request hold in other pairs?
+
+December 29, 2026, before the four files below were opened. The request found that São Bernardo has more stable teachers, more preschool hours and more class hours, and that Santo André has more teachers with the right degree. It calls these "clues where to look next". The 299 pairs of question 2 are already chosen, so the clues can be tested on them.
+
+**Data.** The city files of INEP that the request uses: teacher stability 2023 (IRD), hours of class per day 2024 (HAD), degree fit 2023 (AFD), pupils per class 2024 (ATU). Municipal network, all locations.
+
+**Four clues**, each as in the request:
+
+1. teacher stability: share of schools in the two highest groups;
+2. preschool hours per day;
+3. hours per day in 1st to 5th grade;
+4. degree fit: share of teachers of 1st to 5th grade in group 1.
+
+Pupils per class is reported too, but it is not one of the clues, because the request does not present it as one.
+
+**Measure.** In each pair, does the city with the better grades have the higher value? Ties are left out. Pairs of one region share cities, so each immediate region counts once, with the mean of its pairs. The interval comes from drawing the regions again, 10,000 times. Four clues are tested, so the interval is 98.75%, not 95%.
+
+**A clue holds** if the interval is all above 50%, both in the 299 pairs and in the pairs with similar networks (question 2, check added after). If it holds in only one, the text says "not clear". The pair of the request is left out, because the clues came from it.
+
+**What it cannot say.** A clue that holds is still not a cause. Cities with more money or better management may have all of them at once.
