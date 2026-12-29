@@ -36,3 +36,8 @@ A slot is one clinic, one professional, one day and one time. If any booking of 
 ## Known limits
 
 The app books nurses and dental teams, not doctors. The files do not say when the booking was made, so the days of waiting cannot be measured. A professional whose patient does not come may already see someone from the waiting room, and then the slot is not really lost. That must be checked before any trial. Extra bookings can make people who do come wait longer.
+
+## Changes after publishing
+
+- December 29, 2026, before any slot was counted and before the simulation. The name of a file does not say which months it has: the one of December 2025 has June to August 2025. So the months are now June 2025 to November 2026, from seven files, each month taken from one file only. January 2026 is in none of the files of bookings that were opened, and is left out. Each month is tested with the three months before it that exist, so the tested months are September 2025 to November 2026. What had been seen by then: the totals of each status by month, which hardly change.
+- Some rows of cancelled bookings are repeated in full. This does not change the result, because a slot is counted once.
