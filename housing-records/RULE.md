@@ -40,3 +40,11 @@ End of works is not the handover of keys, which may come later.
 - The result for FAR is also computed as if every completed project without a date had been the slowest.
 
 Source: https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/bases-de-dados-do-programa-minha-casa-minha-vida
+
+## Corrections after an independent review
+
+- **The end-of-works date is not reliable for each project.** The review compared six projects with news reports, not a random sample. In two, the date in the file falls after the last keys: Paranoá Parque (keys July 2016, file July 2018) and Portal das Laranjeiras (keys August 2021, file July 2022).
+- The time table uses projects signed up to 2018. That cut was made after the rule. With all years the middle is 28 months, not 26.
+- The contracted value may include later supplements (dictionary). Corrected with a building cost index instead of general inflation, the middle is R$ 142,000 per home, not R$ 123,000.
+- Prices are capped by the program, so the cost comparison between large and small projects cannot test a gain from volume.
+- 1,499 of the 3,574 projects share city, builder and signing day with another. checks.py joins them.

@@ -1,0 +1,12 @@
+4,755 projects, 1,517,318 homes contracted, 1,311,409 delivered
+Ended within 18 months: signed up to 2018 17%, signed in 2024 1%, all years 15%
+Ended within 24 months: signed up to 2018 42%, signed in 2024 4%, all years 36%
+Ended within 26 months: signed up to 2018 49%, signed in 2024 5%, all years 43%
+Ended within 28 months: signed up to 2018 55%, signed in 2024 5%, all years 49%
+Unfinished projects with an end date: 0 | dates on the first of a month: 99.5%
+If cancelled projects had never ended: middle 26 months
+Contracted value per home, general inflation, IPCA, 202611: 109/123/137 thousand reais
+Contracted value per home, building cost, INCC, 202611: 129/142/160 thousand reais
+Larger against smaller, same city and year, months: 163 groups, middle difference +0.4 (+0.0 to +1.5)
+Larger against smaller, same city and year, cost %: 167 groups, middle difference +0.0 (+0.0 to +0.0)
+Projects of one builder signed on the same day in the same city, joined: 3,574 projects make 2,633 orders; same state and year, months: 80 groups, middle difference +3.5 (+2.8 to +4.7)
