@@ -32,3 +32,11 @@ The file has a column that the dictionary does not list: `dt_termino_obra`, end 
 - Question 4 becomes: in the same groups, do large projects take longer? Measured on projects signed up to 2018, with "not yet" counted as longer than any finished one.
 
 End of works is not the handover of keys, which may come later.
+
+## Added after the first run
+
+- 3,289 rows repeat another row entirely. They are removed.
+- Only the type FAR is used for conclusions: one row for each code, and 95% of its completed projects have a date of end of works. The rural type and the public offer have many without a date. This was decided after seeing the numbers of all types, which are still in the output.
+- The result for FAR is also computed as if every completed project without a date had been the slowest.
+
+Source: https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida/bases-de-dados-do-programa-minha-casa-minha-vida

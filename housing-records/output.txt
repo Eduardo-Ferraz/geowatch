@@ -1,0 +1,125 @@
+Rows: 27,474; rows that repeat another one entirely, removed: 3,289
+24,185 projects, date of the file 2026-10-31, prices of 202611. Repeated operation codes: 4665
+Type: [('Rural', 9835), ('FAR', 4755), ('Oferta Publica', 4399), ('FNHIS Sub 50', 3157), ('Entidades', 891), ('RURAL', 890), ('FAR - Compra Assistida', 222), ('FNHIS Calamidade RS', 36)]
+Status: [('Concluído', 15777), ('Não Concluído', 7971), ('Distratado/Cancelado', 437)]
+Left out: {} | no usable cost: 39
+
+0. THE COLUMN dt_termino_obra
+  Concluído: 15,777, with a date 13,982; before signing 2, after the file 0, on the first of a month 84%
+  Distratado/Cancelado: 437, with a date 56; before signing 0, after the file 0, on the first of a month 11%
+  Não Concluído: 7,971, with a date 1,396; before signing 0, after the file 0, on the first of a month 3%
+  completed, Entidades: 380, with a usable date 302
+  completed, FAR: 3,704, with a usable date 3,531
+  completed, FAR - Compra Assistida: 222, with a usable date 0
+  completed, FNHIS Calamidade RS: 0, with a usable date 0
+  completed, FNHIS Sub 50: 4, with a usable date 0
+  completed, Oferta Publica: 2,546, with a usable date 2,350
+  completed, RURAL: 28, with a usable date 28
+  completed, Rural: 8,893, with a usable date 7,769
+
+1. HOMES BY YEAR OF SIGNING
+  2007: 6 projects, 1,164 homes: delivered 100%, cancelled 0%, not delivered 0%
+  2008: 9 projects, 2,361 homes: delivered 100%, cancelled 0%, not delivered 0%
+  2009: 460 projects, 143,828 homes: delivered 100%, cancelled 0%, not delivered 0%
+  2010: 2,922 projects, 323,393 homes: delivered 93%, cancelled 3%, not delivered 4%
+  2011: 1,159 projects, 106,424 homes: delivered 97%, cancelled 1%, not delivered 2%
+  2012: 3,376 projects, 374,395 homes: delivered 94%, cancelled 2%, not delivered 4%
+  2013: 5,096 projects, 504,744 homes: delivered 89%, cancelled 3%, not delivered 8%
+  2014: 1,929 projects, 178,339 homes: delivered 91%, cancelled 2%, not delivered 7%
+  2015: 606 projects, 19,911 homes: delivered 77%, cancelled 2%, not delivered 22%
+  2016: 963 projects, 37,304 homes: delivered 86%, cancelled 1%, not delivered 13%
+  2017: 107 projects, 22,616 homes: delivered 96%, cancelled 2%, not delivered 1%
+  2018: 1,237 projects, 100,508 homes: delivered 91%, cancelled 5%, not delivered 5%
+  2019: 3 projects, 1,500 homes: delivered 100%, cancelled 0%, not delivered 0%
+  2024: 1,158 projects, 117,342 homes: delivered 3%, cancelled 8%, not delivered 89%
+  2025: 3,675 projects, 154,946 homes: delivered 7%, cancelled 3%, not delivered 90%
+  2026: 1,479 projects, 56,841 homes: delivered 8%, cancelled 0%, not delivered 92%
+
+2. MONTHS FROM SIGNING TO THE END OF WORKS (first quarter/middle/third quarter), 21,951 projects, 13,980 finished
+  all: 16/27/64
+  type Entidades: 28/59/not reached (809 projects)
+  type FAR: 21/28/41 (4,437 projects)
+  type FNHIS Calamidade RS: not reached/not reached/not reached (36 projects)
+  type FNHIS Sub 50: not reached/not reached/not reached (3,153 projects)
+  type Oferta Publica: 25/70/not reached (3,957 projects)
+  type RURAL: not reached/not reached/not reached (890 projects)
+  type Rural: 12/18/29 (8,669 projects)
+  region Centro-Oeste: 21/35/66 (1,567 projects)
+  region Nordeste: 22/39/120 (8,411 projects)
+  region Norte: 22/44/not reached (2,275 projects)
+  region Sudeste: 16/24/38 (4,233 projects)
+  region Sul: 11/16/26 (5,465 projects)
+  signed 2007-2009: 18/23/27 (475 projects)
+  signed 2010-2012: 14/22/49 (7,009 projects)
+  signed 2013-2015: 15/27/66 (6,514 projects)
+  signed 2016-2018: 17/25/44 (1,949 projects)
+  signed 2022-2024: not reached/not reached/not reached (1,096 projects)
+  signed 2025-2027: not reached/not reached/not reached (4,905 projects)
+  homes 1-50: 15/25/68 (17,013 projects)
+  homes 151-300: 23/31/53 (1,800 projects)
+  homes 301-500: 21/27/40 (1,130 projects)
+  homes 51-150: 20/30/82 (1,645 projects)
+  homes more than 500: 25/33/50 (363 projects)
+
+3. COST PER HOME, completed projects, thousand reais of the last month
+  Entidades, all: 87/101/119 (380 projects)
+  Entidades, Centro-Oeste: 74/96/106 (93 projects)
+  Entidades, Nordeste: 97/111/121 (60 projects)
+  Entidades, Sudeste: 96/115/149 (73 projects)
+  Entidades, Sul: 84/96/109 (132 projects)
+  FAR, all: 109/123/137 (3,704 projects)
+  FAR, Centro-Oeste: 106/117/130 (300 projects)
+  FAR, Nordeste: 103/117/128 (1,220 projects)
+  FAR, Norte: 108/121/130 (300 projects)
+  FAR, Sudeste: 119/135/156 (1,336 projects)
+  FAR, Sul: 111/117/128 (548 projects)
+  FAR - Compra Assistida, all: 205/205/210 (222 projects)
+  FAR - Compra Assistida, Sul: 205/205/210 (222 projects)
+  Oferta Publica, all: 32/55/55 (2,546 projects)
+  Oferta Publica, Centro-Oeste: 32/55/55 (266 projects)
+  Oferta Publica, Nordeste: 32/55/55 (1,387 projects)
+  Oferta Publica, Norte: 35/42/55 (144 projects)
+  Oferta Publica, Sudeste: 35/55/56 (435 projects)
+  Oferta Publica, Sul: 32/55/56 (314 projects)
+  Rural, all: 54/58/63 (8,893 projects)
+  Rural, Centro-Oeste: 54/57/63 (423 projects)
+  Rural, Nordeste: 55/57/61 (2,249 projects)
+  Rural, Norte: 56/60/64 (708 projects)
+  Rural, Sudeste: 56/59/62 (1,101 projects)
+  Rural, Sul: 49/58/66 (4,412 projects)
+
+4. LARGE AGAINST SMALL PROJECTS, same type, state and year of signing
+  cost per home, %, all: 268 groups, 13,509 projects, middle size 50 against 30 homes; middle difference +0.1 (+0.0 to +0.5); lower in 28% of the groups
+  cost per home, %, Entidades: 7 groups, 88 projects, middle size 100 against 18 homes; middle difference +42.8 (+1.8 to +74.9); lower in 14% of the groups
+  cost per home, %, FAR: 95 groups, 3,279 projects, middle size 450 against 184 homes; middle difference +1.4 (+0.4 to +3.5); lower in 28% of the groups
+  cost per home, %, Oferta Publica: 34 groups, 1,532 projects, middle size 50 against 30 homes; middle difference +0.0 (+0.0 to +21.4); lower in 3% of the groups
+  cost per home, %, Rural: 129 groups, 8,370 projects, middle size 40 against 14 homes; middle difference +0.0 (+0.0 to +0.2); lower in 35% of the groups
+  months to the end of works, all: 281 groups, 14,123 projects, middle size 50 against 34 homes; middle difference +1.8 (+1.1 to +2.6); lower in 29% of the groups
+  months to the end of works, Entidades: 14 groups, 172 projects, middle size 163 against 34 homes; middle difference +34.6 (+0.0 to +78.1); lower in 14% of the groups
+  months to the end of works, FAR: 93 groups, 3,167 projects, middle size 436 against 180 homes; middle difference +2.7 (+1.5 to +3.7); lower in 29% of the groups
+  months to the end of works, Oferta Publica: 51 groups, 3,306 projects, middle size 50 against 33 homes; middle difference +0.0 (+0.0 to +451.7); lower in 14% of the groups
+  months to the end of works, Rural: 123 groups, 7,478 projects, middle size 41 against 16 homes; middle difference +1.1 (+0.5 to +2.1); lower in 37% of the groups
+
+5. ONLY FAR, chosen after the check of the columns: one row for each code, and 95% of the completed projects with a date
+  4,755 projects, 1,517,318 homes; completed 3,704, of them without a date 173; cancelled 145
+  signed up to 2018, 3,574 projects: 20/26/38 months (26 to 27 for the middle); finished in 12 months 3%, 18 17%, 24 42%, 36 72%, 60 89%, 96 95%
+  the same if every completed project without a date had been the slowest: 20/27/42
+  region Centro-Oeste: 21/28/40 months, 292 projects
+  region Nordeste: 21/28/46 months, 1,154 projects
+  region Norte: 22/28/45 months, 289 projects
+  region Sudeste: 20/26/36 months, 1,311 projects
+  region Sul: 17/22/31 months, 528 projects
+  year 2009: 18/23/27 months, 450 projects
+  year 2010: 19/25/40 months, 809 projects
+  year 2011: 20/25/35 months, 194 projects
+  year 2012: 20/26/36 months, 724 projects
+  year 2013: 23/33/49 months, 713 projects
+  year 2014: 25/32/44 months, 248 projects
+  year 2017: 19/25/33 months, 87 projects
+  year 2018: 19/26/34 months, 320 projects
+  homes a 1-150: 17/22/31 months, 896 projects
+  homes b 151-300: 21/27/42 months, 1,226 projects
+  homes c 301-500: 21/27/38 months, 1,103 projects
+  homes d more than 500: 25/33/48 months, 349 projects
+  signed in 2024, 600 projects: finished in 12 months 0%, 18 1%, 22 3%
+  finished in less than 6 months: 7
