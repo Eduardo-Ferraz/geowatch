@@ -11,3 +11,7 @@ Written on 29 December 2026, before I opened any of this data. What I already kn
 **3. How much would it be worth?** If the visits with more than 30 days were missed as often as those with up to 30 days in the same group, how many more would be attended in a year? I compare that with the people still waiting in the same specialty. This is a ceiling, not a forecast: the wait may not be the cause.
 
 **What would change the conclusion:** the difference going away inside the groups, or most of it coming from one unit or specialty.
+
+---
+
+**Not run (29 December 2026).** The portal's [robots.txt](https://dadosabertos.poa.br/robots.txt) asks automated readers to stay out of `/api/`, where totals can be requested, and the files hold one row for each person's request. No query was sent and no file was downloaded. The rule stays here for whoever already has the totals.
