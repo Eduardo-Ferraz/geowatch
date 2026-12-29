@@ -49,3 +49,11 @@ Where the prices of the request fall among purchases of simvastatin 20 mg in thi
 ## Known limits
 
 Buyers enter their own purchases, with typing mistakes, and not every city takes part. Two purchases with the same code may differ in brand, packaging, delivery and deadline. The day in the database is used as the day it became public.
+
+## Changes after publishing
+
+December 29, 2026, before any price was compared. The columns, the dates and the names of the units of the six files were looked at, and they are not all alike:
+
+- In the file of 2021, every day of purchase and of entry ends in "20", as in `25/01/20`. The year is cut: "2021" lost its last two digits. The year of the purchase is taken from the column of the year. The day of entry is taken as the first day with that date on or after the purchase, so an entry made more than a year later would look earlier than it was.
+- Some purchases of 2023 and 2024 have no day of entry. They count as what others paid at the time, and never as an earlier purchase that a city could have seen.
+- "COMPRIMIDO - GENÉRICO" and "COMPRIMIDO" are the same unit. Medicine codes with "BR0" in front and without it are the same code.
