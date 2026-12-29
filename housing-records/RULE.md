@@ -1,0 +1,24 @@
+# What can Brazil's public housing records say about time and cost?
+
+Written on December 29, 2026, for [Tokens4Humanity discussion 20](https://github.com/orgs/Tokens4Humanity/discussions/20), by Luis-Palladio. It asks for completed homes with verifiable records, the days from order to handover, the cost per usable square meter, and whether savings hold as volume grows. Published before the data file was opened. What I had read: the data dictionary (version 2.4, October 2025) and the page that lists the files.
+
+## Source
+
+Ministry of Cities, Minha Casa Minha Vida, subsidized projects ("MCMV - Subsidiado, Empreendimentos"), file of November 27, 2026. One row for each project: signing date, type of program, status, homes contracted and delivered, value contracted.
+
+**The dictionary has no handover date and no floor area.** So neither of the two main measures of the discussion can be computed from it. This check measures what it can say.
+
+The other file of the program (loans to buyers) is not opened: it has birth dates, sex and income of people.
+
+## Questions
+
+1. **Time, as limits.** For each year of signing: share of homes delivered, cancelled and not delivered on the date of the file. A home signed in 2018 and not delivered took at least eight years. No average time is given, because the handover date is missing.
+2. **Cost per home**, not per square meter: value contracted divided by homes contracted, in prices of the date of the file (IPCA, IBGE). Middle value and the range of the middle half, by type of program and region. Completed projects only.
+3. **Does cost per home fall with volume?** Projects are compared only with others of the same type, state and year of signing: the ones with more homes against the ones with fewer (above and below the middle size of the group). Groups need at least 10 projects. Result: middle difference in cost per home, with a 95% interval from redrawing whole groups (state and year), 2,000 times. "Falls with volume" if the interval is all below zero.
+4. **Do large projects stay unfinished more often?** Same groups, signed up to 2018, share of projects not completed on the date of the file.
+
+Rows are left out, and counted, if they have no signing date, no homes, no value, or a cost per home below R$ 10,000 or above R$ 1,000,000 in today's prices.
+
+## What it cannot say
+
+The program sets a ceiling for the price of each home, so projects cluster near the ceiling and the cost of building may be lower. The value may include land in some types. The file does not say which method or material was used. No company is named.
