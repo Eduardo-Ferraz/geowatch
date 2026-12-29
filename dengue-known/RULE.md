@@ -67,3 +67,7 @@ Seen before writing this: the results of tests 1 to 3, in [output.txt](output.tx
 **Also reported:** in the weeks when cases at least doubled in four weeks, to 50 or more, how many times the model said so, and how many times it said so and was wrong, with versions 1 and 3.
 
 **Limits.** The counts are the probable cases of the public file. The pull request uses all notified cases from InfoDengue. InfoDengue's own estimate of each past week was not kept anywhere, so version 3 uses the simple correction of test 2. A better estimate would give a smaller error than version 3.
+
+## Changes after publishing
+
+- December 29, 2026, after the results of tests 1 to 3. The rule did not change. The independent review found that **the title promises more than the data can give**. The public file has no discarded cases. A health office also saw the cases that were discarded later, and they are most of what is notified: in 2025 the file holds 6% (Belo Horizonte) to 42% (Brasília) of the cases InfoDengue counts as notified. So "known" in every test means "already typed, among the cases that stayed in the file". [REVIEW.md](REVIEW.md) has the table and the other findings.
