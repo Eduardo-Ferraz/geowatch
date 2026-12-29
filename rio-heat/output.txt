@@ -1,0 +1,193 @@
+6398 of 6940 days with temperature, 1088181 deaths
+
+All years: 276 hot days in 170 waves, 261 of them compared, 5528 deaths above the usual (95% range 3914 to 7271)
+  hot day: +7.3% (95% range +5.6 to +9.0)
+  1 day after: +6.5% (95% range +4.7 to +8.3)
+  2 days after: +1.6% (95% range -0.2 to +3.3)
+  3 days after: +1.5% (95% range +0.0 to +3.0)
+  all four: +4.6% (95% range +3.4 to +5.9)
+  each hot day with the day after it: +7.8%, 259 hot days
+
+Without November 2023: 270 hot days in 167 waves, 255 of them compared, 5214 deaths above the usual (95% range 3679 to 6859)
+  hot day: +7.1% (95% range +5.5 to +8.8)
+  1 day after: +6.2% (95% range +4.5 to +7.9)
+  2 days after: +1.4% (95% range -0.4 to +3.2)
+  3 days after: +1.5% (95% range -0.1 to +3.0)
+  all four: +4.4% (95% range +3.2 to +5.7)
+  each hot day with the day after it: +7.5%, 253 hot days
+
+Only 2023: 18 hot days in 14 waves, 18 of them compared, 278 deaths above the usual (95% range -139 to 876)
+  hot day: +6.3% (95% range +0.1 to +12.1)
+  1 day after: +7.6% (95% range -0.3 to +15.8)
+  2 days after: -1.7% (95% range -7.4 to +4.2)
+  3 days after: -1.5% (95% range -6.6 to +3.1)
+  all four: +3.0% (95% range -1.6 to +8.3)
+  each hot day with the day after it: +8.2%, 18 hot days
+
+Only 2023, without November: 12 hot days in 11 waves, 12 of them compared, -35 deaths above the usual (95% range -199 to 127)
+  hot day: +2.8% (95% range -0.6 to +6.2)
+  1 day after: +3.4% (95% range -1.9 to +8.9)
+  2 days after: -5.9% (95% range -10.1 to -1.8)
+  3 days after: -2.7% (95% range -8.7 to +3.1)
+  all four: -0.5% (95% range -2.9 to +1.9)
+  each hot day with the day after it: +3.3%, 12 hot days
+
+Usual range: the same dates in other years, when it was not hot
+  hot day: -1.2% to +0.9%, highest of 2,000 draws +1.7%
+  1 day after: -0.7% to +1.9%, highest of 2,000 draws +2.8%
+  2 days after: -1.3% to +1.4%, highest of 2,000 draws +2.0%
+  3 days after: -1.3% to +1.3%, highest of 2,000 draws +2.5%
+
+By summer, July to June: hot days compared, extra deaths on hot days
+  2007/08: 3, +16.0%
+  2008/09: 7, +11.1%
+  2009/10: 13, +13.8%
+  2010/11: 2, +7.0%
+  2011/12: 8, +3.1%
+  2012/13: 17, +10.3%
+  2013/14: 16, +9.4%
+  2014/15: 17, +6.8%
+  2015/16: 27, +7.5%
+  2016/17: 19, +6.1%
+  2017/18: 13, +7.5%
+  2018/19: 19, +5.1%
+  2019/20: 12, +6.8%
+  2020/21: 13, +1.4%
+  2021/22: 12, +5.4%
+  2022/23: 6, +9.4%
+  2023/24: 30, +6.8%
+  2024/25: 20, +7.5%
+  2025/26: 7, +7.8%
+
+By temperature, October to March, without the 3 days after a hot day
+  0 to 30 °C: 1307 days, -1.6%
+  30 to 33 °C: 708 days, +1.1%
+  33 to 35.5 °C: 412 days, +3.1%
+  35.5 to 38 °C: 188 days, +6.9%
+  38 to 60 °C: 30 days, +13.0%
+
+Aged 65 or more: 276 hot days in 170 waves, 261 of them compared, 4678 deaths above the usual (95% range 3321 to 6159)
+  hot day: +9.4% (95% range +7.1 to +11.8)
+  1 day after: +8.0% (95% range +5.7 to +10.4)
+  2 days after: +2.4% (95% range +0.3 to +4.6)
+  3 days after: +1.9% (95% range +0.1 to +3.7)
+  all four: +6.0% (95% range +4.3 to +7.6)
+  each hot day with the day after it: +10.0%, 259 hot days
+
+Under 65, or age unknown: 276 hot days in 170 waves, 261 of them compared, 849 deaths above the usual (95% range 331 to 1406)
+  hot day: +3.2% (95% range +1.4 to +5.0)
+  1 day after: +3.6% (95% range +1.5 to +5.8)
+  2 days after: -0.1% (95% range -2.3 to +2.2)
+  3 days after: +0.8% (95% range -1.4 to +2.9)
+  all four: +2.1% (95% range +0.8 to +3.3)
+  each hot day with the day after it: +3.5%, 259 hot days
+
+Without accidents and violence: 276 hot days in 170 waves, 261 of them compared, 5363 deaths above the usual (95% range 3695 to 7050)
+  hot day: +7.4% (95% range +5.6 to +9.3)
+  1 day after: +6.9% (95% range +5.0 to +8.9)
+  2 days after: +2.1% (95% range +0.3 to +4.1)
+  3 days after: +1.5% (95% range -0.0 to +3.0)
+  all four: +4.9% (95% range +3.5 to +6.2)
+  each hot day with the day after it: +8.0%, 259 hot days
+
+Without 2020 and 2021: 255 hot days in 156 waves, 240 of them compared, 5187 deaths above the usual (95% range 3628 to 6868)
+  hot day: +7.7% (95% range +5.9 to +9.4)
+  1 day after: +6.3% (95% range +4.5 to +8.2)
+  2 days after: +1.4% (95% range -0.4 to +3.3)
+  3 days after: +2.0% (95% range +0.6 to +3.6)
+  all four: +4.8% (95% range +3.5 to +6.1)
+  each hot day with the day after it: +8.0%, 238 hot days
+
+Compared with 10 days before and after: 276 hot days in 170 waves, 208 of them compared, 3651 deaths above the usual (95% range 2574 to 4787)
+  hot day: +6.2% (95% range +4.7 to +7.6)
+  1 day after: +5.4% (95% range +3.8 to +7.2)
+  2 days after: +0.7% (95% range -1.0 to +2.4)
+  3 days after: +0.8% (95% range -0.7 to +2.3)
+  all four: +3.6% (95% range +2.5 to +4.6)
+  each hot day with the day after it: +6.5%, 203 hot days
+
+Compared with 21 days before and after: 276 hot days in 170 waves, 272 of them compared, 6131 deaths above the usual (95% range 4384 to 8102)
+  hot day: +7.6% (95% range +5.9 to +9.3)
+  1 day after: +6.9% (95% range +5.0 to +8.8)
+  2 days after: +2.0% (95% range +0.1 to +3.8)
+  3 days after: +1.8% (95% range +0.3 to +3.2)
+  all four: +5.0% (95% range +3.6 to +6.4)
+  each hot day with the day after it: +8.1%, 270 hot days
+
+Tests added after reading the second reply in the thread, all without November 2023
+
+2007 to 2011: 27 hot days in 16 waves, 26 of them compared, 697 deaths above the usual (95% range 96 to 1520)
+  hot day: +12.8% (95% range +5.5 to +17.9)
+  1 day after: +8.0% (95% range +1.2 to +14.8)
+  2 days after: -5.4% (95% range -9.1 to -1.8)
+  3 days after: +5.7% (95% range -0.1 to +12.4)
+  all four: +6.4% (95% range +1.0 to +11.3)
+  each hot day with the day after it: +12.4%, 26 hot days
+
+2012 to 2025: 243 hot days in 151 waves, 229 of them compared, 4517 deaths above the usual (95% range 3209 to 5922)
+  hot day: +6.5% (95% range +5.1 to +8.1)
+  1 day after: +6.0% (95% range +4.3 to +7.9)
+  2 days after: +2.0% (95% range +0.1 to +3.8)
+  3 days after: +1.1% (95% range -0.6 to +2.7)
+  all four: +4.3% (95% range +3.1 to +5.4)
+  each hot day with the day after it: +7.0%, 227 hot days
+
+March 2020 to March 2022: 24 hot days in 15 waves, 24 of them compared, 542 deaths above the usual (95% range 67 to 1046)
+  hot day: +3.3% (95% range +0.1 to +6.7)
+  1 day after: +8.3% (95% range +3.7 to +14.0)
+  2 days after: +5.6% (95% range -0.0 to +11.6)
+  3 days after: +0.6% (95% range -5.2 to +6.4)
+  all four: +4.3% (95% range +0.5 to +7.9)
+  each hot day with the day after it: +5.7%, 24 hot days
+
+December to February: 170 hot days in 91 waves, 156 of them compared, 4155 deaths above the usual (95% range 2779 to 5533)
+  hot day: +8.5% (95% range +6.1 to +10.9)
+  1 day after: +8.3% (95% range +5.7 to +10.9)
+  2 days after: +3.0% (95% range +0.5 to +5.6)
+  3 days after: +3.0% (95% range +1.0 to +5.2)
+  all four: +6.2% (95% range +4.4 to +7.9)
+  each hot day with the day after it: +9.2%, 154 hot days
+
+March to November: 100 hot days in 76 waves, 99 of them compared, 1059 deaths above the usual (95% range 536 to 1539)
+  hot day: +4.9% (95% range +3.4 to +6.5)
+  1 day after: +3.5% (95% range +1.8 to +5.2)
+  2 days after: -0.6% (95% range -2.6 to +1.5)
+  3 days after: -0.2% (95% range -2.4 to +1.9)
+  all four: +2.1% (95% range +1.1 to +3.1)
+  each hot day with the day after it: +4.7%, 99 hot days
+
+Adjusted for the day of the week: 270 hot days in 167 waves, 255 of them compared, 5329 deaths above the usual (95% range 3756 to 6950)
+  hot day: +7.3% (95% range +5.7 to +9.1)
+  1 day after: +6.4% (95% range +4.8 to +8.0)
+  2 days after: +1.4% (95% range -0.4 to +3.2)
+  3 days after: +1.5% (95% range -0.2 to +3.0)
+  all four: +4.5% (95% range +3.3 to +5.7)
+  each hot day with the day after it: +7.7%, 253 hot days
+
+The day before a wave: 143 of 143 days, 32.8 °C on average, +2.8%
+  days of the same month and temperature, with no hot day after: +2.3%
+  difference: +0.5 (95% range -1.1 to +2.2)
+
+With the rules of the second reply: first with its station, then with the average of the stations and as many hot days
+  38.00 °C or more: 138 hot days, +10.4% over the two days
+  36.20 °C or more: 136 hot days, +7.7% over the two days
+
+The day before a wave: 76 of 76 days, 35.7 °C on average, +4.2%
+  days of the same month and temperature, with no hot day after: +3.6%
+  difference: +0.6 (95% range -1.6 to +2.9)
+
+The hottest 5% of days, 35.2 °C or more: 324 hot days in 190 waves, 303 of them compared, 6211 deaths above the usual (95% range 4555 to 8054)
+  hot day: +7.5% (95% range +5.9 to +9.3)
+  1 day after: +6.1% (95% range +4.4 to +7.7)
+  2 days after: +1.4% (95% range -0.1 to +3.0)
+  3 days after: +1.3% (95% range -0.2 to +2.7)
+  all four: +4.6% (95% range +3.4 to +5.8)
+  each hot day with the day after it: +7.8%, 300 hot days
+
+Only the three stations open since 2007: 250 hot days in 155 waves, 237 of them compared, 5134 deaths above the usual (95% range 3526 to 6902)
+  hot day: +7.2% (95% range +5.4 to +9.1)
+  1 day after: +6.8% (95% range +5.1 to +8.7)
+  2 days after: +1.5% (95% range -0.4 to +3.2)
+  3 days after: +1.8% (95% range +0.0 to +3.5)
+  all four: +4.7% (95% range +3.4 to +6.1)
+  each hot day with the day after it: +7.9%, 235 hot days
