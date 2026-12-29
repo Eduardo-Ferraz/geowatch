@@ -1,0 +1,7 @@
+made on 2026-12-29
+Rio de Janeiro | week from 2026-12-13 | reported so far 215, corrected for delay 546 | FORECAST for the week from 2027-01-10: 725 cases (80% range 407 to 1271) | same as now 546 | one year before 281 | updated 2026-12-21, 643 weeks learned
+São Paulo | week from 2026-12-13 | reported so far 471, corrected for delay 2141 | FORECAST for the week from 2027-01-10: 2709 cases (80% range 1514 to 4830) | same as now 2141 | one year before 2913 | updated 2026-12-21, 643 weeks learned
+Belo Horizonte | week from 2026-12-13 | reported so far 80, corrected for delay 1014 | FORECAST for the week from 2027-01-10: 1554 cases (80% range 918 to 2572) | same as now 1014 | one year before 596 | updated 2026-12-21, 643 weeks learned
+Brasília | week from 2026-12-13 | reported so far 295, corrected for delay 620 | FORECAST for the week from 2027-01-10: 963 cases (80% range 596 to 1622) | same as now 620 | one year before 274 | updated 2026-12-21, 643 weeks learned
+Fortaleza | week from 2026-12-13 | reported so far 6, corrected for delay 120 | FORECAST for the week from 2027-01-10: 163 cases (80% range 90 to 278) | same as now 120 | one year before 61 | updated 2026-12-21, 643 weeks learned
+Manaus | week from 2026-12-13 | reported so far 30, corrected for delay 86 | FORECAST for the week from 2027-01-10: 91 cases (80% range 56 to 146) | same as now 86 | one year before 108 | updated 2026-12-21, 643 weeks learned

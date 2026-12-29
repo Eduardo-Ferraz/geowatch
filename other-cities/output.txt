@@ -1,0 +1,83 @@
+RIO BRANCO A104: 2899 valid days, 5 years with 300 or more, 14 days of 38 °C or more
+MACEIO A303: 4758 valid days, 13 years with 300 or more, 0 days of 38 °C or more
+MACAPA A249: 3662 valid days, 7 years with 300 or more, 0 days of 38 °C or more
+MANAUS A101: 5063 valid days, 14 years with 300 or more, 43 days of 38 °C or more, ENTERS
+SALVADOR A401: 4936 valid days, 13 years with 300 or more, 0 days of 38 °C or more
+FORTALEZA A305: 4169 valid days, 10 years with 300 or more, 0 days of 38 °C or more
+BRASILIA A001: 5105 valid days, 14 years with 300 or more, 0 days of 38 °C or more
+VITORIA A612: 4577 valid days, 11 years with 300 or more, 2 days of 38 °C or more
+GOIANIA A002: 4967 valid days, 13 years with 300 or more, 75 days of 38 °C or more, ENTERS
+SAO LUIS A203: 4918 valid days, 14 years with 300 or more, 0 days of 38 °C or more
+CUIABA A901: 4541 valid days, 11 years with 300 or more, 469 days of 38 °C or more, ENTERS
+CAMPO GRANDE A702: 5035 valid days, 14 years with 300 or more, 53 days of 38 °C or more, ENTERS
+BELO HORIZONTE A521: 5095 valid days, 14 years with 300 or more, 2 days of 38 °C or more
+BELEM A201: 4964 valid days, 14 years with 300 or more, 2 days of 38 °C or more
+JOAO PESSOA A320: 3854 valid days, 9 years with 300 or more, 0 days of 38 °C or more
+CURITIBA A807: 4781 valid days, 13 years with 300 or more, 0 days of 38 °C or more
+RECIFE A301: 3498 valid days, 10 years with 300 or more, 0 days of 38 °C or more
+TERESINA A312: 4042 valid days, 11 years with 300 or more, 476 days of 38 °C or more, ENTERS
+RIO DE JANEIRO A621: 4973 valid days, 13 years with 300 or more, 154 days of 38 °C or more, ENTERS
+NATAL A304: 3913 valid days, 8 years with 300 or more, 0 days of 38 °C or more
+PORTO ALEGRE A801: 5076 valid days, 14 years with 300 or more, 31 days of 38 °C or more, ENTERS
+PORTO VELHO A925: 2843 valid days, 3 years with 300 or more, 15 days of 38 °C or more
+BOA VISTA A135: 3829 valid days, 8 years with 300 or more, 31 days of 38 °C or more
+FLORIANOPOLIS A806: 4729 valid days, 12 years with 300 or more, 5 days of 38 °C or more
+SAO PAULO A701: 5076 valid days, 14 years with 300 or more, 1 days of 38 °C or more
+ARACAJU A409: 4226 valid days, 10 years with 300 or more, 1 days of 38 °C or more
+PALMAS A009: 4064 valid days, 9 years with 300 or more, 358 days of 38 °C or more
+
+Rio de Janeiro, Vila Militar. The published number is +10.8% on 144 hot days
+  RIO DE JANEIRO: 38.0 °C or more, 144 of 144 hot days in 83 waves, +10.8% (95% range +8.6 to +12.7), 151 deaths on a usual day
+
+MAIN TEST. The hottest 3% of the days of each city
+  MANAUS: 36.7 °C or more, 70 of 161 hot days in 33 waves, +3.8% (95% range +0.2 to +8.2), 30 deaths on a usual day | not hot: -0.7% (-4.3 to +2.8)
+  GOIANIA: 37.0 °C or more, 121 of 121 hot days in 28 waves, +10.1% (95% range +4.3 to +16.0), 25 deaths on a usual day | not hot: -0.8% (-3.3 to +1.4)
+  CUIABA: 40.0 °C or more, 40 of 91 hot days in 19 waves, +11.1% (95% range +1.1 to +21.8), 10 deaths on a usual day | not hot: -1.8% (-8.5 to +4.4)
+  CAMPO GRANDE: 36.7 °C or more, 110 of 119 hot days in 33 waves, +18.2% (95% range +8.3 to +29.4), 15 deaths on a usual day | not hot: -0.4% (-4.0 to +2.9)
+  TERESINA: 39.2 °C or more, 72 of 140 hot days in 29 waves, +3.8% (95% range -1.2 to +8.2), 13 deaths on a usual day | not hot: +0.0% (-3.5 to +3.7)
+  PORTO ALEGRE: 35.8 °C or more, 125 of 132 hot days in 67 waves, +13.1% (95% range +6.6 to +20.0), 31 deaths on a usual day | not hot: -0.5% (-2.5 to +1.3)
+  all deaths together: +10.6% (95% range +7.4 to +14.1)
+  plain average of the cities: +10.0% (95% range +7.0 to +13.0)
+
+Second test. 38 °C or more
+  MANAUS: 38.0 °C or more, 43 of 43 hot days in 17 waves, +3.2% (95% range -1.2 to +6.8), 31 deaths on a usual day
+  GOIANIA: 38.0 °C or more, 52 of 52 hot days in 18 waves, +13.4% (95% range +4.2 to +20.5), 25 deaths on a usual day
+  CUIABA: 38.0 °C or more, 123 of 352 hot days in 47 waves, +4.4% (95% range -1.9 to +10.4), 10 deaths on a usual day
+  CAMPO GRANDE: 38.0 °C or more, 32 of 32 hot days in 16 waves, +21.9% (95% range +2.8 to +46.3), 16 deaths on a usual day
+  TERESINA: 38.0 °C or more, 103 of 454 hot days in 37 waves, +14.0% (95% range +8.3 to +19.6), 13 deaths on a usual day
+  PORTO ALEGRE: 38.0 °C or more, 27 of 27 hot days in 18 waves, +22.5% (95% range +4.3 to +39.6), 32 deaths on a usual day
+  all deaths together: +11.6% (95% range +7.5 to +16.2)
+  plain average of the cities: +13.2% (95% range +7.6 to +18.3)
+
+Added later, see RULE.md. The hottest 3%, usual days from 60 days each side
+  MANAUS: 36.7 °C or more, 161 of 161 hot days in 44 waves, +7.6% (95% range +2.9 to +10.4), 30 deaths on a usual day | not hot: -1.2% (-3.2 to +0.8)
+  GOIANIA: 37.0 °C or more, 121 of 121 hot days in 28 waves, +10.2% (95% range +4.1 to +16.2), 25 deaths on a usual day | not hot: -0.6% (-3.0 to +1.5)
+  CUIABA: 40.0 °C or more, 91 of 91 hot days in 26 waves, +14.1% (95% range +6.6 to +20.2), 11 deaths on a usual day | not hot: -1.5% (-6.9 to +2.9)
+  CAMPO GRANDE: 36.7 °C or more, 119 of 119 hot days in 33 waves, +15.8% (95% range +7.9 to +24.1), 16 deaths on a usual day | not hot: -1.5% (-4.7 to +1.7)
+  TERESINA: 39.2 °C or more, 140 of 140 hot days in 45 waves, +4.5% (95% range +0.4 to +8.7), 13 deaths on a usual day | not hot: +1.4% (-1.4 to +4.1)
+  PORTO ALEGRE: 35.8 °C or more, 132 of 132 hot days in 68 waves, +14.8% (95% range +7.3 to +21.8), 31 deaths on a usual day | not hot: -1.0% (-2.9 to +0.9)
+  all deaths together: +10.8% (95% range +8.1 to +13.5)
+  plain average of the cities: +11.2% (95% range +8.4 to +13.6)
+
+The hottest 3%, without November 2023
+  MANAUS: 36.7 °C or more, 62 of 152 hot days in 30 waves, +3.8% (95% range +0.1 to +8.4), 30 deaths on a usual day
+  GOIANIA: 36.9 °C or more, 114 of 125 hot days in 26 waves, +10.0% (95% range +3.3 to +16.1), 24 deaths on a usual day
+  CUIABA: 39.9 °C or more, 38 of 90 hot days in 18 waves, +13.3% (95% range +3.4 to +26.9), 10 deaths on a usual day
+  CAMPO GRANDE: 36.6 °C or more, 98 of 117 hot days in 31 waves, +14.5% (95% range +6.8 to +25.6), 15 deaths on a usual day
+  TERESINA: 39.2 °C or more, 68 of 136 hot days in 27 waves, +4.8% (95% range +0.1 to +9.5), 13 deaths on a usual day
+  PORTO ALEGRE: 35.8 °C or more, 125 of 132 hot days in 67 waves, +13.0% (95% range +6.4 to +19.8), 31 deaths on a usual day
+  all deaths together: +10.3% (95% range +7.0 to +13.9)
+  plain average of the cities: +9.9% (95% range +6.9 to +13.3)
+
+The hottest 3%, aged 65 or more
+  MANAUS: 36.7 °C or more, 70 of 161 hot days in 33 waves, +5.5% (95% range -1.0 to +12.4), 14 deaths on a usual day
+  GOIANIA: 37.0 °C or more, 121 of 121 hot days in 28 waves, +14.4% (95% range +8.4 to +20.8), 15 deaths on a usual day
+  CUIABA: 40.0 °C or more, 40 of 91 hot days in 19 waves, +9.4% (95% range -2.9 to +22.9), 6 deaths on a usual day
+  CAMPO GRANDE: 36.7 °C or more, 110 of 119 hot days in 33 waves, +21.2% (95% range +7.6 to +36.5), 9 deaths on a usual day
+  TERESINA: 39.2 °C or more, 72 of 140 hot days in 29 waves, +1.9% (95% range -2.6 to +6.9), 7 deaths on a usual day
+  PORTO ALEGRE: 35.8 °C or more, 125 of 132 hot days in 67 waves, +12.6% (95% range +5.1 to +20.9), 20 deaths on a usual day
+  all deaths together: +12.4% (95% range +8.4 to +16.8)
+  plain average of the cities: +10.8% (95% range +6.9 to +14.9)
+
+For comparison: Rio de Janeiro, the hottest 3%
+  RIO DE JANEIRO: 38.0 °C or more, 144 of 144 hot days in 83 waves, +10.8% (95% range +8.6 to +12.7), 151 deaths on a usual day | not hot: -0.3% (-1.4 to +0.8)
