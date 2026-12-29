@@ -12,4 +12,5 @@
 # What could not be done as the rule said
 
 - The state tables of the 2024 and 2025 editions of the Mapa now ask for a login. So the third amount of the rule (how much a number moved between editions) exists only for the country, and for 2024 between the file and the 2026 edition.
+- The 2024 yearly file was written on December 17, 2026 (date inside the file).
 - Part 5 of the output (2025, and Santa Catarina) was added after the first result.
