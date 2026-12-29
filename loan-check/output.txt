@@ -1,0 +1,22 @@
+1. 5,000 invented loans, 0 refused by the page. Largest differences from the ledger:
+   monthly rate 1.4e-13 percentage points; total 3.0e-12, paid 3.0e-12, still owed 3.0e-14 and interest already paid 3.0e-12 of the amount received
+   savings of R$ 155 a month, largest difference: R$ 2.0e-11
+
+2. What the page says it takes to pay the loan off, against the rule: the installments left, brought back at the rate of the contract
+   Loans of R$ 5,000 received (vehicle 40,000). Rates: the middle rates shown on the page. Tax (IOF) added to the debt. The last column also adds insurance of 5%, an example of mine
+   personal: 6.75% a month in the contract, 24 installments of R$ 439.63, 7.10% with the tax
+      after  1 paid: page R$ 4,915, rule R$ 5,063, short by R$ 148 (2.9%); with insurance, short by R$ 395 (7.4%)
+      after  6 paid: page R$ 4,392, rule R$ 4,503, short by R$ 111 (2.5%); with insurance, short by R$ 299 (6.3%)
+      after 12 paid: page R$ 3,474, rule R$ 3,539, short by R$ 65 (1.8%); with insurance, short by R$ 175 (4.7%)
+   private payroll: 3.50% a month in the contract, 48 installments of R$ 223.73, 3.69% with the tax
+      after  1 paid: page R$ 4,961, rule R$ 5,123, short by R$ 163 (3.2%); with insurance, short by R$ 416 (7.7%)
+      after 12 paid: page R$ 4,419, rule R$ 4,540, short by R$ 120 (2.6%); with insurance, short by R$ 309 (6.5%)
+      after 24 paid: page R$ 3,523, rule R$ 3,593, short by R$ 70 (1.9%); with insurance, short by R$ 181 (4.8%)
+   INSS payroll: 1.82% a month in the contract, 96 installments of R$ 114.35, 1.92% with the tax
+      after  1 paid: page R$ 4,982, rule R$ 5,151, short by R$ 169 (3.3%); with insurance, short by R$ 425 (7.9%)
+      after 24 paid: page R$ 4,444, rule R$ 4,568, short by R$ 124 (2.7%); with insurance, short by R$ 315 (6.6%)
+      after 48 paid: page R$ 3,567, rule R$ 3,640, short by R$ 73 (2.0%); with insurance, short by R$ 186 (4.9%)
+   vehicle: 1.85% a month in the contract, 48 installments of R$ 1,305.63, 2.01% with the tax
+      after  1 paid: page R$ 39,497, rule R$ 40,756, short by R$ 1,260 (3.1%); with insurance, short by R$ 3,266 (7.6%)
+      after 12 paid: page R$ 33,248, rule R$ 34,095, short by R$ 847 (2.5%); with insurance, short by R$ 2,212 (6.2%)
+      after 24 paid: page R$ 24,678, rule R$ 25,119, short by R$ 441 (1.8%); with insurance, short by R$ 1,162 (4.4%)
