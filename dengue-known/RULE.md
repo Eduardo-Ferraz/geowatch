@@ -46,3 +46,24 @@ Both models are also compared with version 3 of the simple guess. A model that d
 - A record typed again, or moved in bulk from another system, carries a later date. Days with a large share of a city's records will be counted and reported.
 
 Any later change goes in a new commit, with the reason. Rule and code by an AI model (Claude Opus 5.6).
+
+## Test 4, added on December 29, 2026, at 13:40 Brasília time, before running it
+
+Seen before writing this: the results of tests 1 to 3, in [output.txt](output.txt), and PAMF2's [comment](https://github.com/orgs/Tokens4Humanity/discussions/16#discussioncomment-20876817) and [Geowatch pull request 65](https://github.com/Tokens4Humanity/geowatch/pull/65). That pull request freezes a model called `cases_and_season` and says that its test on past years "is kinder than real use, because it uses today's counts". Test 4 measures how much kinder.
+
+**What runs.** The functions `fit` and `describe` of `scripts/dengue.py`, at commit `cad9425`, without any change. The model is fitted once for each test year, 2022 to 2025, only with the final counts of weeks that were settled when the year began. Then it forecasts the week four weeks ahead for each of the 209 weeks, starting from three versions of the last four weeks:
+
+1. the final numbers, as in the test of the pull request
+2. what had been typed by the end of the latest week
+3. what had been typed, corrected as in test 2
+
+"Same as this week" is computed from the same three versions. The error is the distance between logarithms, as in the pull request, against the final count.
+
+**Decisions**
+
+- The test with final numbers was too kind if version 3 has a larger average error than version 1, for the model, in at least five of the six cities.
+- The advantage of the model over "same as this week" holds in real use if, with version 3, the model has the smaller average error in at least five of the six cities.
+
+**Also reported:** in the weeks when cases at least doubled in four weeks, to 50 or more, how many times the model said so, and how many times it said so and was wrong, with versions 1 and 3.
+
+**Limits.** The counts are the probable cases of the public file. The pull request uses all notified cases from InfoDengue. InfoDengue's own estimate of each past week was not kept anywhere, so version 3 uses the simple correction of test 2. A better estimate would give a smaller error than version 3.
