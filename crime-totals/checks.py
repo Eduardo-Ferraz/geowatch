@@ -21,7 +21,7 @@ print("Santa Catarina, robberies by month:", dict(sorted(r.items())), sum(r.valu
 print("Santa Catarina, thefts by month:   ", dict(sorted(t.items())), sum(t.values()))
 print(f"If the two numbers of November 2024 change places: robberies {sum(r.values()) - r[n] + t[n]}, thefts {sum(t.values()) - t[n] + r[n]}")
 print("Paraná, robberies in January 2024:", by_month(robberies, "PR")["2024-01"])
-print("Homicides, city-months with a total of zero and no number of victims:", Counter(h["uf"] for h in homicides if h["abrangencia"] == "Estadual" and h["total_vitima"] in ("0", "0.0") and not any(h[c] for c in ("feminino", "masculino", "nao_informado"))).most_common(5))
+print("Homicides, city-months with a total of zero and no number of victims:", Counter(h["uf"] for h in homicides if h["municipio"] != "NÃO INFORMADO" and h["total_vitima"] in ("0", "0.0") and not any(h[c] for c in ("feminino", "masculino", "nao_informado"))).most_common(5))
 if len(sys.argv) > 4:
     import pymupdf
     for i, page in enumerate(pymupdf.open(sys.argv[4])):
