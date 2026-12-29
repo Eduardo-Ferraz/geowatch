@@ -61,3 +61,19 @@ December 29, 2026, before any price was compared. The columns, the dates and the
 - In 2022 the prices have only two decimals. A tablet of R$ 0.045 appears as 0.05, or 0.04. This adds false flags for cheap tablets, so the result of each year matters.
 
 **Added after the main test, before the part below was run.** The main test says that the flag with 2 earlier purchases does not reach two right flags of every three: 51%. So a second design is searched. The search uses only purchases of 2021 and 2022: flags at 1.5, 1.75, 2 and 2.5 times the median; 2, 3, 5, 10, 20 or all earlier purchases; and the last 6, 12 or 24 months. Among the designs with at least 67% right flags there, the one that finds the most really high prices is chosen. Then it is tested once on 2023 to 2025. "Really high" stays the same, 1.5 times what others paid within 90 days. The purchases of 2023 to 2025 had already been seen with the first design, but not with these.
+
+## The files were old. Everything starts again
+
+December 29, 2026. An independent check of my work, by another session of the same AI model, found that the script read files of 2025 that the Ministry had already replaced. The current ones, of December 28, 2026, have another address, `{year}_csv.zip`, one format for all years, and go up to 2026. The results of the old files are dropped, and so are the notes above about dates and numbers. It also found that in the old file of 2020 the name and the number of the buyer are swapped, and that coated pills (drágeas) were counted although the rule says tablets and capsules.
+
+**What is known now.** The results of the old files: a flag with 2 earlier purchases of the last 24 months was right about half of the time, and recent purchases worked better. In the new files, only the formats, the units and the years were looked at. The old files had 2,474 purchases of 2025 and none of 2026. The new ones have 52,011 and 27,168. **So the main test is now on purchases made in 2025 and 2026.** 2021 to 2024 is reported apart, as already seen.
+
+**Really high** is now judged only with what the flag could not see: at least 5 purchases by other buyers on the same day or in the 90 days after. The price is really high at 1.5 times their median or more.
+
+**Test 1, many earlier purchases to choose from.** Purchases with at least 5 earlier ones in the last 6 months and 20 in the last 24, by other buyers and already public. Flag at 1.5 and at 2 times the median of 2 drawn at random, of 5 drawn, and of all; from the last 6 and from the last 24 months. Every line uses the same purchases.
+
+**Test 2, a small region, as in the request.** Only earlier purchases by buyers of the same state count, with at least 2 in the last 24 months. Three designs: all of the last 24 months; only the last 6 months, with no answer when there are fewer than 2; and "prefer recent", which uses the last 6 months when there are 2 or more there, and the last 24 when there are not.
+
+**The bar stays the same**: at least two right flags of every three.
+
+**São Bernardo.** The price of the request, R$ 0.1260, against the purchases of simvastatin 20 mg tablets, code 267747, 50,000 or more, by other buyers: those made in the 12 months before its bids closed, on March 13, 2026, and those made in the 90 days after.
