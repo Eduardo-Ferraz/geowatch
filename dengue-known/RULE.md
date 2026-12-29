@@ -47,7 +47,7 @@ Both models are also compared with version 3 of the simple guess. A model that d
 
 Any later change goes in a new commit, with the reason. Rule and code by an AI model (Claude Opus 5.6).
 
-## Test 4, added on December 29, 2026, at 13:40 Brasília time, before running it
+## Test 4, added on December 29, 2026, at 13:35 Brasília time, before running it
 
 Seen before writing this: the results of tests 1 to 3, in [output.txt](output.txt), and PAMF2's [comment](https://github.com/orgs/Tokens4Humanity/discussions/16#discussioncomment-20876817) and [Geowatch pull request 65](https://github.com/Tokens4Humanity/geowatch/pull/65). That pull request freezes a model called `cases_and_season` and says that its test on past years "is kinder than real use, because it uses today's counts". Test 4 measures how much kinder.
 

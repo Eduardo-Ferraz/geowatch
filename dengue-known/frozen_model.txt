@@ -1,0 +1,14 @@
+TEST 4. The model of pull request 65, four weeks ahead. Average distance between logarithms: model / same as this week
+  city | weeks | final numbers | typed by then | corrected
+  Rio de Janeiro | 209 | 0.369 / 0.490 | 1.330 / 1.503 | 0.472 / 0.620
+  São Paulo | 209 | 0.411 / 0.662 | 1.556 / 1.717 | 0.599 / 0.843
+  Belo Horizonte | 209 | 0.503 / 0.697 | 2.501 / 2.921 | 1.231 / 1.618
+  Brasília | 209 | 0.400 / 0.412 | 1.034 / 1.132 | 0.415 / 0.508
+  Fortaleza | 209 | 0.442 / 0.520 | 2.008 / 2.487 | 1.128 / 1.323
+  Manaus | 209 | 0.459 / 0.494 | 1.406 / 1.769 | 0.837 / 1.041
+  all six |  | 0.431 / 0.546 | 1.639 / 1.921 | 0.780 / 0.992
+  too kind in 6 of 6 cities, the model beats the simple guess in real use in 6 of 6
+  weeks when cases at least doubled in four weeks, to 50 or more: 159
+    final numbers: the model said so and was right 18 times, wrong 23
+    typed by then: the model said so and was right 35 times, wrong 25
+    corrected: the model said so and was right 14 times, wrong 22
