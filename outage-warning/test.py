@@ -101,10 +101,14 @@ cities = list(info)
 where, when = {c: i for i, c in enumerate(cities)}, {d.isoformat(): i for i, d in enumerate(DAYS)}
 loss = np.zeros((len(cities), len(DAYS)))                 # a day with no row had no unplanned outage
 seen = np.zeros_like(loss)
+count, customers = np.zeros((len(cities), 3)), np.zeros((len(cities), 3))
 for r in csv.DictReader(open(sys.argv[2], encoding="utf-8")):
     if r["day"] in when:
         loss[where[r["city"]], when[r["day"]]] = float(r["customer_hours"]) / float(r["customers"])
         seen[where[r["city"]], when[r["day"]]] = 1
+        y = int(r["day"][:4]) - 2024
+        count[where[r["city"]], y] += int(r["interruptions"])
+        customers[where[r["city"]], y] = float(r["customers"])
 sky = np.full((2, 3, len(cities), len(DAYS)), np.nan)
 for r in csv.DictReader(open(sys.argv[3])):
     if r["day"] in when:
@@ -115,10 +119,15 @@ year = np.array([d.year for d in DAYS])
 print("Days with a row, by year:", {y: f"{100 * seen[:, year == y].mean():.0f}%" for y in (2024, 2025, 2026)}, "| days with a forecast:", {y: f"{100 * (~np.isnan(sky[0]).any(axis=0))[:, year == y].mean():.0f}%" for y in (2024, 2025, 2026)})
 low = [info[c]["name"] for c in cities if min(seen[where[c], year == y].mean() for y in (2024, 2025, 2026)) < 0.5]
 print("Cities with rows on fewer than half of the days of some year, left out:", low)
-main = [where[c] for c in cities if c != "3547809" and info[c]["name"] not in low]
+rate = count / [(year == y).sum() for y in (2024, 2025, 2026)]
+uneven = [info[c]["name"] for c in cities if info[c]["name"] not in low and (rate[where[c]].max() > 5 * rate[where[c]].min() or customers[where[c]].max() > 1.3 * customers[where[c]].min())]
+print("Cities whose years cannot be compared, left out:", uneven)
+wide = [where[c] for c in cities if c != "3547809" and info[c]["name"] not in low]
+main = [i for i in wide if info[cities[i]]["name"] not in uneven]
 pick = lambda which: ([cities[i] for i in which], loss[which], sky[:, :, which])
 _, large = run(*pick(main), "THE CITIES")
 print("Large outage days for each city in the test:", sorted(int(v) for v in large[:, ~LEARN].sum(1)))
+run(*pick(wide), "WITH THE UNEVEN CITIES TOO")
 for region in ("South", "Southeast", "Central-West", "Northeast", "North"):
     some = [i for i in main if REGION.get(info[cities[i]]["name"][-2:], "Northeast") == region]
     if len(some) > 1:

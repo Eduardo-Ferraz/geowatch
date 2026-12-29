@@ -38,3 +38,14 @@ An alert in one year may come more or less often than 10 times, because the leve
 ## What it cannot say
 
 The model uses fewer weather sources than the first study: no ICON, no soil moisture. A global forecast does not see small local storms. The hour of start decides the day, so a storm at night counts on the day the power went out. An outage caused by a failure with clear sky cannot be foreseen by weather, and it stays in the count.
+
+## Added on December 29 after opening the outage files, before joining any forecast to them
+
+The files have gaps, so a city is left out when its years cannot be compared:
+
+- interruptions a day in one year are more than 5 times those of another year (Brasília goes from 3 to 275; Manaus and Boa Vista have none from 2025 on; Poços de Caldas has none in 2026);
+- the customers of its sets change by more than 1.3 times between years, because sets were replaced (Maceió, João Pessoa, Palmas, Campina Grande).
+
+That leaves 52 cities. The other cities are not replaced. The result with only the cities without rows left out is reported beside it.
+
+2024 has the flood of Porto Alegre. Its level for a large day is therefore high (4.6 hours per customer, the middle city has 0.14).
