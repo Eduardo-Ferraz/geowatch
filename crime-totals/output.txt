@@ -1,0 +1,61 @@
+1. INTENTIONAL HOMICIDE, victims, 2024: cities added up against the Mapa 2026
+  * SP: cities 2,377, published 2,377, match; cities with rows 645 of 645; months with zero 85%; empty 0; victims with no city 0
+  * BA: cities 4,207, published 4,207, match; cities with rows 417 of 417; months with zero 70%; empty 0; victims with no city 0
+  * PR: cities 1,554, published 1,554, match; cities with rows 399 of 399; months with zero 84%; empty 0; victims with no city 0
+  * PA: cities 1,804, published 1,804, match; cities with rows 144 of 144; months with zero 54%; empty 0; victims with no city 0
+  * GO: cities 903, published 903, match; cities with rows 246 of 246; months with zero 83%; empty 0; victims with no city 0
+    AC: cities 157, published 157, match; cities with rows 22 of 22; months with zero 75%; empty 0; victims with no city 0
+    AM: cities 1,055, published 1,055, match; cities with rows 62 of 62; months with zero 69%; empty 0; victims with no city 0
+    AP: cities 217, published 217, match; cities with rows 16 of 16; months with zero 64%; empty 0; victims with no city 0
+    RO: cities 418, published 418, match; cities with rows 52 of 52; months with zero 75%; empty 0; victims with no city 0
+    RR: cities 111, published 111, match; cities with rows 15 of 15; months with zero 69%; empty 0; victims with no city 2
+    TO: cities 239, published 239, match; cities with rows 139 of 139; months with zero 90%; empty 0; victims with no city 0
+    AL: cities 1,029, published 1,029, match; cities with rows 102 of 102; months with zero 67%; empty 0; victims with no city 0
+    CE: cities 3,178, published 3,178, match; cities with rows 184 of 184; months with zero 58%; empty 0; victims with no city 0
+    MA: cities 1,912, published 1,912, match; cities with rows 217 of 217; months with zero 66%; empty 0; victims with no city 0
+    PB: cities 955, published 955, match; cities with rows 223 of 223; months with zero 84%; empty 0; victims with no city 0
+    PE: cities 3,209, published 3,209, match; cities with rows 185 of 185; months with zero 57%; empty 0; victims with no city 0
+    PI: cities 584, published 584, match; cities with rows 224 of 224; months with zero 91%; empty 0; victims with no city 0
+    RN: cities 636, published 636, match; cities with rows 167 of 167; months with zero 82%; empty 0; victims with no city 1
+    SE: cities 355, published 355, match; cities with rows 75 of 75; months with zero 80%; empty 0; victims with no city 2
+    DF: cities 211, published 211, match; cities with rows 1 of 1; months with zero 64%; empty 0; victims with no city 0
+    MS: cities 421, published 421, match; cities with rows 79 of 79; months with zero 77%; empty 0; victims with no city 0
+    MT: cities 855, published 855, match; cities with rows 141 of 142; months with zero 74%; empty 0; victims with no city 0
+    ES: cities 815, published 815, match; cities with rows 78 of 78; months with zero 67%; empty 0; victims with no city 0
+    MG: cities 2,766, published 2,766, match; cities with rows 853 of 853; months with zero 87%; empty 0; victims with no city 0
+    RJ: cities 3,238, published 3,240, difference +2; cities with rows 92 of 92; months with zero 46%; empty 0; victims with no city 0
+    RS: cities 1,418, published 1,418, match; cities with rows 497 of 497; months with zero 88%; empty 0; victims with no city 0
+    SC: cities 512, published 512, match; cities with rows 295 of 295; months with zero 90%; empty 0; victims with no city 0
+  Brazil: cities 35,136, published 35,138; 26 of 27 states match
+
+2. VEHICLE ROBBERY, 2024: state row of the yearly file against the Mapa 2026
+  * SP: file 31,696, published 31,696, match; empty months 0
+  * BA: file 11,234, published 11,131, difference -103; empty months 0
+  * PR: file 2,182, published 2,182, match; empty months 0
+  * PA: file 1,287, published 1,287, match; empty months 0
+  * GO: file 725, published 725, match; empty months 0
+    RN: file 2,145, published 2,164, difference +19; empty months 0
+    SC: file 779, published 1,289, difference +510; empty months 0
+  Brazil: file 126,255, published 126,681; 24 of 27 states match
+
+3. CHANGE FROM 2023 TO 2024 in the city rows
+  SP: 2,507 to 2,377 (-5.2%); only city-months in both years: 2,507 to 2,377; the 2024 number moved +0 between the file and the Mapa
+  BA: 4,614 to 4,207 (-8.8%); only city-months in both years: 4,614 to 4,207; the 2024 number moved +0 between the file and the Mapa
+  PR: 1,756 to 1,554 (-11.5%); only city-months in both years: 1,756 to 1,554; the 2024 number moved +0 between the file and the Mapa
+  PA: 2,038 to 1,804 (-11.5%); only city-months in both years: 2,038 to 1,804; the 2024 number moved +0 between the file and the Mapa
+  GO: 1,020 to 903 (-11.5%); only city-months in both years: 1,020 to 903; the 2024 number moved +0 between the file and the Mapa
+
+4. THE STATE'S OWN PUBLICATION, 2024
+  RJ, 92 cities added up: vehicle robbery 30,930, Ministry 30,930. Homicide 2,908, Ministry 3,238; the state counts apart 402 bodies found and 34 remains found
+  GO: homicide 903, Ministry 903. Vehicle robbery 760 (the note says it counts vehicles), Ministry 725
+  PR: vehicle robbery 2023 3.030, 2024 2.097 (-30,79%, read on February 1, 2024 and February 3, 2025); Ministry 3,021 and 2,182 (-27.8%)
+  SP: vehicle robbery 31,696, Ministry 31,696. Homicide victims 2,630, minus 253 femicides (Ministry's file) = 2,377, Ministry 2,377
+
+5. ADDED AFTER THE RESULT: vehicle robbery where the file and the Mapa 2026 differ, with 2025
+  PA: file 2023 1,530, 2024 1,287, 2025 1,204 (2025 change -6.4%); Mapa 2024 1,287, 2025 1,176 (-8.6%)
+  BA: file 2023 12,636, 2024 11,234, 2025 9,497 (2025 change -15.5%); Mapa 2024 11,131, 2025 9,475 (-14.9%)
+  RN: file 2023 2,380, 2024 2,145, 2025 1,391 (2025 change -35.2%); Mapa 2024 2,164, 2025 1,391 (-35.7%)
+  RJ: file 2023 22,248, 2024 30,930, 2025 25,235 (2025 change -18.4%); Mapa 2024 30,930, 2025 25,239 (-18.4%)
+  RS: file 2023 3,595, 2024 2,299, 2025 1,878 (2025 change -18.3%); Mapa 2024 2,299, 2025 1,790 (-22.1%)
+  SC: file 2023 1,071, 2024 779, 2025 656 (2025 change -15.8%); Mapa 2024 1,289, 2025 656 (-49.1%)
+  Brazil: file 2024 126,255, 2025 104,543 (-17.2%); Mapa 126,681, 104,409
