@@ -48,3 +48,12 @@ Source: https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/h
 - The contracted value may include later supplements (dictionary). Corrected with a building cost index instead of general inflation, the middle is R$ 142,000 per home, not R$ 123,000.
 - Prices are capped by the program, so the cost comparison between large and small projects cannot test a gain from volume.
 - 1,499 of the 3,574 projects share city, builder and signing day with another. checks.py joins them.
+
+## One checked entry, added on December 29
+
+Residencial Portal Laranjeiras, Campo Grande (MS), operation 49889103 in the federal file.
+
+- Signing: February 7, 2018 (file, `dt_assinatura`). Keys: August 23, 2021 ([Ministry page](https://www.gov.br/mdr/pt-br/noticias/casa-verde-e-amarela-em-campo-grande-ms-368-moradias-sao-entregues-a-familias-de-baixa-renda)). 1,293 days.
+- 368 homes, total area 46.63 m2 each, R$ 36.3 million (same page). The file says R$ 36,035,025.19 contracted. 36.3 million / 368 / 46.63 = R$ 2,115 per m2 of total area.
+- The file's end of works is July 1, 2022, after the keys.
+- Not found: usable area, whether the cost includes land, building method, structural and fire documents.

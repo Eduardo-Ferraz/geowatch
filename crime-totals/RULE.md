@@ -50,4 +50,4 @@ The Ministry's file has **no city rows for vehicle robberies**. It has 648: two 
 - The file has 31 kinds of record, not 30. Eleven go down to the city.
 - **Santa Catarina, 2024.** The review found the likely cause of the change in vehicle robberies. In today's file, November has 578 thefts and 68 robberies. In January 2025 the press, reading the same system, printed 68 thefts for November, 5,957 thefts and 1,289 robberies for the year. If the two numbers of November change places, today's totals give exactly 5,957 and 1,289 (checks.py). The Mapa 2026 prints both old totals. That this is a swap is an inference: no source says it.
 - 80 city-months of homicide in Rondônia have a total of zero and blank numbers of victims.
-- No map of coverage was made, although the issue asks for one.
+- The first answer had no map of coverage, although the issue asks for one. `coverage_map.py` draws it from `output.txt`.
