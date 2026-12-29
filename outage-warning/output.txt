@@ -1,0 +1,104 @@
+Days with a row, by year: {2024: '99%', 2025: '95%', 2026: '94%'} | days with a forecast: {2024: '100%', 2025: '100%', 2026: '100%'}
+Cities with rows on fewer than half of the days of some year, left out: ['Manaus/AM', 'Boa Vista/RR', 'Poços de Caldas/MG']
+Cities whose years cannot be compared, left out: ['Brasília/DF', 'Maceió/AL', 'João Pessoa/PB', 'Campina Grande/PB', 'Palmas/TO']
+
+THE CITIES, 24 hours before: 52 cities, 34,788 city-days, 680 large outage days, weights [0.54 0.44 0.41]
+  wind: found 19%, by chance 4%, difference +16 (+10 to +22); right 11% of 1,220 alerts, 12.8 a year for each city
+  rain: found 9%, by chance 2%, difference +7 (+3 to +10); right 8% of 779 alerts, 8.2 a year for each city; against wind -11 (-18 to -4)
+  wind, rain and storm energy: found 21%, by chance 3%, difference +18 (+12 to +23); right 14% of 1,035 alerts, 10.9 a year for each city; against wind +1 (-2 to +5)
+
+THE CITIES, 48 hours before: 52 cities, 34,788 city-days, 680 large outage days, weights [0.5  0.43 0.36]
+  wind: found 19%, by chance 4%, difference +15 (+9 to +21); right 11% of 1,180 alerts, 12.4 a year for each city
+  rain: found 11%, by chance 3%, difference +8 (+5 to +12); right 8% of 889 alerts, 9.3 a year for each city; against wind -9 (-15 to -2)
+  wind, rain and storm energy: found 18%, by chance 3%, difference +15 (+10 to +21); right 13% of 954 alerts, 10.0 a year for each city; against wind -1 (-5 to +3)
+Large outage days for each city in the test: [1, 1, 3, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 9, 10, 10, 10, 11, 11, 11, 12, 12, 13, 13, 14, 15, 16, 16, 16, 16, 17, 17, 19, 19, 20, 20, 20, 21, 22, 22, 26, 27, 28, 29, 42]
+
+WITH THE UNEVEN CITIES TOO, 24 hours before: 57 cities, 38,133 city-days, 1,079 large outage days, weights [0.51 0.42 0.41]
+  wind: found 14%, by chance 4%, difference +10 (+5 to +14); right 11% of 1,313 alerts, 12.6 a year for each city
+  rain: found 7%, by chance 2%, difference +5 (+3 to +7); right 9% of 829 alerts, 7.9 a year for each city; against wind -7 (-12 to -2)
+  wind, rain and storm energy: found 14%, by chance 2%, difference +12 (+8 to +16); right 14% of 1,085 alerts, 10.4 a year for each city; against wind +0 (-3 to +3)
+
+WITH THE UNEVEN CITIES TOO, 48 hours before: 57 cities, 38,133 city-days, 1,079 large outage days, weights [0.48 0.41 0.36]
+  wind: found 13%, by chance 3%, difference +9 (+5 to +14); right 11% of 1,241 alerts, 11.9 a year for each city
+  rain: found 7%, by chance 2%, difference +5 (+3 to +8); right 8% of 943 alerts, 9.0 a year for each city; against wind -5 (-10 to -1)
+  wind, rain and storm energy: found 12%, by chance 2%, difference +10 (+6 to +14); right 13% of 1,015 alerts, 9.7 a year for each city; against wind -0 (-3 to +3)
+
+ONLY TO LOOK, South, 24 hours before: 12 cities, 8,028 city-days, 171 large outage days, weights [0.58 0.36 0.38]
+  wind: found 25%, by chance 4%, difference +20 (+13 to +27); right 12% of 363 alerts, 16.5 a year for each city
+  rain: found 9%, by chance 3%, difference +7 (+1 to +13); right 8% of 206 alerts, 9.4 a year for each city; against wind -15 (-24 to -6)
+  wind, rain and storm energy: found 26%, by chance 4%, difference +22 (+14 to +30); right 16% of 275 alerts, 12.5 a year for each city; against wind +1 (-6 to +8)
+
+ONLY TO LOOK, South, 48 hours before: 12 cities, 8,028 city-days, 171 large outage days, weights [0.59 0.41 0.33]
+  wind: found 24%, by chance 4%, difference +20 (+12 to +27); right 13% of 318 alerts, 14.5 a year for each city
+  rain: found 9%, by chance 3%, difference +6 (+1 to +11); right 7% of 223 alerts, 10.1 a year for each city; against wind -15 (-24 to -6)
+  wind, rain and storm energy: found 19%, by chance 3%, difference +16 (+9 to +22); right 12% of 264 alerts, 12.0 a year for each city; against wind -5 (-12 to +2)
+
+ONLY TO LOOK, Southeast, 24 hours before: 21 cities, 14,049 city-days, 305 large outage days, weights [0.74 0.53 0.46]
+  wind: found 27%, by chance 4%, difference +23 (+13 to +32); right 17% of 490 alerts, 12.7 a year for each city
+  rain: found 7%, by chance 2%, difference +5 (+1 to +10); right 7% of 298 alerts, 7.7 a year for each city; against wind -19 (-31 to -8)
+  wind, rain and storm energy: found 25%, by chance 3%, difference +22 (+13 to +30); right 18% of 418 alerts, 10.9 a year for each city; against wind -2 (-6 to +3)
+
+ONLY TO LOOK, Southeast, 48 hours before: 21 cities, 14,049 city-days, 305 large outage days, weights [0.67 0.45 0.43]
+  wind: found 26%, by chance 4%, difference +23 (+13 to +31); right 16% of 494 alerts, 12.8 a year for each city
+  rain: found 13%, by chance 3%, difference +11 (+5 to +17); right 11% of 370 alerts, 9.6 a year for each city; against wind -13 (-23 to -2)
+  wind, rain and storm energy: found 25%, by chance 3%, difference +22 (+13 to +30); right 17% of 447 alerts, 11.6 a year for each city; against wind -1 (-8 to +7)
+
+ONLY TO LOOK, Central-West, 24 hours before: 4 cities, 2,676 city-days, 40 large outage days, weights [ 0.51 -0.2   0.53]
+  wind: found 0%, by chance 3%, difference -3 (-4 to -2); right 0% of 68 alerts, 9.3 a year for each city
+  rain: found 0%, by chance 2%, difference -2 (-2 to -1); right 0% of 43 alerts, 5.9 a year for each city; against wind +0 (+0 to +0)
+  wind, rain and storm energy: found 10%, by chance 5%, difference +5 (-3 to +14); right 3% of 127 alerts, 17.3 a year for each city; against wind +10 (+2 to +19)
+
+ONLY TO LOOK, Central-West, 48 hours before: 4 cities, 2,676 city-days, 40 large outage days, weights [ 0.39 -0.05  0.34]
+  wind: found 2%, by chance 3%, difference -0 (-3 to +7); right 2% of 63 alerts, 8.6 a year for each city
+  rain: found 5%, by chance 2%, difference +3 (-2 to +11); right 5% of 43 alerts, 5.9 a year for each city; against wind +2 (-7 to +11)
+  wind, rain and storm energy: found 18%, by chance 5%, difference +12 (+1 to +24); right 6% of 112 alerts, 15.3 a year for each city; against wind +15 (+4 to +27)
+
+ONLY TO LOOK, Northeast, 24 hours before: 10 cities, 6,690 city-days, 130 large outage days, weights [0.1  0.53 0.49]
+  wind: found 7%, by chance 3%, difference +4 (-0 to +9); right 4% of 222 alerts, 12.1 a year for each city
+  rain: found 16%, by chance 2%, difference +14 (+6 to +23); right 15% of 139 alerts, 7.6 a year for each city; against wind +9 (+0 to +20)
+  wind, rain and storm energy: found 13%, by chance 2%, difference +11 (+6 to +17); right 13% of 133 alerts, 7.3 a year for each city; against wind +6 (-2 to +14)
+
+ONLY TO LOOK, Northeast, 48 hours before: 10 cities, 6,690 city-days, 130 large outage days, weights [0.09 0.61 0.33]
+  wind: found 5%, by chance 3%, difference +2 (-2 to +7); right 3% of 221 alerts, 12.1 a year for each city
+  rain: found 8%, by chance 2%, difference +7 (+1 to +15); right 8% of 132 alerts, 7.2 a year for each city; against wind +3 (-5 to +13)
+  wind, rain and storm energy: found 6%, by chance 1%, difference +5 (+1 to +10); right 7% of 108 alerts, 5.9 a year for each city; against wind +1 (-6 to +8)
+
+ONLY TO LOOK, North, 24 hours before: 5 cities, 3,345 city-days, 34 large outage days, weights [ 0.18 -0.02  0.11]
+  wind: found 0%, by chance 2%, difference -2 (-3 to -1); right 0% of 77 alerts, 8.4 a year for each city
+  rain: found 3%, by chance 3%, difference +0 (-3 to +7); right 1% of 93 alerts, 10.1 a year for each city; against wind +3 (+0 to +10)
+  wind, rain and storm energy: found 0%, by chance 2%, difference -2 (-2 to -1); right 0% of 62 alerts, 6.8 a year for each city; against wind +0 (+0 to +0)
+
+ONLY TO LOOK, North, 48 hours before: 5 cities, 3,345 city-days, 34 large outage days, weights [0.22 0.14 0.09]
+  wind: found 3%, by chance 2%, difference +1 (-3 to +8); right 1% of 84 alerts, 9.2 a year for each city
+  rain: found 9%, by chance 4%, difference +5 (-3 to +16); right 2% of 121 alerts, 13.2 a year for each city; against wind +6 (-6 to +18)
+  wind, rain and storm energy: found 3%, by chance 3%, difference -0 (-4 to +5); right 1% of 104 alerts, 11.3 a year for each city; against wind +0 (-9 to +8)
+
+SANTO ANDRÉ, one electrical set, 24 hours before: 1 cities, 669 city-days, 11 large outage days, weights [0.29 0.46 0.94]
+  wind: found 27%, by chance 3%, difference +24 (-3 to +53); right 14% of 22 alerts, 12.0 a year for each city
+  rain: found 9%, by chance 1%, difference +8 (-2 to +32); right 12% of 8 alerts, 4.4 a year for each city; against wind -18 (-53 to +25)
+  wind, rain and storm energy: found 9%, by chance 3%, difference +6 (-5 to +23); right 5% of 22 alerts, 12.0 a year for each city; against wind -18 (-50 to +0)
+
+SANTO ANDRÉ, one electrical set, 48 hours before: 1 cities, 669 city-days, 11 large outage days, weights [0.38 0.69 0.79]
+  wind: found 36%, by chance 4%, difference +32 (-5 to +64); right 13% of 30 alerts, 16.4 a year for each city
+  rain: found 9%, by chance 2%, difference +7 (-3 to +30); right 7% of 14 alerts, 7.6 a year for each city; against wind -27 (-67 to +25)
+  wind, rain and storm energy: found 18%, by chance 3%, difference +15 (-3 to +39); right 11% of 19 alerts, 10.4 a year for each city; against wind -18 (-55 to +25)
+
+ADDED AFTER THE RESULT, 24 hours before, wind alone, the 52 cities
+  All, days above 1 times the level: 19% (12% to 26%), by chance 4%, 680 days
+  All, days above 2 times the level: 28% (17% to 38%), by chance 4%, 239 days
+  All, days above 5 times the level: 48% (26% to 67%), by chance 4%, 52 days
+  All, days above 10 times the level: 55% (30% to 80%), by chance 4%, 22 days
+  All, hours without power: 16% (9% to 21%), by chance 3%
+  South and Southeast, days above 1 times the level: 26% (17% to 34%), by chance 4%, 476 days
+  South and Southeast, days above 2 times the level: 33% (21% to 44%), by chance 4%, 185 days
+  South and Southeast, days above 5 times the level: 52% (28% to 71%), by chance 4%, 46 days
+  South and Southeast, days above 10 times the level: 60% (33% to 88%), by chance 4%, 20 days
+  South and Southeast, hours without power: 23% (14% to 31%), by chance 4%
+  Other regions, days above 1 times the level: 4% (1% to 8%), by chance 3%, 204 days
+  Other regions, days above 2 times the level: 11% (2% to 22%), by chance 3%, 54 days
+  Other regions, days above 5 times the level: 17% (0% to 50%), by chance 4%, 6 days
+  Other regions, days above 10 times the level: 0% (0% to 0%), by chance 3%, 2 days
+  Other regions, hours without power: 3% (2% to 4%), by chance 3%
+  The 52 days above 5 times the level are 34 dates in 24 weeks, 30 cities. Weeks with most: [(np.int64(8), '2026-07-29'), (np.int64(7), '2025-12-10'), (np.int64(5), '2025-09-17'), (np.int64(4), '2025-11-05'), (np.int64(2), '2026-09-16')]
+  South and Southeast, 33 cities: right 14% of the alerts. Wind level for an alert: from 31 to 67 km/h, middle 48. Hours per customer of a large day: middle city 0.14
+  All 52 cities: middle level of a large day 0.14 hours per customer

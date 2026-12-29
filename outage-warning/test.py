@@ -134,3 +134,34 @@ for region in ("South", "Southeast", "Central-West", "Northeast", "North"):
         run(*pick(some), f"ONLY TO LOOK, {region}")
 if "3547809" in where:
     run(*pick([where["3547809"]]), "SANTO ANDRÉ, one electrical set")
+
+# Added after the result: are the worst days easier to foresee? And how much of the time without power falls on alert days?
+print("\nADDED AFTER THE RESULT, 24 hours before, wind alone, the 52 cities")
+weeks = np.unique(WEEK[~LEARN])
+at = np.searchsorted(weeks, WEEK[~LEARN])
+draws = np.array([np.bincount(rng.integers(0, len(weeks), len(weeks)), minlength=len(weeks)) for _ in range(2000)], float)
+gust = sky[0, 0]
+limit = np.array([level(loss[i][LEARN], 0.02) for i in range(len(cities))])
+alarm = np.array([level(gust[i][LEARN], 10 / 366) for i in range(len(cities))])
+
+
+def share(which, weight, name):
+    top = sum(np.bincount(at, (weight(i) * (gust[i] >= alarm[i]))[~LEARN], len(weeks)) for i in which)
+    all_ = sum(np.bincount(at, weight(i)[~LEARN], len(weeks)) for i in which)
+    luck = sum(weight(i)[~LEARN].sum() * (gust[i] >= alarm[i])[~LEARN].mean() for i in which) / all_.sum()
+    a = np.nanpercentile((draws @ top) / np.maximum(draws @ all_, 1e-9), [2.5, 97.5])
+    print(f"  {name}: {100 * top.sum() / all_.sum():.0f}% ({100 * a[0]:.0f}% to {100 * a[1]:.0f}%), by chance {100 * luck:.0f}%" + (f", {int(all_.sum())} days" if "days" in name else ""))
+
+
+places = {"All": main, "South and Southeast": [i for i in main if REGION.get(info[cities[i]]["name"][-2:]) in ("South", "Southeast")],
+          "Other regions": [i for i in main if REGION.get(info[cities[i]]["name"][-2:]) not in ("South", "Southeast")]}
+for place, which in places.items():
+    for times in (1, 2, 5, 10):
+        share(which, lambda i, t=times: (loss[i] > t * limit[i]).astype(float), f"{place}, days above {times} times the level")
+    share(which, lambda i: loss[i], f"{place}, hours without power")
+worst = [(DAYS[d], i) for i in main for d in np.where(~LEARN & (loss[i] > 5 * limit[i]))[0]]
+print(f"  The {len(worst)} days above 5 times the level are {len({d for d, _ in worst})} dates in {len({WEEK[DAYS.index(d)] for d, _ in worst})} weeks, {len({i for _, i in worst})} cities. Weeks with most:", sorted(((n, str(TEST + timedelta(7 * int(w)))) for w, n in zip(*np.unique([WEEK[DAYS.index(d)] for d, _ in worst], return_counts=True))), reverse=True)[:5])
+some = [i for i in main if REGION.get(info[cities[i]]["name"][-2:]) in ("South", "Southeast")]
+hits = sum(((gust[i] >= alarm[i]) & (loss[i] > limit[i]))[~LEARN].sum() for i in some)
+print(f"  South and Southeast, {len(some)} cities: right {100 * hits / sum((gust[i] >= alarm[i])[~LEARN].sum() for i in some):.0f}% of the alerts. Wind level for an alert: from {min(alarm[i] for i in some):.0f} to {max(alarm[i] for i in some):.0f} km/h, middle {np.median([alarm[i] for i in some]):.0f}. Hours per customer of a large day: middle city {np.median([limit[i] for i in some]):.2f}")
+print(f"  All {len(main)} cities: middle level of a large day {np.median([limit[i] for i in main]):.2f} hours per customer")

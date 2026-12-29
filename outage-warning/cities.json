@@ -1,0 +1,307 @@
+{
+"3550308": {
+"name": "São Paulo/SP",
+"customers": 4031592.0,
+"company": "61695227000193"
+},
+"3304557": {
+"name": "Rio de Janeiro/RJ",
+"customers": 2218519.0,
+"company": "60444437000146"
+},
+"5300108": {
+"name": "Brasília/DF",
+"customers": 1172693.0,
+"company": "7522669000192"
+},
+"2304400": {
+"name": "Fortaleza/CE",
+"customers": 1002348.0,
+"company": "7047251000170"
+},
+"2927408": {
+"name": "Salvador/BA",
+"customers": 820557.0,
+"company": "15139629000194"
+},
+"4106902": {
+"name": "Curitiba/PR",
+"customers": 599205.0,
+"company": "4368898000106"
+},
+"1501402": {
+"name": "Belém/PA",
+"customers": 564532.0,
+"company": "4895728000180"
+},
+"1302603": {
+"name": "Manaus/AM",
+"customers": 530876.0,
+"company": "2341467000120"
+},
+"2111300": {
+"name": "São Luís/MA",
+"customers": 529544.0,
+"company": "6272793000184"
+},
+"4314902": {
+"name": "Porto Alegre/RS",
+"customers": 528832.0,
+"company": "8467115000100"
+},
+"3518800": {
+"name": "Guarulhos/SP",
+"customers": 511987.0,
+"company": "2302100000106"
+},
+"2611606": {
+"name": "Recife/PE",
+"customers": 350932.0,
+"company": "10835932000108"
+},
+"3106200": {
+"name": "Belo Horizonte/MG",
+"customers": 333703.0,
+"company": "6981180000116"
+},
+"2211001": {
+"name": "Teresina/PI",
+"customers": 319006.0,
+"company": "6840748000189"
+},
+"2704302": {
+"name": "Maceió/AL",
+"customers": 293279.0,
+"company": "12272084000100"
+},
+"3543402": {
+"name": "Ribeirão Preto/SP",
+"customers": 230774.5,
+"company": "33050196000188"
+},
+"4205407": {
+"name": "Florianópolis/SC",
+"customers": 228633.0,
+"company": "8336783000190"
+},
+"5208707": {
+"name": "Goiânia/GO",
+"customers": 215806.0,
+"company": "1543032000104"
+},
+"3509502": {
+"name": "Campinas/SP",
+"customers": 208104.0,
+"company": "33050196000188"
+},
+"2507507": {
+"name": "João Pessoa/PB",
+"customers": 202726.0,
+"company": "9095183000140"
+},
+"5002704": {
+"name": "Campo Grande/MS",
+"customers": 191518.0,
+"company": "15413826000150"
+},
+"4209102": {
+"name": "Joinville/SC",
+"customers": 177724.0,
+"company": "8336783000190"
+},
+"4314407": {
+"name": "Pelotas/RS",
+"customers": 165354.0,
+"company": "8467115000100"
+},
+"2800308": {
+"name": "Aracaju/SE",
+"customers": 160780.0,
+"company": "13017462000163"
+},
+"2611101": {
+"name": "Petrolina/PE",
+"customers": 151897.0,
+"company": "10835932000108"
+},
+"5103403": {
+"name": "Cuiabá/MT",
+"customers": 150917.0,
+"company": "3467321000199"
+},
+"1600303": {
+"name": "Macapá/AP",
+"customers": 139364.0,
+"company": "5965546000109"
+},
+"2408102": {
+"name": "Natal/RN",
+"customers": 137772.0,
+"company": "8324196000181"
+},
+"2504009": {
+"name": "Campina Grande/PB",
+"customers": 135963.0,
+"company": "9095183000140"
+},
+"1400100": {
+"name": "Boa Vista/RR",
+"customers": 134375.0,
+"company": "2341470000144"
+},
+"3552205": {
+"name": "Sorocaba/SP",
+"customers": 134129.0,
+"company": "4172213000151"
+},
+"2307304": {
+"name": "Juazeiro do Norte/CE",
+"customers": 132366.0,
+"company": "7047251000170"
+},
+"3303906": {
+"name": "Petrópolis/RJ",
+"customers": 129876.0,
+"company": "33050071000158"
+},
+"3538709": {
+"name": "Piracicaba/SP",
+"customers": 129152.0,
+"company": "33050196000188"
+},
+"3518701": {
+"name": "Guarujá/SP",
+"customers": 120736.0,
+"company": "2328280000197"
+},
+"3303500": {
+"name": "Nova Iguaçu/RJ",
+"customers": 112428.0,
+"company": "60444437000146"
+},
+"3303401": {
+"name": "Nova Friburgo/RJ",
+"customers": 111847.0,
+"company": "19527639000158"
+},
+"3303302": {
+"name": "Niterói/RJ",
+"customers": 111574.0,
+"company": "33050071000158"
+},
+"5107602": {
+"name": "Rondonópolis/MT",
+"customers": 108148.0,
+"company": "3467321000199"
+},
+"2105302": {
+"name": "Imperatriz/MA",
+"customers": 104751.0,
+"company": "6272793000184"
+},
+"1100205": {
+"name": "Porto Velho/RO",
+"customers": 100248.0,
+"company": "5914650000166"
+},
+"3304904": {
+"name": "São Gonçalo/RJ",
+"customers": 99124.0,
+"company": "33050071000158"
+},
+"3301009": {
+"name": "Campos dos Goytacazes/RJ",
+"customers": 98966.0,
+"company": "33050071000158"
+},
+"4108304": {
+"name": "Foz do Iguaçu/PR",
+"customers": 98434.0,
+"company": "4368898000106"
+},
+"1721000": {
+"name": "Palmas/TO",
+"customers": 97512.0,
+"company": "25086034000171"
+},
+"4315602": {
+"name": "Rio Grande/RS",
+"customers": 95382.0,
+"company": "8467115000100"
+},
+"3525904": {
+"name": "Jundiaí/SP",
+"customers": 95169.0,
+"company": "4172213000151"
+},
+"1506807": {
+"name": "Santarém/PA",
+"customers": 94176.0,
+"company": "4895728000180"
+},
+"4305108": {
+"name": "Caxias do Sul/RS",
+"customers": 93866.0,
+"company": "2016440000162"
+},
+"3503208": {
+"name": "Araraquara/SP",
+"customers": 93054.0,
+"company": "33050196000188"
+},
+"1505536": {
+"name": "Parauapebas/PA",
+"customers": 88397.0,
+"company": "4895728000180"
+},
+"3151800": {
+"name": "Poços de Caldas/MG",
+"customers": 87362.0,
+"company": "23664303000104"
+},
+"3301702": {
+"name": "Duque de Caxias/RJ",
+"customers": 86106.0,
+"company": "60444437000146"
+},
+"4104808": {
+"name": "Cascavel/PR",
+"customers": 84982.0,
+"company": "4368898000106"
+},
+"3526902": {
+"name": "Limeira/SP",
+"customers": 84584.0,
+"company": "2328280000197"
+},
+"3549904": {
+"name": "São José dos Campos/SP",
+"customers": 82392.0,
+"company": "2302100000106"
+},
+"3555406": {
+"name": "Ubatuba/SP",
+"customers": 81516.0,
+"company": "2328280000197"
+},
+"4119905": {
+"name": "Ponta Grossa/PR",
+"customers": 80979.0,
+"company": "4368898000106"
+},
+"4113700": {
+"name": "Londrina/PR",
+"customers": 79126.0,
+"company": "4368898000106"
+},
+"4314100": {
+"name": "Passo Fundo/RS",
+"customers": 77124.0,
+"company": "2016440000162"
+},
+"3547809": {
+"name": "Santo André/SP",
+"customers": 51918.0,
+"company": "61695227000193"
+}
+}
