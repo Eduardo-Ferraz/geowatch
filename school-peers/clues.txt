@@ -1,0 +1,40 @@
+teacher stability, % of schools in the two highest groups. São Bernardo 68.9, Santo André 31.6
+  the 298 chosen pairs:
+    297 pairs, 45 regions: higher in the city ahead 59% (44% to 74%), each region once; 51% counting each pair; middle difference +0.4
+  the 199 with networks alike in grades:
+    198 pairs, 42 regions: higher in the city ahead 57% (40% to 74%), each region once; 53% counting each pair; middle difference +1.6
+  -> not clear
+  only to look, the 221 ahead in all five exams:
+    220 pairs, 39 regions: higher in the city ahead 60% (44% to 76%), each region once; 53% counting each pair; middle difference +1.5
+preschool hours per day. São Bernardo 5.6, Santo André 4.2
+  the 298 chosen pairs:
+    282 pairs, 42 regions: higher in the city ahead 59% (43% to 73%), each region once; 56% counting each pair; middle difference +0.2
+  the 199 with networks alike in grades:
+    185 pairs, 38 regions: higher in the city ahead 57% (40% to 73%), each region once; 55% counting each pair; middle difference +0.1
+  -> not clear
+  only to look, the 221 ahead in all five exams:
+    209 pairs, 37 regions: higher in the city ahead 54% (38% to 70%), each region once; 56% counting each pair; middle difference +0.2
+hours per day, 1st to 5th grade. São Bernardo 5.8, Santo André 5.3
+  the 298 chosen pairs:
+    280 pairs, 44 regions: higher in the city ahead 48% (33% to 64%), each region once; 62% counting each pair; middle difference +0.3
+  the 199 with networks alike in grades:
+    186 pairs, 41 regions: higher in the city ahead 49% (32% to 66%), each region once; 59% counting each pair; middle difference +0.3
+  -> not clear
+  only to look, the 221 ahead in all five exams:
+    209 pairs, 39 regions: higher in the city ahead 51% (35% to 66%), each region once; 62% counting each pair; middle difference +0.3
+degree fit, % of teachers in group 1. São Bernardo 90.8, Santo André 96.2
+  the 298 chosen pairs:
+    298 pairs, 45 regions: higher in the city ahead 69% (55% to 81%), each region once; 57% counting each pair; middle difference +2.2
+  the 199 with networks alike in grades:
+    199 pairs, 42 regions: higher in the city ahead 73% (58% to 87%), each region once; 56% counting each pair; middle difference +1.8
+  -> HOLDS
+  only to look, the 221 ahead in all five exams:
+    221 pairs, 39 regions: higher in the city ahead 69% (54% to 82%), each region once; 59% counting each pair; middle difference +2.5
+pupils per class, 1st to 5th grade (not a clue). São Bernardo 26.2, Santo André 24.9
+  the 298 chosen pairs:
+    294 pairs, 45 regions: higher in the city ahead 50% (35% to 65%), each region once; 47% counting each pair; middle difference -0.4
+  the 199 with networks alike in grades:
+    197 pairs, 42 regions: higher in the city ahead 48% (32% to 64%), each region once; 49% counting each pair; middle difference -0.4
+  -> not clear
+  only to look, the 221 ahead in all five exams:
+    218 pairs, 39 regions: higher in the city ahead 49% (34% to 66%), each region once; 46% counting each pair; middle difference -0.5
