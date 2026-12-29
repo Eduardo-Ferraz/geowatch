@@ -22,3 +22,13 @@ Rows are left out, and counted, if they have no signing date, no homes, no value
 ## What it cannot say
 
 The program sets a ceiling for the price of each home, so projects cluster near the ceiling and the cost of building may be lower. The value may include land in some types. The file does not say which method or material was used. No company is named.
+
+## Added on December 29 after reading the header and the first three rows, before any count
+
+The file has a column that the dictionary does not list: `dt_termino_obra`, end of works. So time can be measured after all:
+
+- **Time from signing to the end of works**, in months. Projects not finished on the date of the file (October 31, 2026) count as "not yet", so slow projects are not lost: the middle time is read from a survival curve (Kaplan-Meier). Cancelled projects leave the count of time and are reported apart.
+- First, a check of the column: how many completed projects have it, how many have a date before the signing or after the date of the file, and how many dates fall on the first day of a month.
+- Question 4 becomes: in the same groups, do large projects take longer? Measured on projects signed up to 2018, with "not yet" counted as longer than any finished one.
+
+End of works is not the handover of keys, which may come later.
