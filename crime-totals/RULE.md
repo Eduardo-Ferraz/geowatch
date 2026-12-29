@@ -37,3 +37,10 @@ Even a trusted change is a change in **reports**. This check cannot say whether 
 ## What stays out
 
 No count of any city is published here, only totals and shares for states. No organized crime layer: these files do not say who was responsible.
+
+## Added on December 29 after listing the crimes in the 2024 file, before opening any number of the new crime
+
+The Ministry's file has **no city rows for vehicle robberies**. It has 648: two for each state and month, one of them the Federal Police. Only 11 of its 30 kinds of record go down to the city. So the comparison suggested in the issue cannot be made with this source.
+
+- **City sums against state totals: intentional homicide ("homicídio doloso"), victims, 2024.** Same states, same rules.
+- **Vehicle robberies**: the state row against the total of each edition of the Mapa, for the same states. And I will look, in the five states, for an official file with vehicle robberies by city.
