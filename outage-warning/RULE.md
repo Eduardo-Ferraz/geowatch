@@ -49,3 +49,9 @@ The files have gaps, so a city is left out when its years cannot be compared:
 That leaves 52 cities. The other cities are not replaced. The result with only the cities without rows left out is reported beside it.
 
 2024 has the flood of Porto Alegre. Its level for a large day is therefore high (4.6 hours per customer, the middle city has 0.14).
+
+## Corrections after an independent review
+
+- 17 of the 52 cities have one or two whole months without any row (checks.txt has the list). The test counted them as months without outages. Leaving them out gives the same table.
+- Porto Alegre's level for a large day is 1.8 hours per customer in the test, which starts on January 20, 2024. The 4.6 written above used the whole year.
+- The worst days ("5 times the level"), the hours without power and the grouping "South and Southeast" against the others were looked at after the first result.

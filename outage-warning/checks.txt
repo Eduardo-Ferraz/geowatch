@@ -1,0 +1,8 @@
+Cities with whole months without a row: 17 of 52: {'Rio de Janeiro/RJ': ['2026-04'], 'Curitiba/PR': ['2025-06'], 'Florianópolis/SC': ['2026-02'], 'Joinville/SC': ['2026-02'], 'Sorocaba/SP': ['2024-10', '2026-09'], 'Petrópolis/RJ': ['2025-11'], 'Nova Iguaçu/RJ': ['2026-04'], 'Niterói/RJ': ['2025-11'], 'Porto Velho/RO': ['2025-02', '2026-02'], 'São Gonçalo/RJ': ['2025-11'], 'Campos dos Goytacazes/RJ': ['2025-11'], 'Foz do Iguaçu/PR': ['2025-06'], 'Jundiaí/SP': ['2024-10', '2026-09'], 'Duque de Caxias/RJ': ['2026-04'], 'Cascavel/PR': ['2025-06'], 'Ponta Grossa/PR': ['2025-06'], 'Londrina/PR': ['2025-06']}
+52 cities, wind 24 h: found 19.4% of 680, chance 3.6%, right 10.8% of 1220 | without the empty months: found 19.4% of 676, chance 3.6%, right 10.7% of 1219
+South and Southeast, wind 24 h: found 25.8% of 476, chance 3.9%, right 14.4% of 853 | without the empty months: found 25.8% of 472, chance 3.9%, right 14.3% of 852
+Other regions, wind 24 h: found 4.4% of 204, chance 2.9%, right 2.5% of 367 | without the empty months: found 4.4% of 204, chance 2.9%, right 2.5% of 367
+Salvador, wind 24 h: found 41.7% of 12, chance 8.2%, right 9.1% of 55 | without the empty months: found 41.7% of 12, chance 8.2%, right 9.1% of 55
+Above 5 times, South and Southeast: found 24 of 46; the three best weeks give 16; without them 8 of 26
+Porto Alegre, level of a large day from January 20, 2024, as in the test: 1.8 hours per customer
+Santo André against the first study: 0 of 304 days with another GFS gust
