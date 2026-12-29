@@ -20,3 +20,10 @@
       after  1 paid: page R$ 39,497, rule R$ 40,756, short by R$ 1,260 (3.1%); with insurance, short by R$ 3,266 (7.6%)
       after 12 paid: page R$ 33,248, rule R$ 34,095, short by R$ 847 (2.5%); with insurance, short by R$ 2,212 (6.2%)
       after 24 paid: page R$ 24,678, rule R$ 25,119, short by R$ 441 (1.8%); with insurance, short by R$ 1,162 (4.4%)
+
+3. Bank rates of the week that starts on 2026-12-07, read again: 768 rows
+   personal: middle 6.75, page 6.75; rates of the page that are not in the source: 0 of 17
+   vehicle: middle 1.85, page 1.85; rates of the page that are not in the source: 0 of 12
+   inss: middle 1.82, page 1.82; rates of the page that are not in the source: 0 of 15
+   public: middle 1.84, page 1.84; rates of the page that are not in the source: 0 of 15
+   private: middle 3.5, page 3.5; rates of the page that are not in the source: 0 of 16

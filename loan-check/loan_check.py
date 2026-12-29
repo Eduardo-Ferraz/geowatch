@@ -5,8 +5,9 @@ python loan_check.py <folder of the pull request>
 1. Invents loans with a known rate, pays them month by month in a ledger with 70 digits, and compares with the page.
 2. Compares the amount "to pay it off now" with what the rule of Brazil's Central Bank gives: Resolution CMN 5,004/2022,
    article 7, orders the use of the interest rate of the contract, not the rate with tax and fees.
+3. Reads the bank rates again from the Central Bank, for the week that the page shows.
 """
-import json, random, subprocess, sys
+import json, random, statistics, subprocess, sys, urllib.parse, urllib.request
 from decimal import Decimal as D, getcontext
 from pathlib import Path
 
@@ -114,5 +115,22 @@ def payoff():
             print(f"      after {done:2d} paid: page R$ {page:,.0f}, rule R$ {rule:,.0f}, short by R$ {rule - page:,.0f} ({100 * (rule - page) / rule:.1f}%); with insurance, short by R$ {rule2 - page2:,.0f} ({100 * (rule2 - page2) / rule2:.1f}%)")
 
 
+def bank_rates(folder):
+    loans = json.loads((Path(folder) / "data/loan-rates.json").read_text(encoding="utf-8"))["loans"]
+    names = {"personal": ("Crédito pessoal não consignado - Prefixado", 30), "vehicle": ("Aquisição de veículos - Prefixado", 10),
+             "inss": ("Crédito pessoal consignado INSS - Prefixado", 5), "public": ("Crédito pessoal consignado público - Prefixado", 8),
+             "private": ("Crédito pessoal consignado privado - Prefixado", 15)}
+    week = loans["personal"]["period"][0]
+    query = urllib.parse.urlencode({"$format": "json", "$top": 10000, "$filter": f"InicioPeriodo eq '{week}'"}, quote_via=urllib.parse.quote)
+    rows = json.load(urllib.request.urlopen("https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/TaxasJurosDiariaPorInicioPeriodo?" + query, timeout=60))["value"]
+    print(f"\n3. Bank rates of the week that starts on {week}, read again: {len(rows)} rows")
+    for key, (name, ceiling) in names.items():
+        found = [float(r["TaxaJurosAoMes"]) for r in rows if r["Segmento"] == "PESSOA FÍSICA" and r["Modalidade"] == name]
+        middle = round(statistics.median(v for v in found if 0 < v <= ceiling), 2)
+        absent = [bank for bank, v in loans[key]["banks"].items() if v not in {round(f, 2) for f in found}]
+        print(f"   {key}: middle {middle}, page {loans[key]['middle']}; rates of the page that are not in the source: {len(absent)} of {len(loans[key]['banks'])}")
+
+
 compare(sys.argv[1])
 payoff()
+bank_rates(sys.argv[1])
