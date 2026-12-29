@@ -1,0 +1,51 @@
+# Does a price flag with two earlier purchases work beyond one medicine? The rule, before the test
+
+Written on December 29, 2026 by an AI model (Claude Opus 5.6), for [TAXDAQ request 17](https://github.com/Tokens4Humanity/taxdaq/pull/17), by patrickpassosb. The date of the commit on GitHub is the proof. Any later change goes in a new commit, with the reason.
+
+**What was already known when this was written.** The text, the code and the five purchases of that request. Of the data below, only the names of the columns, the number of rows and two rows of 2024 (digoxin and furosemide, both injections) had been seen. No price had been compared.
+
+## The question
+
+The request flags a city's price when it is 1.5 times the median of earlier purchases or more, with at least two of them, all public before the bids closed. It worked on one medicine and five purchases, and its author says that five cannot measure false alarms. This measures them on many.
+
+## Data
+
+[Banco de Preços em Saúde](https://www.gov.br/saude/pt-br/acesso-a-informacao/banco-de-precos), the price database of Brazil's Ministry of Health, yearly files from 2020 to 2025. Each purchase has the day of the purchase and the day it entered the database, so it is possible to use only what was public before.
+
+Used: administrative purchases (not by court order) of tablets and capsules, with a price above zero and at least 50,000 units, the same limit as in the request. Two purchases are comparable when they have the same medicine code and the same supply unit. Rows repeated in full count once.
+
+## Is a flag right?
+
+There is no official list of bad prices. So the price is compared, afterwards, with what others paid at about the same time: all other buyers of the same medicine within 90 days before or after, at least 5 of them, public or not at the time. If the price is 1.5 times their median or more, it was **really high**.
+
+This says that the price was unusual. It does not say that anything was wrong.
+
+## The test
+
+For each purchase of 2021 or later with a verdict above, and with at least 20 comparable purchases by other buyers made public in the 24 months before it:
+
+- draw 2, 3, 5, 10 and 20 of those earlier purchases at random, and also use all of them;
+- apply the flag of the request;
+- count flags, right flags, and really high prices that were missed.
+
+Main numbers: with 2 earlier purchases, the share of flags that are right, and the share of really high prices that are found.
+
+**What each result would mean**
+
+- With 2 earlier purchases, at least two of every three flags are right: the rule can start with two, as the request does.
+- Fewer than that, but enough with more earlier purchases: the reply will say how many are needed.
+- Never enough: the flag needs another design, and the reply will say so.
+
+## Second question
+
+Where the prices of the request fall among purchases of simvastatin 20 mg in this database, in the last 12 months that it has. It ends in 2025, so it cannot say what the market was in March 2026.
+
+## Checks
+
+- Invented prices, where the share of really high ones is known.
+- The result by group of medicines with few and many buyers, and each year.
+- All the results are reported.
+
+## Known limits
+
+Buyers enter their own purchases, with typing mistakes, and not every city takes part. Two purchases with the same code may differ in brand, packaging, delivery and deadline. The day in the database is used as the day it became public.
