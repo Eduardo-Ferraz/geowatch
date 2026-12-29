@@ -1,0 +1,269 @@
+17025 messages read, 0 numbers not read. 282 deadly records, 1037 deaths
+4556 cancellations. 9316 rain warnings, 4588 cancelled later
+  in 3006 of these, a new one for at least half of the same towns came within an hour
+
+MAIN: 282 records, 1037 deaths
+  first warning before the day: 251 records (89%), 969 deaths
+  first warning on the day: 19 records (7%), 32 deaths
+  first warning none: 12 records (4%), 36 deaths
+  compared with ordinary days: 282 records in 79 spells of rain
+  yellow or above, sent before the day: 89% of deadly days (89% of those compared), 47.2% of ordinary days, difference 28 to 54 points
+  orange or above, sent before the day: 70% of deadly days (70% of those compared), 20.8% of ordinary days, difference 37 to 57 points
+  red or above, sent before the day: 28% of deadly days (28% of those compared), 1.9% of ordinary days, difference 14 to 34 points
+  yellow or above, sent by the end of the day: 96% of deadly days (96% of those compared), 57.6% of ordinary days, difference 27 to 49 points
+  orange or above, sent by the end of the day: 82% of deadly days (82% of those compared), 30.4% of ordinary days, difference 41 to 59 points
+  red or above, sent by the end of the day: 45% of deadly days (45% of those compared), 2.6% of ordinary days, difference 23 to 58 points
+
+Without warnings cancelled or replaced before the day: 282 records, 1037 deaths
+  first warning before the day: 251 records (89%), 969 deaths
+  first warning on the day: 19 records (7%), 32 deaths
+  first warning none: 12 records (4%), 36 deaths
+  compared with ordinary days: 282 records in 79 spells of rain
+  yellow or above, sent before the day: 89% of deadly days (89% of those compared), 46.6% of ordinary days
+  orange or above, sent before the day: 70% of deadly days (70% of those compared), 20.1% of ordinary days
+  red or above, sent before the day: 28% of deadly days (28% of those compared), 1.5% of ordinary days
+  yellow or above, sent by the end of the day: 96% of deadly days (96% of those compared), 57.1% of ordinary days
+  orange or above, sent by the end of the day: 82% of deadly days (82% of those compared), 29.9% of ordinary days
+  red or above, sent by the end of the day: 45% of deadly days (45% of those compared), 2.2% of ordinary days
+
+Without any warning that was ever cancelled: 282 records, 1037 deaths
+  first warning before the day: 90 records (32%), 442 deaths
+  first warning on the day: 77 records (27%), 330 deaths
+  first warning none: 115 records (41%), 265 deaths
+  compared with ordinary days: 282 records in 79 spells of rain
+  yellow or above, sent before the day: 32% of deadly days (32% of those compared), 18.3% of ordinary days
+  orange or above, sent before the day: 23% of deadly days (23% of those compared), 7.9% of ordinary days
+  red or above, sent before the day: 10% of deadly days (10% of those compared), 0.5% of ordinary days
+  yellow or above, sent by the end of the day: 59% of deadly days (59% of those compared), 31.3% of ordinary days
+  orange or above, sent by the end of the day: 45% of deadly days (45% of those compared), 14.5% of ordinary days
+  red or above, sent by the end of the day: 22% of deadly days (22% of those compared), 1.0% of ordinary days
+
+Warnings that cover at least 12 hours of the day: 282 records, 1037 deaths
+  first warning before the day: 122 records (43%), 321 deaths
+  first warning on the day: 135 records (48%), 641 deaths
+  first warning none: 25 records (9%), 75 deaths
+  compared with ordinary days: 282 records in 79 spells of rain
+  yellow or above, sent before the day: 43% of deadly days (43% of those compared), 10.5% of ordinary days
+  orange or above, sent before the day: 35% of deadly days (35% of those compared), 5.2% of ordinary days
+  red or above, sent before the day: 17% of deadly days (17% of those compared), 1.0% of ordinary days
+  yellow or above, sent by the end of the day: 91% of deadly days (91% of those compared), 45.7% of ordinary days
+  orange or above, sent by the end of the day: 72% of deadly days (72% of those compared), 20.6% of ordinary days
+  red or above, sent by the end of the day: 32% of deadly days (32% of those compared), 1.5% of ordinary days
+
+The same, counting only the hours before a cancellation: 282 records, 1037 deaths
+  first warning before the day: 48 records (17%), 115 deaths
+  first warning on the day: 202 records (72%), 809 deaths
+  first warning none: 32 records (11%), 113 deaths
+  compared with ordinary days: 282 records in 79 spells of rain
+  yellow or above, sent before the day: 17% of deadly days (17% of those compared), 4.8% of ordinary days
+  orange or above, sent before the day: 15% of deadly days (15% of those compared), 2.7% of ordinary days
+  red or above, sent before the day: 4% of deadly days (4% of those compared), 0.5% of ordinary days
+  yellow or above, sent by the end of the day: 89% of deadly days (89% of those compared), 44.0% of ordinary days
+  orange or above, sent by the end of the day: 70% of deadly days (70% of those compared), 19.4% of ordinary days
+  red or above, sent by the end of the day: 32% of deadly days (32% of those compared), 1.1% of ordinary days
+
+As if every record were filed one day late: 282 records, 1037 deaths
+  first warning before the day: 237 records (84%), 927 deaths
+  first warning on the day: 26 records (9%), 69 deaths
+  first warning none: 19 records (7%), 41 deaths
+  compared with ordinary days: 282 records in 79 spells of rain
+  yellow or above, sent before the day: 84% of deadly days (84% of those compared), 47.2% of ordinary days
+  orange or above, sent before the day: 50% of deadly days (50% of those compared), 20.8% of ordinary days
+  red or above, sent before the day: 15% of deadly days (15% of those compared), 1.9% of ordinary days
+  yellow or above, sent by the end of the day: 93% of deadly days (93% of those compared), 57.6% of ordinary days
+  orange or above, sent by the end of the day: 73% of deadly days (73% of those compared), 30.4% of ordinary days
+  red or above, sent by the end of the day: 34% of deadly days (34% of those compared), 2.6% of ordinary days
+
+Day of the record or the day before: 282 records, 1037 deaths
+  first warning before the day: 268 records (95%), 1003 deaths
+  first warning on the day: 6 records (2%), 6 deaths
+  first warning none: 8 records (3%), 28 deaths
+  compared with ordinary days: 282 records in 79 spells of rain
+  yellow or above, sent before the day: 95% of deadly days (95% of those compared), 59.1% of ordinary days
+  orange or above, sent before the day: 76% of deadly days (76% of those compared), 31.2% of ordinary days
+  red or above, sent before the day: 35% of deadly days (35% of those compared), 2.9% of ordinary days
+  yellow or above, sent by the end of the day: 97% of deadly days (97% of those compared), 66.5% of ordinary days
+  orange or above, sent by the end of the day: 85% of deadly days (85% of those compared), 38.8% of ordinary days
+  red or above, sent by the end of the day: 47% of deadly days (47% of those compared), 3.6% of ordinary days
+
+Without the ten deadliest: 272 records, 531 deaths
+  first warning before the day: 242 records (89%), 477 deaths
+  first warning on the day: 19 records (7%), 32 deaths
+  first warning none: 11 records (4%), 22 deaths
+  compared with ordinary days: 272 records in 79 spells of rain
+  yellow or above, sent before the day: 89% of deadly days (89% of those compared), 47.4% of ordinary days
+  orange or above, sent before the day: 70% of deadly days (70% of those compared), 20.9% of ordinary days
+  red or above, sent before the day: 27% of deadly days (27% of those compared), 1.9% of ordinary days
+  yellow or above, sent by the end of the day: 96% of deadly days (96% of those compared), 57.8% of ordinary days
+  orange or above, sent by the end of the day: 82% of deadly days (82% of those compared), 30.6% of ordinary days
+  red or above, sent by the end of the day: 44% of deadly days (44% of those compared), 2.6% of ordinary days
+
+Without Rio Grande do Sul in April and May 2024: 226 records, 853 deaths
+  first warning before the day: 198 records (88%), 790 deaths
+  first warning on the day: 17 records (8%), 29 deaths
+  first warning none: 11 records (5%), 34 deaths
+  compared with ordinary days: 226 records in 79 spells of rain
+  yellow or above, sent before the day: 88% of deadly days (88% of those compared), 53.6% of ordinary days
+  orange or above, sent before the day: 67% of deadly days (67% of those compared), 23.0% of ordinary days
+  red or above, sent before the day: 23% of deadly days (23% of those compared), 1.3% of ordinary days
+  yellow or above, sent by the end of the day: 95% of deadly days (95% of those compared), 63.9% of ordinary days
+  orange or above, sent by the end of the day: 80% of deadly days (80% of those compared), 33.2% of ordinary days
+  red or above, sent by the end of the day: 35% of deadly days (35% of those compared), 2.1% of ordinary days
+
+Alagamentos: 9 records, 12 deaths
+  first warning before the day: 8 records (89%), 10 deaths
+  first warning on the day: 0 records (0%), 0 deaths
+  first warning none: 1 records (11%), 2 deaths
+  compared with ordinary days: 9 records in 9 spells of rain
+  yellow or above, sent before the day: 89% of deadly days (89% of those compared), 53.6% of ordinary days
+  orange or above, sent before the day: 56% of deadly days (56% of those compared), 27.0% of ordinary days
+  red or above, sent before the day: 22% of deadly days (22% of those compared), 3.0% of ordinary days
+  yellow or above, sent by the end of the day: 89% of deadly days (89% of those compared), 63.2% of ordinary days
+  orange or above, sent by the end of the day: 67% of deadly days (67% of those compared), 37.5% of ordinary days
+  red or above, sent by the end of the day: 44% of deadly days (44% of those compared), 3.8% of ordinary days
+
+Chuvas Intensas: 223 records, 919 deaths
+  first warning before the day: 200 records (90%), 862 deaths
+  first warning on the day: 14 records (6%), 25 deaths
+  first warning none: 9 records (4%), 32 deaths
+  compared with ordinary days: 223 records in 67 spells of rain
+  yellow or above, sent before the day: 90% of deadly days (90% of those compared), 44.2% of ordinary days
+  orange or above, sent before the day: 72% of deadly days (72% of those compared), 19.8% of ordinary days
+  red or above, sent before the day: 30% of deadly days (30% of those compared), 2.0% of ordinary days
+  yellow or above, sent by the end of the day: 96% of deadly days (96% of those compared), 54.6% of ordinary days
+  orange or above, sent by the end of the day: 84% of deadly days (84% of those compared), 29.2% of ordinary days
+  red or above, sent by the end of the day: 48% of deadly days (48% of those compared), 2.8% of ordinary days
+
+Enxurradas: 12 records, 26 deaths
+  first warning before the day: 12 records (100%), 26 deaths
+  first warning on the day: 0 records (0%), 0 deaths
+  first warning none: 0 records (0%), 0 deaths
+  compared with ordinary days: 12 records in 9 spells of rain
+  yellow or above, sent before the day: 100% of deadly days (100% of those compared), 42.6% of ordinary days
+  orange or above, sent before the day: 83% of deadly days (83% of those compared), 22.9% of ordinary days
+  red or above, sent before the day: 25% of deadly days (25% of those compared), 1.5% of ordinary days
+  yellow or above, sent by the end of the day: 100% of deadly days (100% of those compared), 54.1% of ordinary days
+  orange or above, sent by the end of the day: 92% of deadly days (92% of those compared), 33.0% of ordinary days
+  red or above, sent by the end of the day: 58% of deadly days (58% of those compared), 2.4% of ordinary days
+
+Inundações: 30 records, 56 deaths
+  first warning before the day: 25 records (83%), 49 deaths
+  first warning on the day: 4 records (13%), 6 deaths
+  first warning none: 1 records (3%), 1 deaths
+  compared with ordinary days: 30 records in 26 spells of rain
+  yellow or above, sent before the day: 83% of deadly days (83% of those compared), 65.8% of ordinary days
+  orange or above, sent before the day: 53% of deadly days (53% of those compared), 24.5% of ordinary days
+  red or above, sent before the day: 13% of deadly days (13% of those compared), 1.1% of ordinary days
+  yellow or above, sent by the end of the day: 97% of deadly days (97% of those compared), 75.5% of ordinary days
+  orange or above, sent by the end of the day: 67% of deadly days (67% of those compared), 34.6% of ordinary days
+  red or above, sent by the end of the day: 23% of deadly days (23% of those compared), 1.5% of ordinary days
+
+Movimento de Massa: 8 records, 24 deaths
+  first warning before the day: 6 records (75%), 22 deaths
+  first warning on the day: 1 records (12%), 1 deaths
+  first warning none: 1 records (12%), 1 deaths
+  compared with ordinary days: 8 records in 7 spells of rain
+  yellow or above, sent before the day: 75% of deadly days (75% of those compared), 61.5% of ordinary days
+  orange or above, sent before the day: 75% of deadly days (75% of those compared), 25.9% of ordinary days
+  red or above, sent before the day: 38% of deadly days (38% of those compared), 1.0% of ordinary days
+  yellow or above, sent by the end of the day: 88% of deadly days (88% of those compared), 73.7% of ordinary days
+  orange or above, sent by the end of the day: 75% of deadly days (75% of those compared), 36.7% of ordinary days
+  red or above, sent by the end of the day: 38% of deadly days (38% of those compared), 1.4% of ordinary days
+
+2021: 16 records, 23 deaths
+  first warning before the day: 13 records (81%), 17 deaths
+  first warning on the day: 1 records (6%), 1 deaths
+  first warning none: 2 records (12%), 5 deaths
+  compared with ordinary days: 16 records in 5 spells of rain
+  yellow or above, sent before the day: 81% of deadly days (81% of those compared), 45.3% of ordinary days
+  orange or above, sent before the day: 62% of deadly days (62% of those compared), 19.5% of ordinary days
+  red or above, sent before the day: 25% of deadly days (25% of those compared), 0.9% of ordinary days
+  yellow or above, sent by the end of the day: 88% of deadly days (88% of those compared), 52.9% of ordinary days
+  orange or above, sent by the end of the day: 69% of deadly days (69% of those compared), 26.5% of ordinary days
+  red or above, sent by the end of the day: 31% of deadly days (31% of those compared), 1.5% of ordinary days
+
+2022: 81 records, 517 deaths
+  first warning before the day: 71 records (88%), 497 deaths
+  first warning on the day: 8 records (10%), 18 deaths
+  first warning none: 2 records (2%), 2 deaths
+  compared with ordinary days: 81 records in 18 spells of rain
+  yellow or above, sent before the day: 88% of deadly days (88% of those compared), 56.3% of ordinary days
+  orange or above, sent before the day: 74% of deadly days (74% of those compared), 22.1% of ordinary days
+  red or above, sent before the day: 31% of deadly days (31% of those compared), 0.8% of ordinary days
+  yellow or above, sent by the end of the day: 98% of deadly days (98% of those compared), 66.4% of ordinary days
+  orange or above, sent by the end of the day: 84% of deadly days (84% of those compared), 32.1% of ordinary days
+  red or above, sent by the end of the day: 46% of deadly days (46% of those compared), 1.2% of ordinary days
+
+2023: 63 records, 171 deaths
+  first warning before the day: 55 records (87%), 144 deaths
+  first warning on the day: 2 records (3%), 2 deaths
+  first warning none: 6 records (10%), 25 deaths
+  compared with ordinary days: 63 records in 25 spells of rain
+  yellow or above, sent before the day: 87% of deadly days (87% of those compared), 51.4% of ordinary days
+  orange or above, sent before the day: 71% of deadly days (71% of those compared), 23.4% of ordinary days
+  red or above, sent before the day: 22% of deadly days (22% of those compared), 1.9% of ordinary days
+  yellow or above, sent by the end of the day: 90% of deadly days (90% of those compared), 61.9% of ordinary days
+  orange or above, sent by the end of the day: 83% of deadly days (83% of those compared), 34.3% of ordinary days
+  red or above, sent by the end of the day: 41% of deadly days (41% of those compared), 3.1% of ordinary days
+
+2024: 91 records, 263 deaths
+  first warning before the day: 86 records (95%), 256 deaths
+  first warning on the day: 4 records (4%), 5 deaths
+  first warning none: 1 records (1%), 2 deaths
+  compared with ordinary days: 91 records in 18 spells of rain
+  yellow or above, sent before the day: 95% of deadly days (95% of those compared), 33.0% of ordinary days
+  orange or above, sent before the day: 76% of deadly days (76% of those compared), 15.9% of ordinary days
+  red or above, sent before the day: 36% of deadly days (36% of those compared), 3.2% of ordinary days
+  yellow or above, sent by the end of the day: 99% of deadly days (99% of those compared), 44.0% of ordinary days
+  orange or above, sent by the end of the day: 86% of deadly days (86% of those compared), 24.2% of ordinary days
+  red or above, sent by the end of the day: 60% of deadly days (60% of those compared), 3.9% of ordinary days
+
+2025: 31 records, 63 deaths
+  first warning before the day: 26 records (84%), 55 deaths
+  first warning on the day: 4 records (13%), 6 deaths
+  first warning none: 1 records (3%), 2 deaths
+  compared with ordinary days: 31 records in 14 spells of rain
+  yellow or above, sent before the day: 84% of deadly days (84% of those compared), 57.4% of ordinary days
+  orange or above, sent before the day: 42% of deadly days (42% of those compared), 26.9% of ordinary days
+  red or above, sent before the day: 10% of deadly days (10% of those compared), 1.4% of ordinary days
+  yellow or above, sent by the end of the day: 97% of deadly days (97% of those compared), 68.4% of ordinary days
+  orange or above, sent by the end of the day: 71% of deadly days (71% of those compared), 38.7% of ordinary days
+  red or above, sent by the end of the day: 16% of deadly days (16% of those compared), 2.3% of ordinary days
+
+Deadliest: level before the day, level by the end of the day
+  2022-02-15 Petrópolis RJ 235 yellow yellow
+  2022-05-29 Jaboatão dos Guararapes PE 64 red red
+  2023-02-18 São Sebastião SP 56 orange red
+  2022-05-29 Recife PE 43 red red
+  2024-05-02 Canoas RS 31 red red
+  2022-01-30 Franco da Rocha SP 18 orange red
+  2024-03-22 Mimoso do Sul ES 18 red red
+  2023-09-06 Muçum RS 14 none none
+  2024-04-28 Roca Sales RS 14 yellow yellow
+  2024-04-30 Cruzeiro do Sul RS 13 red red
+  2024-05-01 Bento Gonçalves RS 11 orange red
+  2022-01-08 Capitólio MG 10 orange orange
+  2022-04-01 Angra dos Reis RJ 10 red red
+  2025-01-12 Ipatinga MG 10 yellow yellow
+  2024-04-27 São Leopoldo RS 9 yellow orange
+
+No warning on the day. The last word is the highest level in the three days before
+  2021-12-06 Canindé de São Francisco SE 2 Chuvas Intensas yellow
+  2021-12-16 Amargosa BA 3 Chuvas Intensas none
+  2022-01-25 São Romão MG 1 Inundações yellow
+  2022-06-30 Iati PE 1 Chuvas Intensas none
+  2023-01-26 Porto Ferreira SP 2 Chuvas Intensas yellow
+  2023-02-15 Anápolis GO 3 Chuvas Intensas yellow
+  2023-09-05 Imigrante RS 1 Chuvas Intensas red
+  2023-09-06 Estrela RS 4 Chuvas Intensas red
+  2023-09-06 Muçum RS 14 Chuvas Intensas red
+  2023-10-11 Manacapuru AM 1 Movimento de Massa none
+  2024-05-06 Santa Cruz do Sul RS 2 Alagamentos orange
+  2025-05-07 Gravatal SC 2 Chuvas Intensas none
+
+Municipality-days under a warning, estimated for the whole period
+  days near deadly dates: 542 read of 542
+  days elsewhere: 1062 read of 1062
+  highest level yellow: 2086967 (23.4% of all), a disaster record that day or the next in 0.18%, a deadly one in 0.005%
+  highest level orange: 1522319 (17.0% of all), a disaster record that day or the next in 0.55%, a deadly one in 0.014%
+  highest level red: 64742 (0.7% of all), a disaster record that day or the next in 6.23%, a deadly one in 0.341%
