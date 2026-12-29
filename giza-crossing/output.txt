@@ -1,0 +1,11 @@
+face 51.85 degrees, goes back 0.785 m per meter; bridge span along the face 6.15 m; load square to the track 26.7 kN
+depth | clear width, depth vertical | clear width, depth square to the track | shift needed | with 0.5 m shift | each beam at least
+0.10 | 1.99 | 1.94 | 0.06 | 2.44 | 1.23 wide, bends 70 mm
+0.20 | 1.91 | 1.82 | 0.18 | 2.32 | 0.31 wide, bends 35 mm
+0.30 | 1.84 | 1.69 | 0.31 | 2.19 | 0.14 wide, bends 23 mm
+0.40 | 1.76 | 1.56 | 0.44 | 2.06 | 0.08 wide, bends 18 mm
+0.50 | 1.68 | 1.44 | 0.56 | 1.94 | 0.05 wide, bends 14 mm
+depth that leaves 2.0 m with no shift: 0.092 vertical, 0.057 square to the track, beams 3.8 wide
+headroom in the middle of the lane, 0.40 deep: 2.02 vertical, 1.77 square
+beams on top of the face, nothing below it: 2.07 clear
+passage 1.9 tall, workers without loads, 0.40 square: 1.80 clear
