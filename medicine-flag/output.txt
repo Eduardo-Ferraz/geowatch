@@ -1,0 +1,228 @@
+
+INVENTED PRICES, spread 0, TEST 1, many earlier purchases: 3,445 purchases, 326 really high (9%), 1 medicines
+  1.5 times, 2 of the last 24 months: 322 flags, 100% right, 99% of the really high found
+  1.5 times, 5 of the last 24 months: 322 flags, 100% right, 99% of the really high found
+  1.5 times, all of the last 24 months: 326 flags, 100% right, 100% of the really high found
+  1.5 times, 2 of the last 6 months: 325 flags, 100% right, 100% of the really high found
+  1.5 times, 5 of the last 6 months: 326 flags, 100% right, 100% of the really high found
+  1.5 times, all of the last 6 months: 326 flags, 100% right, 100% of the really high found
+  2 times, 2 of the last 24 months: 266 flags, 100% right, 82% of the really high found
+  2 times, 5 of the last 24 months: 322 flags, 100% right, 99% of the really high found
+  2 times, all of the last 24 months: 326 flags, 100% right, 100% of the really high found
+  2 times, 2 of the last 6 months: 273 flags, 100% right, 84% of the really high found
+  2 times, 5 of the last 6 months: 326 flags, 100% right, 100% of the really high found
+  2 times, all of the last 6 months: 326 flags, 100% right, 100% of the really high found
+
+INVENTED PRICES, spread 0, TEST 2, only buyers of the same state: 3,445 purchases, 326 really high (9%), 1 medicines
+  1.5 times, all of the last 24 months: 326 flags, 100% right, 100% of the really high found
+  1.5 times, only the last 6 months: 326 flags, 100% right, 100% of the really high found
+  1.5 times, prefer recent: 326 flags, 100% right, 100% of the really high found
+  2 times, all of the last 24 months: 326 flags, 100% right, 100% of the really high found
+  2 times, only the last 6 months: 326 flags, 100% right, 100% of the really high found
+  2 times, prefer recent: 326 flags, 100% right, 100% of the really high found
+
+INVENTED PRICES, spread 0.3, TEST 1, many earlier purchases: 3,416 purchases, 541 really high (16%), 1 medicines
+  1.5 times, 2 of the last 24 months: 579 flags, 71% right, 76% of the really high found
+  1.5 times, 5 of the last 24 months: 597 flags, 78% right, 86% of the really high found
+  1.5 times, all of the last 24 months: 519 flags, 98% right, 94% of the really high found
+  1.5 times, 2 of the last 6 months: 579 flags, 69% right, 73% of the really high found
+  1.5 times, 5 of the last 6 months: 596 flags, 77% right, 85% of the really high found
+  1.5 times, all of the last 6 months: 522 flags, 98% right, 94% of the really high found
+  2 times, 2 of the last 24 months: 307 flags, 95% right, 54% of the really high found
+  2 times, 5 of the last 24 months: 319 flags, 99% right, 58% of the really high found
+  2 times, all of the last 24 months: 302 flags, 100% right, 56% of the really high found
+  2 times, 2 of the last 6 months: 279 flags, 95% right, 49% of the really high found
+  2 times, 5 of the last 6 months: 310 flags, 98% right, 56% of the really high found
+  2 times, all of the last 6 months: 301 flags, 100% right, 56% of the really high found
+
+INVENTED PRICES, spread 0.3, TEST 2, only buyers of the same state: 3,416 purchases, 541 really high (16%), 1 medicines
+  1.5 times, all of the last 24 months: 518 flags, 97% right, 93% of the really high found
+  1.5 times, only the last 6 months: 527 flags, 93% right, 90% of the really high found
+  1.5 times, prefer recent: 527 flags, 93% right, 90% of the really high found
+  2 times, all of the last 24 months: 301 flags, 100% right, 56% of the really high found
+  2 times, only the last 6 months: 304 flags, 100% right, 56% of the really high found
+  2 times, prefer recent: 304 flags, 100% right, 56% of the really high found
+
+PURCHASES: 438,005 rows, 170,710 tablets and capsules, not by court order, 45,427 used, 307 used, with no day of entry, 18 repeated, 1,076 medicines
+
+MAIN, bought in 2025 and 2026, TEST 1, many earlier purchases: 4,517 purchases, 284 really high (6%), 111 medicines
+  1.5 times, 2 of the last 24 months: 287 flags, 59% right, 60% of the really high found
+  1.5 times, 5 of the last 24 months: 274 flags, 66% right, 64% of the really high found
+  1.5 times, all of the last 24 months: 239 flags, 74% right, 63% of the really high found
+  1.5 times, 2 of the last 6 months: 271 flags, 67% right, 64% of the really high found
+  1.5 times, 5 of the last 6 months: 286 flags, 68% right, 68% of the really high found
+  1.5 times, all of the last 6 months: 269 flags, 77% right, 73% of the really high found
+  2 times, 2 of the last 24 months: 117 flags, 89% right, 37% of the really high found
+  2 times, 5 of the last 24 months: 114 flags, 95% right, 38% of the really high found
+  2 times, all of the last 24 months: 106 flags, 98% right, 37% of the really high found
+  2 times, 2 of the last 6 months: 115 flags, 94% right, 38% of the really high found
+  2 times, 5 of the last 6 months: 126 flags, 96% right, 43% of the really high found
+  2 times, all of the last 6 months: 122 flags, 99% right, 43% of the really high found
+
+MAIN, bought in 2025 and 2026, TEST 2, only buyers of the same state: 3,854 purchases, 213 really high (6%), 133 medicines
+  1.5 times, all of the last 24 months: 172 flags, 65% right, 52% of the really high found
+  1.5 times, prefer recent: 195 flags, 60% right, 55% of the really high found
+  1.5 times, only the last 6 months: 2,627 answers, 133 flags, 65% right, 61% of the really high found
+  2 times, all of the last 24 months: 66 flags, 95% right, 30% of the really high found
+  2 times, prefer recent: 72 flags, 89% right, 30% of the really high found
+  2 times, only the last 6 months: 2,627 answers, 53 flags, 89% right, 33% of the really high found
+
+ALREADY SEEN, 2021 to 2024, TEST 1, many earlier purchases: 17,245 purchases, 1,411 really high (8%), 144 medicines
+  1.5 times, 2 of the last 24 months: 2,341 flags, 44% right, 73% of the really high found
+  1.5 times, 5 of the last 24 months: 2,341 flags, 49% right, 81% of the really high found
+  1.5 times, all of the last 24 months: 2,115 flags, 54% right, 81% of the really high found
+  1.5 times, 2 of the last 6 months: 1,856 flags, 55% right, 72% of the really high found
+  1.5 times, 5 of the last 6 months: 1,764 flags, 64% right, 80% of the really high found
+  1.5 times, all of the last 6 months: 1,631 flags, 71% right, 82% of the really high found
+  2 times, 2 of the last 24 months: 964 flags, 71% right, 48% of the really high found
+  2 times, 5 of the last 24 months: 1,005 flags, 76% right, 54% of the really high found
+  2 times, all of the last 24 months: 942 flags, 81% right, 54% of the really high found
+  2 times, 2 of the last 6 months: 848 flags, 77% right, 46% of the really high found
+  2 times, 5 of the last 6 months: 817 flags, 89% right, 51% of the really high found
+  2 times, all of the last 6 months: 759 flags, 93% right, 50% of the really high found
+
+ALREADY SEEN, 2021 to 2024, TEST 2, only buyers of the same state: 15,924 purchases, 1,148 really high (7%), 177 medicines
+  1.5 times, all of the last 24 months: 1,690 flags, 46% right, 67% of the really high found
+  1.5 times, only the last 6 months: 10,554 answers, 884 flags, 56% right, 68% of the really high found
+  1.5 times, prefer recent: 1,467 flags, 51% right, 65% of the really high found
+  2 times, all of the last 24 months: 711 flags, 68% right, 42% of the really high found
+  2 times, only the last 6 months: 10,554 answers, 431 flags, 73% right, 43% of the really high found
+  2 times, prefer recent: 648 flags, 71% right, 40% of the really high found
+
+ONLY 2021, TEST 1, many earlier purchases: 6,521 purchases, 574 really high (9%), 128 medicines
+  1.5 times, 2 of the last 24 months: 992 flags, 47% right, 81% of the really high found
+  1.5 times, 5 of the last 24 months: 1,040 flags, 47% right, 85% of the really high found
+  1.5 times, all of the last 24 months: 930 flags, 54% right, 88% of the really high found
+  1.5 times, 2 of the last 6 months: 735 flags, 59% right, 76% of the really high found
+  1.5 times, 5 of the last 6 months: 721 flags, 66% right, 83% of the really high found
+  1.5 times, all of the last 6 months: 681 flags, 72% right, 85% of the really high found
+  2 times, 2 of the last 24 months: 465 flags, 71% right, 57% of the really high found
+  2 times, 5 of the last 24 months: 497 flags, 71% right, 61% of the really high found
+  2 times, all of the last 24 months: 444 flags, 80% right, 62% of the really high found
+  2 times, 2 of the last 6 months: 329 flags, 88% right, 51% of the really high found
+  2 times, 5 of the last 6 months: 345 flags, 92% right, 55% of the really high found
+  2 times, all of the last 6 months: 335 flags, 96% right, 56% of the really high found
+
+ONLY 2021, TEST 2, only buyers of the same state: 5,655 purchases, 430 really high (8%), 151 medicines
+  1.5 times, all of the last 24 months: 686 flags, 44% right, 70% of the really high found
+  1.5 times, only the last 6 months: 4,572 answers, 380 flags, 61% right, 69% of the really high found
+  1.5 times, prefer recent: 536 flags, 54% right, 67% of the really high found
+  2 times, all of the last 24 months: 302 flags, 66% right, 46% of the really high found
+  2 times, only the last 6 months: 4,572 answers, 186 flags, 81% right, 45% of the really high found
+  2 times, prefer recent: 247 flags, 74% right, 43% of the really high found
+
+ONLY 2022, TEST 1, many earlier purchases: 6,755 purchases, 447 really high (7%), 142 medicines
+  1.5 times, 2 of the last 24 months: 880 flags, 35% right, 69% of the really high found
+  1.5 times, 5 of the last 24 months: 861 flags, 41% right, 79% of the really high found
+  1.5 times, all of the last 24 months: 773 flags, 47% right, 82% of the really high found
+  1.5 times, 2 of the last 6 months: 721 flags, 45% right, 72% of the really high found
+  1.5 times, 5 of the last 6 months: 648 flags, 57% right, 83% of the really high found
+  1.5 times, all of the last 6 months: 601 flags, 64% right, 86% of the really high found
+  2 times, 2 of the last 24 months: 311 flags, 59% right, 41% of the really high found
+  2 times, 5 of the last 24 months: 316 flags, 70% right, 50% of the really high found
+  2 times, all of the last 24 months: 287 flags, 74% right, 48% of the really high found
+  2 times, 2 of the last 6 months: 295 flags, 60% right, 40% of the really high found
+  2 times, 5 of the last 6 months: 230 flags, 86% right, 44% of the really high found
+  2 times, all of the last 6 months: 225 flags, 88% right, 44% of the really high found
+
+ONLY 2022, TEST 2, only buyers of the same state: 6,001 purchases, 331 really high (6%), 164 medicines
+  1.5 times, all of the last 24 months: 576 flags, 38% right, 66% of the really high found
+  1.5 times, prefer recent: 529 flags, 40% right, 63% of the really high found
+  1.5 times, only the last 6 months: 4,000 answers, 297 flags, 42% right, 62% of the really high found
+  2 times, all of the last 24 months: 201 flags, 56% right, 34% of the really high found
+  2 times, prefer recent: 201 flags, 55% right, 34% of the really high found
+  2 times, only the last 6 months: 4,000 answers, 127 flags, 51% right, 32% of the really high found
+
+ONLY 2023, TEST 1, many earlier purchases: 1,732 purchases, 210 really high (12%), 108 medicines
+  1.5 times, 2 of the last 24 months: 279 flags, 59% right, 78% of the really high found
+  1.5 times, 5 of the last 24 months: 283 flags, 61% right, 83% of the really high found
+  1.5 times, all of the last 24 months: 272 flags, 62% right, 80% of the really high found
+  1.5 times, 2 of the last 6 months: 266 flags, 62% right, 78% of the really high found
+  1.5 times, 5 of the last 6 months: 240 flags, 69% right, 79% of the really high found
+  1.5 times, all of the last 6 months: 223 flags, 76% right, 81% of the really high found
+  2 times, 2 of the last 24 months: 142 flags, 80% right, 54% of the really high found
+  2 times, 5 of the last 24 months: 150 flags, 86% right, 61% of the really high found
+  2 times, all of the last 24 months: 144 flags, 88% right, 60% of the really high found
+  2 times, 2 of the last 6 months: 146 flags, 82% right, 57% of the really high found
+  2 times, 5 of the last 6 months: 145 flags, 88% right, 60% of the really high found
+  2 times, all of the last 6 months: 136 flags, 95% right, 61% of the really high found
+
+ONLY 2023, TEST 2, only buyers of the same state: 1,592 purchases, 188 really high (12%), 104 medicines
+  1.5 times, all of the last 24 months: 248 flags, 56% right, 74% of the really high found
+  1.5 times, only the last 6 months: 1,124 answers, 159 flags, 63% right, 78% of the really high found
+  1.5 times, prefer recent: 233 flags, 61% right, 76% of the really high found
+  2 times, all of the last 24 months: 129 flags, 77% right, 53% of the really high found
+  2 times, only the last 6 months: 1,124 answers, 91 flags, 81% right, 58% of the really high found
+  2 times, prefer recent: 125 flags, 81% right, 54% of the really high found
+
+ONLY 2024, TEST 1, many earlier purchases: 2,237 purchases, 180 really high (8%), 90 medicines
+  1.5 times, 2 of the last 24 months: 197 flags, 55% right, 61% of the really high found
+  1.5 times, 5 of the last 24 months: 152 flags, 69% right, 58% of the really high found
+  1.5 times, all of the last 24 months: 140 flags, 75% right, 58% of the really high found
+  1.5 times, 2 of the last 6 months: 133 flags, 70% right, 52% of the really high found
+  1.5 times, 5 of the last 6 months: 134 flags, 78% right, 58% of the really high found
+  1.5 times, all of the last 6 months: 126 flags, 87% right, 61% of the really high found
+  2 times, 2 of the last 24 months: 80 flags, 80% right, 36% of the really high found
+  2 times, 5 of the last 24 months: 69 flags, 96% right, 37% of the really high found
+  2 times, all of the last 24 months: 67 flags, 96% right, 36% of the really high found
+  2 times, 2 of the last 6 months: 56 flags, 91% right, 28% of the really high found
+  2 times, 5 of the last 6 months: 57 flags, 96% right, 31% of the really high found
+  2 times, all of the last 6 months: 63 flags, 97% right, 34% of the really high found
+
+ONLY 2024, TEST 2, only buyers of the same state: 2,676 purchases, 199 really high (7%), 117 medicines
+  1.5 times, all of the last 24 months: 180 flags, 63% right, 57% of the really high found
+  1.5 times, prefer recent: 169 flags, 63% right, 54% of the really high found
+  1.5 times, only the last 6 months: 858 answers, 48 flags, 75% right, 57% of the really high found
+  2 times, all of the last 24 months: 79 flags, 92% right, 37% of the really high found
+  2 times, prefer recent: 75 flags, 89% right, 34% of the really high found
+  2 times, only the last 6 months: 858 answers, 27 flags, 93% right, 40% of the really high found
+
+ONLY 2025, TEST 1, many earlier purchases: 3,302 purchases, 214 really high (6%), 105 medicines
+  1.5 times, 2 of the last 24 months: 191 flags, 61% right, 54% of the really high found
+  1.5 times, 5 of the last 24 months: 175 flags, 71% right, 58% of the really high found
+  1.5 times, all of the last 24 months: 166 flags, 75% right, 58% of the really high found
+  1.5 times, 2 of the last 6 months: 203 flags, 62% right, 59% of the really high found
+  1.5 times, 5 of the last 6 months: 216 flags, 73% right, 74% of the really high found
+  1.5 times, all of the last 6 months: 186 flags, 79% right, 69% of the really high found
+  2 times, 2 of the last 24 months: 73 flags, 92% right, 31% of the really high found
+  2 times, 5 of the last 24 months: 83 flags, 92% right, 36% of the really high found
+  2 times, all of the last 24 months: 71 flags, 97% right, 32% of the really high found
+  2 times, 2 of the last 6 months: 81 flags, 85% right, 32% of the really high found
+  2 times, 5 of the last 6 months: 86 flags, 95% right, 38% of the really high found
+  2 times, all of the last 6 months: 85 flags, 99% right, 39% of the really high found
+
+ONLY 2025, TEST 2, only buyers of the same state: 2,847 purchases, 166 really high (6%), 131 medicines
+  1.5 times, all of the last 24 months: 125 flags, 67% right, 51% of the really high found
+  1.5 times, prefer recent: 143 flags, 63% right, 54% of the really high found
+  1.5 times, only the last 6 months: 1,889 answers, 97 flags, 66% right, 56% of the really high found
+  2 times, all of the last 24 months: 44 flags, 93% right, 25% of the really high found
+  2 times, prefer recent: 49 flags, 86% right, 25% of the really high found
+  2 times, only the last 6 months: 1,889 answers, 32 flags, 84% right, 24% of the really high found
+
+ONLY 2026, TEST 1, many earlier purchases: 1,215 purchases, 70 really high (6%), 96 medicines
+  1.5 times, 2 of the last 24 months: 87 flags, 64% right, 80% of the really high found
+  1.5 times, 5 of the last 24 months: 85 flags, 66% right, 80% of the really high found
+  1.5 times, all of the last 24 months: 73 flags, 73% right, 76% of the really high found
+  1.5 times, 2 of the last 6 months: 80 flags, 60% right, 69% of the really high found
+  1.5 times, 5 of the last 6 months: 86 flags, 67% right, 83% of the really high found
+  1.5 times, all of the last 6 months: 83 flags, 71% right, 84% of the really high found
+  2 times, 2 of the last 24 months: 40 flags, 92% right, 53% of the really high found
+  2 times, 5 of the last 24 months: 39 flags, 100% right, 56% of the really high found
+  2 times, all of the last 24 months: 35 flags, 100% right, 50% of the really high found
+  2 times, 2 of the last 6 months: 38 flags, 87% right, 47% of the really high found
+  2 times, 5 of the last 6 months: 39 flags, 100% right, 56% of the really high found
+  2 times, all of the last 6 months: 37 flags, 100% right, 53% of the really high found
+
+ONLY 2026, TEST 2, only buyers of the same state: 1,007 purchases, 47 really high (5%), 94 medicines
+  1.5 times, all of the last 24 months: 47 flags, 57% right, 57% of the really high found
+  1.5 times, prefer recent: 52 flags, 52% right, 57% of the really high found
+  1.5 times, only the last 6 months: 738 answers, 36 flags, 64% right, 82% of the really high found
+  2 times, all of the last 24 months: 22 flags, 100% right, 47% of the really high found
+  2 times, prefer recent: 23 flags, 96% right, 47% of the really high found
+  2 times, only the last 6 months: 738 answers, 21 flags, 95% right, 71% of the really high found
+
+SAO BERNARDO: R$ 0.1260 against simvastatin 20 mg, tablets, 50,000 or more, other buyers
+  bought in the 12 months before the bids closed: 48 purchases, R$ 0.0390 to 0.2400, middle 0.0595; 45 paid less than São Bernardo, which is 2.12 times the middle
+  of these, already public that day: 23 purchases, R$ 0.0390 to 0.1900, middle 0.0589; 22 paid less than São Bernardo, which is 2.14 times the middle
+  bought in the 90 days after: 14 purchases, R$ 0.0460 to 0.2500, middle 0.0600; 13 paid less than São Bernardo, which is 2.10 times the middle
+  a million tablets or more, 12 months before to 90 days after: 20 purchases, R$ 0.0460 to 0.0635, middle 0.0500; 20 paid less than São Bernardo, which is 2.52 times the middle
