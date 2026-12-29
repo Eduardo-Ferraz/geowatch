@@ -1,7 +1,7 @@
 """Hourly temperature of every INMET station in a state capital, 2012 to 2025. Then: which capitals meet the rule?"""
-import io, os, re, sys, unicodedata, zipfile
+import functools, io, os, re, sys, unicodedata, zipfile
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import date, timedelta
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rio-heat"))
 from heat_summers import INMET, Remote
@@ -16,19 +16,23 @@ WEST = {"AC": 5, "AM": 4, "MT": 4, "MS": 4, "RO": 4, "RR": 4}  # hours behind UT
 plain = lambda s: unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode().upper()
 
 
+@functools.cache
+def local_day(day, evening_before):
+    return date.fromisoformat(day.replace("/", "-")) - timedelta(days=evening_before)
+
+
 def highs(data, state):
     """Highest temperature of each local day with 20 hourly readings or more."""
     lines = data.decode("latin-1").split("\n")
     top = next(i for i, x in enumerate(lines) if x.upper().startswith("DATA") and "HORA" in x.upper())
     at = next(i for i, x in enumerate(lines[top].upper().split(";")) if x.startswith("TEMPERATURA M") and "XIMA" in x)
-    hours = defaultdict(list)
+    hours, west = defaultdict(list), WEST.get(state, 3)
     for line in lines[top + 1:]:
         part = line.split(";")
         if len(part) > at and part[at].strip():
             value = float(part[at].replace(",", "."))
             if -5 < value < 50:
-                local = datetime.strptime(part[0].replace("/", "-") + part[1][:2], "%Y-%m-%d%H") - timedelta(hours=WEST.get(state, 3))
-                hours[local.date()].append(value)
+                hours[local_day(part[0], int(part[1][:2]) < west)].append(value)
     return {d: (len(v), max(v)) for d, v in hours.items()}
 
 

@@ -1,0 +1,27 @@
+RIO BRANCO A104: 2899 valid days, 5 years with 300 or more, 14 days of 38 °C or more
+MACEIO A303: 4758 valid days, 13 years with 300 or more, 0 days of 38 °C or more
+MACAPA A249: 3662 valid days, 7 years with 300 or more, 0 days of 38 °C or more
+MANAUS A101: 5063 valid days, 14 years with 300 or more, 43 days of 38 °C or more, ENTERS
+SALVADOR A401: 4936 valid days, 13 years with 300 or more, 0 days of 38 °C or more
+FORTALEZA A305: 4169 valid days, 10 years with 300 or more, 0 days of 38 °C or more
+BRASILIA A001: 5105 valid days, 14 years with 300 or more, 0 days of 38 °C or more
+VITORIA A612: 4577 valid days, 11 years with 300 or more, 2 days of 38 °C or more
+GOIANIA A002: 4967 valid days, 13 years with 300 or more, 75 days of 38 °C or more, ENTERS
+SAO LUIS A203: 4918 valid days, 14 years with 300 or more, 0 days of 38 °C or more
+CUIABA A901: 4541 valid days, 11 years with 300 or more, 469 days of 38 °C or more, ENTERS
+CAMPO GRANDE A702: 5035 valid days, 14 years with 300 or more, 53 days of 38 °C or more, ENTERS
+BELO HORIZONTE A521: 5095 valid days, 14 years with 300 or more, 2 days of 38 °C or more
+BELEM A201: 4964 valid days, 14 years with 300 or more, 2 days of 38 °C or more
+JOAO PESSOA A320: 3854 valid days, 9 years with 300 or more, 0 days of 38 °C or more
+CURITIBA A807: 4781 valid days, 13 years with 300 or more, 0 days of 38 °C or more
+RECIFE A301: 3498 valid days, 10 years with 300 or more, 0 days of 38 °C or more
+TERESINA A312: 4042 valid days, 11 years with 300 or more, 476 days of 38 °C or more, ENTERS
+RIO DE JANEIRO A621: 4973 valid days, 13 years with 300 or more, 154 days of 38 °C or more, ENTERS
+NATAL A304: 3913 valid days, 8 years with 300 or more, 0 days of 38 °C or more
+PORTO ALEGRE A801: 5076 valid days, 14 years with 300 or more, 31 days of 38 °C or more, ENTERS
+PORTO VELHO A925: 2843 valid days, 3 years with 300 or more, 15 days of 38 °C or more
+BOA VISTA A135: 3829 valid days, 8 years with 300 or more, 31 days of 38 °C or more
+FLORIANOPOLIS A806: 4729 valid days, 12 years with 300 or more, 5 days of 38 °C or more
+SAO PAULO A701: 5076 valid days, 14 years with 300 or more, 1 days of 38 °C or more
+ARACAJU A409: 4226 valid days, 10 years with 300 or more, 1 days of 38 °C or more
+PALMAS A009: 4064 valid days, 9 years with 300 or more, 358 days of 38 °C or more

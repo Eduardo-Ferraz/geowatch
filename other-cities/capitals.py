@@ -25,12 +25,20 @@ percent = lambda pairs: 100 * (sum(n for n, _ in pairs) / sum(e for _, e in pair
 
 
 def stations():
+    """Highest temperature of each day with 20 readings or more. Kept in daily.csv after the first time."""
     heat = defaultdict(dict)
-    for name in sorted(os.listdir("capitals")):
-        if name.endswith(".csv"):
-            _, state, code = name[:-4].split("_")
-            days = highs(open(f"capitals/{name}", "rb").read(), state)
-            heat[state, code].update({d: t for d, (n, t) in days.items() if n >= 20 and d.year in YEARS})
+    if not os.path.exists("daily.csv"):
+        with open("daily.part", "w") as out:
+            for name in sorted(os.listdir("capitals")):
+                if name.endswith(".csv"):
+                    _, state, code = name[:-4].split("_")
+                    for d, (n, t) in sorted(highs(open(f"capitals/{name}", "rb").read(), state).items()):
+                        if n >= 20 and d.year in YEARS:
+                            out.write(f"{state},{code},{d},{t}\n")
+        os.replace("daily.part", "daily.csv")
+    for line in open("daily.csv"):
+        state, code, day, high = line.split(",")
+        heat[state, code][date.fromisoformat(day)] = float(high)
     return heat
 
 
