@@ -1,0 +1,89 @@
+5,450 cities with a line for the municipal network, 5,483 with INSE. Santo André (5.3782, 4146), São Bernardo (5.4084, 6937)
+493 cities with 1,000 pupils or more in the INSE and all four grades
+
+QUESTION 1. Share of peers with a lower grade
+  Santo André/SP, 133 peers, Brazil: 2023 mathematics 234.8, middle of peers 231.9, above 62%; 2023 reading 224.6, middle of peers 218.6, above 73%; 2025 mathematics 236.3, middle of peers 236.8, above 50%; 2025 reading 224.2, middle of peers 223.1, above 51%
+  Santo André/SP, 65 peers, state of São Paulo: 2023 mathematics 234.8, middle of peers 233.6, above 57%; 2023 reading 224.6, middle of peers 219.6, above 74%; 2025 mathematics 236.3, middle of peers 238.5, above 45%; 2025 reading 224.2, middle of peers 224.1, above 51%
+  São Bernardo do Campo/SP, 125 peers, Brazil: 2023 mathematics 245.8, middle of peers 232.8, above 82%; 2023 reading 232.2, middle of peers 219.6, above 84%; 2025 mathematics 247.8, middle of peers 238.4, above 75%; 2025 reading 232.8, middle of peers 224.6, above 83%
+  São Bernardo do Campo/SP, 64 peers, state of São Paulo: 2023 mathematics 245.8, middle of peers 234.3, above 83%; 2023 reading 232.2, middle of peers 220.1, above 86%; 2025 mathematics 247.8, middle of peers 239.0, above 77%; 2025 reading 232.8, middle of peers 225.0, above 88%
+
+CHECK ADDED AFTER THE RESULT. Santo André and São Bernardo have city schools only up to 5th grade. Peers with fewer than 5% of the pupils in 6th to 9th grade:
+  Santo André/SP, INSE up to 0.15 away, 44 peers: 2023 mathematics above 50%; 2023 reading above 59%; 2025 mathematics above 30%; 2025 reading above 36%
+  Santo André/SP, INSE up to 0.25 away, 58 peers: 2023 mathematics above 55%; 2023 reading above 62%; 2025 mathematics above 38%; 2025 reading above 43%
+  São Bernardo do Campo/SP, INSE up to 0.15 away, 41 peers: 2023 mathematics above 61%; 2023 reading above 68%; 2025 mathematics above 56%; 2025 reading above 66%
+  São Bernardo do Campo/SP, INSE up to 0.25 away, 52 peers: 2023 mathematics above 65%; 2023 reading above 71%; 2025 mathematics above 60%; 2025 reading above 69%
+  Santo André/SP, any network, INSE up to 0.05 away, 53 peers: 2023 mathematics above 66%; 2023 reading above 79%; 2025 mathematics above 40%; 2025 reading above 47%
+  São Bernardo do Campo/SP, any network, INSE up to 0.05 away, 53 peers: 2023 mathematics above 83%; 2023 reading above 87%; 2025 mathematics above 79%; 2025 reading above 85%
+  Santo André/SP, any network, INSE up to 0.1 away, 92 peers: 2023 mathematics above 62%; 2023 reading above 76%; 2025 mathematics above 48%; 2025 reading above 51%
+  São Bernardo do Campo/SP, any network, INSE up to 0.1 away, 95 peers: 2023 mathematics above 83%; 2023 reading above 85%; 2025 mathematics above 75%; 2025 reading above 82%
+
+QUESTION 2. Pairs in the same immediate region
+714 pairs, 294 cities, 94 regions with two cities or more. Gap of the request: 2023 9.25, 2025 10.02
+Gap of the request or larger in 2023: 299 pairs, 42%. Middle gap of all pairs 7.4
+  chosen with 2023: 299 pairs. In 2025 the same city ahead in both subjects: 284 (95%). Middle gap 16.1 in 2023, 14.6 in 2025, 86% left. Still 9.2 or more: 217
+  smaller gaps, to compare: 415 pairs. In 2025 the same city ahead in both subjects: 276 (67%). Middle gap 4.2 in 2023, 3.7 in 2025, 89% left. Still 9.2 or more: 88
+  ahead in all five exams from 2017 to 2025, as in the request: 222 of 298 pairs with all the grades
+  check added after: chosen, and the share of pupils in 6th to 9th grade less than 10 points apart: 200 pairs. In 2025 the same city ahead in both subjects: 187 (94%). Middle gap 16.2 in 2023, 14.3 in 2025, 81% left. Still 9.2 or more: 142
+  same check on all pairs: 200 of 473 pairs have the gap of the request or more
+
+THE CHOSEN PAIRS, by the size of the smaller city, at most 60: city ahead, the other, pupils in the INSE, INSE, gap in 2023 and in 2025, ahead in all five exams
+  Rio de Janeiro/RJ, Nova Iguaçu/RJ: 80,160 and 7,969, 4.86 and 4.77, 26.2 and 24.1, yes
+  Rio de Janeiro/RJ, Duque de Caxias/RJ: 80,160 and 7,547, 4.86 and 4.78, 23.1 and 22.8, yes
+  Fortaleza/CE, Caucaia/CE: 35,105 and 7,051, 4.59 and 4.57, 10.5 and 9.0, yes
+  São Bernardo do Campo/SP, Barueri/SP: 6,937 and 11,033, 5.41 and 5.44, 10.2 and 13.7, yes
+  São Bernardo do Campo/SP, Osasco/SP: 6,937 and 6,762, 5.41 and 5.27, 14.5 and 15.7, yes
+  Osasco/SP, Guarulhos/SP: 6,762 and 9,295, 5.27 and 5.14, 13.6 and 6.4, no
+  Vila Velha/ES, Serra/ES: 6,771 and 6,541, 5.06 and 5.06, 11.7 and 17.1, yes
+  Goiânia/GO, Aparecida de Goiânia/GO: 11,496 and 5,663, 5.15 and 5.06, 22.5 and 18.3, yes
+  Vila Velha/ES, Cariacica/ES: 6,771 and 5,647, 5.06 and 4.99, 9.7 and 12.1, yes
+  Maracanaú/CE, Fortaleza/CE: 5,441 and 35,105, 4.72 and 4.59, 12.3 and 19.0, no
+  Ananindeua/PA, Belém/PA: 5,298 and 7,805, 4.60 and 4.47, 28.6 and 18.7, yes
+  São Bernardo do Campo/SP, Santana de Parnaíba/SP: 6,937 and 5,146, 5.41 and 5.37, 11.8 and 5.3, yes
+  Rio de Janeiro/RJ, São Gonçalo/RJ: 80,160 and 5,134, 4.86 and 4.82, 20.2 and 17.9, no
+  Rio de Janeiro/RJ, Magé/RJ: 80,160 and 4,848, 4.86 and 4.85, 18.7 and 18.3, yes
+  São Bernardo do Campo/SP, Mogi das Cruzes/SP: 6,937 and 4,585, 5.41 and 5.30, 14.5 and 13.9, yes
+  Osasco/SP, Itaquaquecetuba/SP: 6,762 and 4,458, 5.27 and 5.14, 11.0 and 3.1, yes
+  Vitória/ES, Cariacica/ES: 4,415 and 5,647, 5.09 and 4.99, 12.5 and 7.5, no
+  Vitória/ES, Serra/ES: 4,415 and 6,541, 5.09 and 5.06, 14.5 and 12.6, no
+  Rio de Janeiro/RJ, Belford Roxo/RJ: 80,160 and 4,413, 4.86 and 4.72, 22.1 and 30.1, yes
+  São Bernardo do Campo/SP, Santo André/SP: 6,937 and 4,146, 5.41 and 5.38, 9.2 and 10.0, yes
+  Rio de Janeiro/RJ, Itaboraí/RJ: 80,160 and 3,640, 4.86 and 4.92, 13.5 and 16.2, no
+  Itaboraí/RJ, Duque de Caxias/RJ: 3,640 and 7,547, 4.92 and 4.78, 9.6 and 6.6, yes
+  Itaboraí/RJ, Nova Iguaçu/RJ: 3,640 and 7,969, 4.92 and 4.77, 12.7 and 7.8, yes
+  Itapevi/SP, São Paulo/SP: 3,406 and 70,814, 5.15 and 5.07, 14.7 and 13.1, no
+  Salvador/BA, Lauro de Freitas/BA: 17,043 and 3,284, 4.54 and 4.59, 11.9 and 14.5, yes
+  Rio de Janeiro/RJ, Niterói/RJ: 80,160 and 3,182, 4.86 and 4.90, 17.1 and 11.5, no
+  Marituba/PA, Belém/PA: 3,181 and 7,805, 4.55 and 4.47, 15.6 and 22.1, no
+  Ananindeua/PA, Marituba/PA: 5,298 and 3,181, 4.60 and 4.55, 13.0 and -3.3, no
+  Marituba/PA, Barcarena/PA: 3,181 and 3,088, 4.55 and 4.54, 15.1 and 26.0, yes
+  Ananindeua/PA, Barcarena/PA: 5,298 and 3,088, 4.60 and 4.54, 28.1 and 22.6, yes
+  São Bernardo do Campo/SP, Cotia/SP: 6,937 and 3,077, 5.41 and 5.28, 20.8 and 16.2, yes
+  Santo André/SP, Cotia/SP: 4,146 and 3,077, 5.38 and 5.28, 11.5 and 6.2, yes
+  Paço do Lumiar/MA, São Luís/MA: 3,075 and 12,241, 4.62 and 4.58, 13.5 and 9.8, yes
+  Paço do Lumiar/MA, São José de Ribamar/MA: 3,075 and 4,403, 4.62 and 4.53, 9.4 and 14.9, no
+  Belo Horizonte/MG, Ribeirão das Neves/MG: 18,165 and 3,058, 5.21 and 5.10, 13.9 and 15.2, yes
+  Rio de Janeiro/RJ, São João de Meriti/RJ: 80,160 and 3,017, 4.86 and 4.75, 17.3 and 19.2, yes
+  Recife/PE, Paulista/PE: 11,171 and 2,921, 4.63 and 4.67, 10.9 and 1.8, yes
+  Goiânia/GO, Senador Canedo/GO: 11,496 and 2,742, 5.15 and 5.05, 31.5 and 28.1, yes
+  Santana de Parnaíba/SP, Taboão da Serra/SP: 5,146 and 2,711, 5.37 and 5.25, 9.7 and 13.6, no
+  Santo André/SP, Taboão da Serra/SP: 4,146 and 2,711, 5.38 and 5.25, 12.3 and 8.9, no
+  Ipojuca/PE, Paulista/PE: 2,657 and 2,921, 4.54 and 4.67, 13.3 and -9.7, no
+  Ipojuca/PE, Cabo de Santo Agostinho/PE: 2,657 and 4,581, 4.54 and 4.58, 10.5 and 5.7, no
+  Hortolândia/SP, Campinas/SP: 2,457 and 3,227, 5.35 and 5.43, 19.7 and 19.4, yes
+  São José/SC, Florianópolis/SC: 2,435 and 3,477, 5.42 and 5.38, 17.9 and 3.0, yes
+  Hortolândia/SP, Sumaré/SP: 2,457 and 2,427, 5.35 and 5.46, 12.3 and 14.9, yes
+  Guarapari/ES, Cariacica/ES: 2,384 and 5,647, 5.07 and 4.99, 15.7 and 3.0, yes
+  Guarapari/ES, Serra/ES: 2,384 and 6,541, 5.07 and 5.06, 17.6 and 8.0, yes
+  Rio de Janeiro/RJ, Itaguaí/RJ: 80,160 and 2,379, 4.86 and 4.92, 26.7 and 16.9, yes
+  Niterói/RJ, Itaguaí/RJ: 3,182 and 2,379, 4.90 and 4.92, 9.6 and 5.5, yes
+  Itaboraí/RJ, Itaguaí/RJ: 3,640 and 2,379, 4.92 and 4.92, 13.2 and 0.7, yes
+  Ferraz de Vasconcelos/SP, São Paulo/SP: 2,257 and 70,814, 5.18 and 5.07, 14.7 and 16.7, yes
+  Indaiatuba/SP, Sumaré/SP: 2,243 and 2,427, 5.58 and 5.46, 39.3 and 37.9, yes
+  Vespasiano/MG, Ribeirão das Neves/MG: 2,228 and 3,058, 5.11 and 5.10, 11.9 and 11.5, yes
+  Diadema/SP, São Paulo/SP: 2,135 and 70,814, 5.16 and 5.07, 19.8 and 14.5, yes
+  Diadema/SP, Itaquaquecetuba/SP: 2,135 and 4,458, 5.16 and 5.14, 11.1 and 4.9, yes
+  Diadema/SP, Guarulhos/SP: 2,135 and 9,295, 5.16 and 5.14, 13.7 and 8.2, yes
+  Diadema/SP, Francisco Morato/SP: 2,135 and 2,372, 5.16 and 5.10, 11.8 and 5.2, yes
+  Embu das Artes/SP, São Paulo/SP: 2,128 and 70,814, 5.18 and 5.07, 18.1 and 16.9, no
+  Embu das Artes/SP, Itaquaquecetuba/SP: 2,128 and 4,458, 5.18 and 5.14, 9.4 and 7.4, yes
+  Embu das Artes/SP, Guarulhos/SP: 2,128 and 9,295, 5.18 and 5.14, 11.9 and 10.7, no

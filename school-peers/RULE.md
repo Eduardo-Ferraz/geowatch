@@ -37,3 +37,7 @@ The list is of places to ask why, not a ranking of cities, and it does not say w
 ## What would change the conclusion
 
 If more than half of the chosen pairs lose the lead in 2025, a gap of this size in one exam cycle says little, and the text must say so.
+
+## Changes after publishing
+
+December 29, 2026, after the first result. The INSE of a city covers the pupils of 5th and of 9th grade. Santo André and São Bernardo have city schools only up to 5th grade, and most of the peers go up to 9th. So a check was added: peers with fewer than 5% of the pupils in 6th to 9th grade (IBGE, 2023), and pairs with similar shares. **It changes the reading of question 1**: with all peers, São Bernardo looked clearly above and Santo André in the middle. With similar networks, both are closer to the middle, one on each side. Both results are in the output, and the text must lead with the second.
