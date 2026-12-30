@@ -148,3 +148,16 @@ test("both pages are listed, point at each other and carry the map's river page"
   }
   assert.ok(site["/br/river-levels"][1].includes(`<a href="${paths.pt}"`));
 });
+
+test("the Muçum gauge panel links to the flood in the language of the map", () => {
+  const app = fs.readFileSync("src/app.js", "utf8"),
+    from = app.indexOf("function pastFlood(");
+  const pastFlood = (us, en) =>
+    new Function("us", "t", app.slice(from, app.indexOf("function detail(", from)) + "return pastFlood")(us, (pt, english) => (en ? english : pt));
+  // Both basins list the gauge, each with its own query.
+  for (const q of ["bacia=taquari&pm=3&s=5&sr=6", "bacia=guaiba&pm=46&s=53&sr=54"]) {
+    assert.match(pastFlood(false, false)({ k: "river", name: "Muçum", q }), /href="\/br\/river-levels\/mucum-2024"/);
+    assert.match(pastFlood(false, true)({ k: "river", name: "Muçum", q }), /href="\/river-levels\/mucum-2024"/);
+  }
+  assert.equal(pastFlood(false, false)({ k: "river", name: "Encantado" }), "");
+});

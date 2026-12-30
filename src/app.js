@@ -4995,6 +4995,17 @@
         .join("")
     );
   }
+  // A page about one past flood, on the gauge that measured it.
+  function pastFlood(a) {
+    if (a.name !== "Muçum") return "";
+    return (
+      '<p><a href="' +
+      t("/br/river-levels/mucum-2024", "/river-levels/mucum-2024") +
+      '">' +
+      t("A enchente de 2024, hora a hora", "The 2024 flood, hour by hour") +
+      "</a></p>"
+    );
+  }
   function detail() {
     let a = selected;
     let header =
@@ -5012,7 +5023,7 @@
     let body = "";
     if (a.k !== "city") {
       body = "<b>" + esc(summary(a)) + "</b>";
-      if (a.k === "river") body += us ? usRiverInfo(a) : measure(a);
+      if (a.k === "river") body += us ? usRiverInfo(a) : measure(a) + pastFlood(a);
       if (a.k === "rain") body += rainInfo(a);
       if (a.k === "fire")
         body += us
