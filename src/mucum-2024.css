@@ -485,13 +485,16 @@ thead th {
   color: var(--muted);
   font-size: 14px;
 }
+/* The words of a notice stay beside its publisher when they wrap. */
 #notices td:last-child {
   width: 100%;
-  padding-right: 0;
+  padding: 9px 0 9px 12.4em;
 }
 #notices td b {
   display: inline-block;
-  min-width: 12.2em;
+  width: 12.4em;
+  /* On the right, the width of the space that follows. */
+  margin: 0 -0.26em 0 -12.4em;
 }
 #hours :is(th, td) {
   padding-block: 4px;
@@ -636,9 +639,13 @@ summary {
   #notices :is(th, td):not(:last-child) {
     padding-right: 12px;
   }
+  #notices td:last-child {
+    padding-left: 0;
+  }
   #notices td b {
     display: block;
-    min-width: 0;
+    width: auto;
+    margin: 0;
   }
 }
 @media (max-width: 359px) {
@@ -677,5 +684,8 @@ summary {
   .stage,
   .scale {
     right: 3px;
+  }
+  .stage {
+    font-size: 11px;
   }
 }
