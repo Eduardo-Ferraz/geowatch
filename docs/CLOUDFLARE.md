@@ -191,7 +191,11 @@ A [second workflow](../.github/workflows/dengue.yml) runs at 13:17 UTC daily. It
 
 ## Civil Defense archive
 
-[Another workflow](../.github/workflows/alerts.yml) saves new [Civil Defense warnings](SOURCES.md#archive-of-civil-defense-warnings) in `alerts/` on the same branch. The feed keeps a message for about 12 hours. The workflow is scheduled every hour because GitHub starts scheduled runs late: from 24 to 29 December 2026 the daily import started 5 to 10 hours after its time. Each run downloads about 18 MB, because the feed does not answer compressed. All three workflows queue in the same concurrency group so their writes run one at a time. Only alerts explicitly marked Public are archived. A message that cannot be read, or a damaged file, fails the run after everything else is saved. The log gives the number or the file.
+[Another workflow](../.github/workflows/alerts.yml) saves new [Civil Defense warnings](SOURCES.md#archive-of-civil-defense-warnings) in `alerts/` on the same branch. The feed keeps a message for about 12 hours. The workflow is scheduled every hour because GitHub starts scheduled runs late: from 24 to 29 December 2026 the daily import started 5 to 10 hours after its time. Each run downloads about 18 MB, because the feed does not answer compressed. All four workflows queue in the same concurrency group so their writes run one at a time. Only alerts explicitly marked Public are archived. A message that cannot be read, or a damaged file, fails the run after everything else is saved. The log gives the number or the file.
+
+## Mining dams
+
+[A fourth workflow](../.github/workflows/dams.yml) refreshes the [mining dams on alert](SOURCES.md#mining-dams-on-alert-in-brazil) four times a day and writes only `dams/br.json` on the observations branch. GitHub can start runs late and skip some. If the answer looks incomplete, the run fails and the previous copy stays. If ANM confirms a real drop below half of the dams, delete `dams/br.json` from that branch and run the workflow again. The Worker serves the file at `/api/dams-br` through the same cache as the plant files, so a change reaches the map up to about an hour and a half after the commit.
 
 ## Email alerts
 

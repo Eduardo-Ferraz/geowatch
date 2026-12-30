@@ -6105,6 +6105,24 @@ test("plant lookups reject unsupported countries", async () => {
   assert.equal((await plantSnapshot("plants-elsewhere")).status, 404);
   assert.equal((await request("api/plants-de")).status, 404);
 });
+test("the refreshed dams come from the observations branch and a missing copy is an error", async () => {
+  const { plantSnapshot } = await import("../worker/cloud.mjs"),
+    original = globalThis.fetch,
+    urls = [];
+  let status = 200;
+  globalThis.fetch = async (url) => (urls.push(String(url)), new Response("{}", { status }));
+  try {
+    assert.equal((await plantSnapshot("dams-br")).status, 200);
+    status = 404;
+    assert.equal((await plantSnapshot("dams-br")).status, 503);
+    assert.equal((await request("api/dams-br")).status, 503);
+    assert.equal((await request("api/dams-us")).status, 404);
+  } finally {
+    globalThis.fetch = original;
+  }
+  assert.equal(new Set(urls).size, 1);
+  assert.match(urls[0], /\/geowatch\/observations\/dams\/br\.json$/);
+});
 test("map switch sits immediately above the layer list", async () => {
   const html = await (await request("")).text();
   assert.match(
@@ -7781,7 +7799,8 @@ test("the dam label always dates the copy and says when it is old or missing", a
   assert.equal(label({ now: time, time: 0, rows: [] }, en), "loading…");
   assert.equal(label({ now: time, time: 0, rows: [], failed: true }, en), "unavailable");
   assert.equal(label({ now: time, time, rows }, en), "2 dams · copy from Dec 25, 2026");
-  assert.match(label({ now: time + 31 * 86400000, time, rows }, en), /may be out of date$/);
+  assert.doesNotMatch(label({ now: time + 3 * 86400000, time, rows }, en), /out of date/);
+  assert.match(label({ now: time + 4 * 86400000, time, rows }, en), /may be out of date$/);
 });
 test("the dam panel keeps its cautions, marks every level, escapes names and stops when removed", async () => {
   const { caution, levels } = await damsModule();
@@ -7811,7 +7830,9 @@ test("the dam panel keeps its cautions, marks every level, escapes names and sto
     row = { id: 1, name: "<img src=x>", city: "Mariana", state: "MG", level: "alert", risk: "Alta", damage: "Alta", lat: -20, lng: -43 },
     rows = [row, { ...row, id: 2, name: "Other", level: "emergency3" }],
     group = { addTo: () => group, clearLayers() {}, remove() {} };
-  let fail = true;
+  let fail = true,
+    refreshed = true,
+    liveDay = "2026-12-30";
   const start = await damsModule({
       AbortController,
       AbortSignal,
@@ -7820,7 +7841,12 @@ test("the dam panel keeps its cautions, marks every level, escapes names and sto
       document: { createElement: () => node, querySelector: () => ({ before() {} }) },
       fetch: async (url, options) => {
         calls.push([url, options.signal]);
-        return { ok: !fail, status: 500, json: async () => ({ at: "2026-12-25", rows }) };
+        const live = url === "/api/dams-br";
+        return {
+          ok: !fail && (refreshed || !live),
+          status: 500,
+          json: async () => ({ at: live ? liveDay : "2026-12-25", rows }),
+        };
       },
       L: {
         layerGroup: () => group,
@@ -7839,7 +7865,7 @@ test("the dam panel keeps its cautions, marks every level, escapes names and sto
         },
       },
     }),
-    overlay = start(
+    open = () => start(
       { getPane: () => ({ style: {} }) },
       {
         t: (_, e) => e,
@@ -7848,13 +7874,15 @@ test("the dam panel keeps its cautions, marks every level, escapes names and sto
         close() {},
       },
     ),
+    overlay = open(),
     settle = () => new Promise((done) => setImmediate(done));
   await settle();
   assert.equal(node.children[1].textContent, "unavailable");
   assert.equal(timers[0][1], 60000);
   fail = false;
   await timers[0][0]();
-  assert.equal(calls[1][0], "/dams-br.json");
+  assert.deepEqual(calls.map(([url]) => url), ["/api/dams-br", "/dams-br.json", "/api/dams-br", "/dams-br.json"]);
+  assert.match(node.children[1].textContent, /copy from Dec 30, 2026/);
   assert.equal(node.children[5].textContent, caution((_, e) => e));
   assert(marks[1].offset > marks[0].offset);
   assert(!marks[0].text().includes("<img"));
@@ -7864,8 +7892,20 @@ test("the dam panel keeps its cautions, marks every level, escapes names and sto
   node.children[4].onclick();
   assert(!dialogs[0][1].includes("<img") && dialogs[0][1].includes("&lt;img"));
   overlay.remove();
-  assert.equal(calls[1][1].aborted, true);
+  assert.equal(calls[2][1].aborted, true);
   assert.equal(node.isConnected, false);
+  for (const [available, day, shown] of [
+    [false, "2026-12-30", "Dec 25"],
+    [true, "2026-12-01", "Dec 25"],
+    [true, "2026-12-30", "Dec 30"],
+  ]) {
+    refreshed = available;
+    liveDay = day;
+    node.isConnected = true;
+    open();
+    await settle();
+    assert(node.children[1].textContent.includes("copy from " + shown + ", 2026"));
+  }
 });
 test("mining dams load on request, in Brazil only, and never feed alerts", async () => {
   const app = await fs.readFile("src/app.js", "utf8"),
@@ -7876,8 +7916,10 @@ test("mining dams load on request, in Brazil only, and never feed alerts", async
   assert.match(app, /damsOn = false;\s+async function toggleDams/);
   assert.match(app, /dams:\s*toggleDams\b/);
   assert(!code.includes("geo.anm.gov.br"));
-  for (const file of ["src/feeds.mjs", "cloudflare/notify.mjs", "cloudflare/poll.mjs"])
+  for (const file of ["cloudflare/notify.mjs", "cloudflare/poll.mjs"])
     assert(!(await fs.readFile(file, "utf8")).includes("dams"));
+  const { origins } = await import("../worker/cloud.mjs");
+  assert(!Object.keys(origins).some((key) => key.includes("dam")));
   assert.equal(
     (await request("dams.js")).headers.get("content-type"),
     "application/javascript; charset=UTF-8",

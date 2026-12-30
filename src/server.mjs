@@ -76,7 +76,7 @@ export default {
         },
       );
     }
-    if (path === "/api/plants-br" || path === "/api/plants-us" || path === "/api/turbines-us")
+    if (path === "/api/plants-br" || path === "/api/plants-us" || path === "/api/turbines-us" || path === "/api/dams-br")
       return plantSnapshot(path.slice(5));
     let key = path.split("/").pop();
     if (

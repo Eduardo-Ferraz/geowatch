@@ -1437,11 +1437,11 @@ export { collect, origins, isRural, scopePower, keepAlerts };
 // Stream only the fixed, public, country-specific payload. The data branch
 // survives an upstream publishing interruption and contains its own as-of dates.
 async function plantSnapshot(id) {
-  if (!["plants-us", "plants-br", "turbines-us"].includes(id))
+  if (!["plants-us", "plants-br", "turbines-us", "dams-br"].includes(id))
     return new Response(null, { status: 404 });
   const response = await fetch(
     "https://raw.githubusercontent.com/Tokens4Humanity/geowatch/observations/" +
-      (id === "turbines-us" ? "us-wind.json?schema=1" : id === "plants-us" ? "us.json?schema=3" : "br.json?schema=3"),
+      (id === "dams-br" ? "dams/br.json" : id === "turbines-us" ? "us-wind.json?schema=1" : id === "plants-us" ? "us.json?schema=3" : "br.json?schema=3"),
     {
       cf: {
         cacheEverything: true,
