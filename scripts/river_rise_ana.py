@@ -32,6 +32,8 @@ YEARS = ("2023", "2024", "2025")
 RECENT = ("30/11/2026", "30/12/2026")
 STAGES = ("attention", "alert", "flood")
 SEEN = {"86510000", "86472000"}
+# check could not show that ANA and SACE publish the same sensor for these gauges.
+UNMATCHED = {"74100000", "75900000", "85900000"}
 COVERAGE, STORM_GAP, FEWEST_STORMS, DRAWS = 0.75, 48 * HOUR, 10, 10_000
 PAUSE, GIVE_UP = 3, 5
 LEVEL = re.compile(
@@ -352,7 +354,7 @@ def study(folder):
     everything = [series(folder, gauge, YEARS) for gauge in gauges()]
     for station in everything:
         station["covered"] = [coverage(station, year) for year in YEARS]
-    full = [s for s in everything if min(s["covered"]) >= COVERAGE]
+    full = [s for s in everything if min(s["covered"]) >= COVERAGE and s["code"] not in UNMATCHED]
     stations = [s for s in full if s["code"] not in SEEN]
     seen = [s for s in full if s["code"] in SEEN]
     basins = collections.Counter(s["basin"] for s in stations)
@@ -361,7 +363,8 @@ def study(folder):
     for station in everything:
         if station not in full:
             print("  left out", station["code"], station["name"],
-                  " ".join(f"{share:.0%}" for share in station["covered"]))
+                  " ".join(f"{share:.0%}" for share in station["covered"]),
+                  "no match with SACE" if station["code"] in UNMATCHED else "")
 
     scored, found, left_out = measure(stations)
     print(f"candidate crossings left out: {dict(left_out)}")
