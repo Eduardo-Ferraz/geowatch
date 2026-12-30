@@ -8,6 +8,7 @@
 - [United States](https://geowatch.cc/usa) includes wildfire perimeters, tornado bulletins, earthquakes and river gauges.
 - [Power plants](https://geowatch.cc/power-plants) links to country, state, generation source and plant profiles.
 - [US wind farms](https://geowatch.cc/usa/power-plants/wind) links monthly farm generation to turbine locations and specifications. Individual turbine output is unavailable.
+- [The May 2024 flood of the Taquari](https://geowatch.cc/river-levels/mucum-2024) shows how one river in Brazil rose hour by hour, and what official pages had published by then. It is a past event.
 - [Transmission grid](https://geowatch.cc/grid) covers line routes, substations and voltage filters.
 - [Sitemap](https://geowatch.cc/sitemap.xml) lists all public map pages.
 
