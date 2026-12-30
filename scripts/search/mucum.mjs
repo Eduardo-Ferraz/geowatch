@@ -23,6 +23,8 @@ const pct = (n, whole) => +((n / whole) * 100).toFixed(2) + "%";
 const X = (m) => pct(px(m), width),
   Y = (cm) => pct(py(cm), height);
 const crest = facts.bank.at(-1)[1];
+// The smallest and the largest picture of each layout in mucum-2024.css, in px.
+const sizes = [[288, 342], [327, 389], [328, 293], [567, 506], [550, 327], [849, 505], [850, 379], [1179, 526], [1180, 351], [1240, 369]];
 // Where the bank has a height. The survey ends at 21.69 m, so higher water has no place on it.
 function shore(cm) {
   const i = facts.bank.findIndex(([, v]) => v >= cm);
@@ -131,23 +133,25 @@ ${facts.stages.map((s, n) => line(s.cm, px(shore(s.cm)), width, "s" + n)).join("
     high: Math.min(Math.min(...lines.filter((v) => v > n.cm)) - 75, ground(shore(n.cm) + 4) - 75),
   }), 132);
   place(wet, () => ({ low: crest + 72, high: (series.cm[last] ?? crest) - 62 }), 126);
-  // Marks at nearly the same height step aside: bulletins into the water, notices over the bank from the edge inwards.
+  // A mark keeps its height and steps aside, 11 px at a time, until no other lies on its center: on the bank into the water,
+  // above it from the edge inwards. How close two marks are depends on the width of the page.
+  const apart = (a, b) =>
+    sizes.every(([w, h]) => Math.hypot(((px(a.m) - px(b.m)) / width) * w - 11 * (a.k - b.k), ((a.cm - b.cm) / height) * h) >= 7.5);
   const taken = [];
   const step = (n) => {
-    const over = n.cm >= crest;
-    let k = n.read && !over ? 1 : 0;
-    if (over || n.read) while (taken.some((o) => o.k === k && o.over === over && Math.abs(o.cm - n.cm) < 78)) k++;
-    taken.push({ k, over, cm: n.cm });
-    return k;
+    const mark = { m: shore(n.cm), cm: n.cm, k: n.read && n.cm < crest ? 1 : 0 };
+    while (!taken.every((o) => apart(mark, o))) mark.k++;
+    taken.push(mark);
+    return mark.k;
   };
   const leader = (n, k, over) => {
     const [a, b] = [Y(n.cm), Y(n.row)].map(parseFloat),
       box = `top:${Math.min(a, b)}%;height:${+Math.abs(a - b).toFixed(2)}%;`;
     const d = over ? (b < a ? "M0 0L1 1" : "M0 1L1 0") : b < a ? "M0 1L1 0" : "M0 0L1 1";
-    return `<svg class="lead${over ? " over" : ""}" data-i="${n.i}" style="${box}${over ? `--k:${k}` : `left:${X(shore(n.cm))};width:${pct(360, width)}`}" viewBox="0 0 1 1" preserveAspectRatio="none"><path d="${d}"/></svg>`;
+    return `<svg class="lead${over ? " over" : ""}" data-i="${n.i}" style="${box}${over ? "" : `left:${X(shore(n.cm))};`}--k:${k}" viewBox="0 0 1 1" preserveAspectRatio="none"><path d="${d}"/></svg>`;
   };
   const leads = [], marks = [];
-  for (const n of [...drawn].sort((a, b) => !!b.label - !!a.label)) {
+  for (const n of [...drawn].sort((a, b) => !!a.read - !!b.read || b.cm - a.cm)) {
     const over = n.cm >= crest,
       k = step(n);
     marks.push(`<i class="mark${n.read ? " ring" : ""}${over ? " over" : ""}" data-i="${n.i}" data-at="${n.at}" style="left:${over ? "100%" : X(shore(n.cm))};top:${Y(n.cm)}${k ? `;--k:${k}` : ""}"></i>`);

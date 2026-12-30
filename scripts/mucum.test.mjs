@@ -124,6 +124,18 @@ test("a dot sits where the surveyed bank has the height of the water", () => {
   assert.ok(Math.abs(y - ((2740 - 1477) / 2625) * 100) < 0.05, y);
 });
 
+test("no dot in the picture covers another, from phones to wide screens", () => {
+  const scene = html.en.split('id="scene"')[1].split('id="curve"')[0];
+  const marks = [...scene.matchAll(/<i class="mark([^"]*)"[^>]*data-at="([^"]+)" style="left:([\d.]+)%;top:([\d.]+)%(?:;--k:(\d+))?"/g)];
+  assert.equal(marks.length, published.length);
+  // The picture on pages of 320, 390, 768, 1024 and 1280 px. A dot is 11 px wide and steps aside by 11 px.
+  for (const [width, height] of [[288, 342], [358, 319], [718, 427], [974, 434], [1230, 366]]) {
+    const at = marks.map(([, kind, when, x, y, k = 0]) => [when, (x / 100) * width - 11 * k - (kind.includes("over") ? 9 : 0), (y / 100) * height]);
+    for (const [i, [a, x, y]] of at.entries())
+      for (const [b, u, v] of at.slice(i + 1)) assert.ok(Math.hypot(x - u, y - v) > 6, `${a} and ${b} at ${width} px`);
+  }
+});
+
 test("each page names both peaks, what is missing and what an hour means", () => {
   const say = {
     en: ["25.57 m", "26.00 m", "Phone alerts and city notices are not in this record", "not when people received it", "184 people", "July 22, 2022"],

@@ -337,6 +337,8 @@ rect[class],
 .lead {
   position: absolute;
   min-height: 1px;
+  width: calc(4.08% + var(--k, 0) * 11px);
+  margin-left: calc(var(--k, 0) * -11px);
   overflow: visible;
 }
 .lead path {
@@ -370,8 +372,8 @@ rect[class],
 #scene .mark {
   cursor: pointer;
 }
-#scene .mark.ring:not(.over) {
-  margin-left: calc(var(--k, 0) * -12px - 4.5px);
+#scene .mark:not(.over) {
+  margin-left: calc(var(--k, 0) * -11px - 5.5px);
 }
 #scene .mark.over {
   margin-left: calc(-9px - var(--k, 0) * 11px - 5px);
