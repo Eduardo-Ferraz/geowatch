@@ -89,12 +89,16 @@
 
   const evaluate = (thresholds, byDay, nowMs) => {
     const [level24, level48] = thresholds,
+      d0 = brazilDate(nowMs, 0),
       d1 = brazilDate(nowMs, 1),
       d2 = brazilDate(nowMs, 2),
+      g0 = Object.hasOwn(byDay, d0) ? byDay[d0] : null,
       g1 = Object.hasOwn(byDay, d1) ? byDay[d1] : null,
       g2 = Object.hasOwn(byDay, d2) ? byDay[d2] : null;
-    if (g1 == null && g2 == null) throw Error("Forecast missing next two days");
+    if (g0 == null && g1 == null && g2 == null)
+      throw Error("Forecast missing today and next two days");
     const days = [
+      { lead: 0, date: d0, gust: g0, level: level24, alert: g0 != null && g0 >= level24 },
       { lead: 24, date: d1, gust: g1, level: level24, alert: g1 != null && g1 >= level24 },
       { lead: 48, date: d2, gust: g2, level: level48, alert: g2 != null && g2 >= level48 },
     ];
@@ -118,6 +122,13 @@
       maximumFractionDigits: 1,
     }) + " km/h";
 
+  const joinWords = (items, conj) =>
+    items.length <= 1
+      ? items[0] || ""
+      : items.length === 2
+        ? items[0] + " " + conj + " " + items[1]
+        : items.slice(0, -1).join(", ") + " " + conj + " " + items[items.length - 1];
+
   const renderResult = (cityId, year, result, checkedAt, { t, locale, stamp, ext, open }) => {
     const loc = locale(),
       title =
@@ -125,9 +136,17 @@
         t("Vento e quedas de energia", "Wind and power outages") +
         "</h2>",
       shortLead = (d) =>
-        d.lead === 24 ? t("amanhã", "tomorrow") : t("depois de amanhã", "the day after tomorrow"),
+        d.lead === 0
+          ? t("hoje", "today")
+          : d.lead === 24
+            ? t("amanhã", "tomorrow")
+            : t("depois de amanhã", "the day after tomorrow"),
       leadName = (d) =>
-        (d.lead === 24 ? t("Amanhã", "Tomorrow") : t("Depois de amanhã", "Day after tomorrow")) +
+        (d.lead === 0
+          ? t("Hoje", "Today")
+          : d.lead === 24
+            ? t("Amanhã", "Tomorrow")
+            : t("Depois de amanhã", "Day after tomorrow")) +
         " (" +
         fmtDay(d.date, loc) +
         ")",
@@ -145,8 +164,10 @@
             ")" +
             (d.alert ? t(" · aviso", " · warning") : ""),
       ),
-      missing = result.days.find((d) => d.gust == null),
-      available = result.days.find((d) => d.gust != null);
+      missingDays = result.days.filter((d) => d.gust == null),
+      availableDays = result.days.filter((d) => d.gust != null),
+      missingText = joinWords(missingDays.map(shortLead), t("e", "and")),
+      availableText = joinWords(availableDays.map(shortLead), t("ou", "or"));
 
     let summary;
     if (result.active) {
@@ -154,11 +175,11 @@
         .filter((d) => d.alert)
         .map((d) => leadName(d) + " · " + fmtSpeed(d.gust, loc))
         .join("<br>");
-      const gapNote = missing
+      const gapNote = missingDays.length
         ? "<p>" +
           t(
-            `A previsão para ${shortLead(missing)} está indisponível.`,
-            `The forecast for ${shortLead(missing)} is unavailable.`,
+            `A previsão para ${missingText} está indisponível.`,
+            `The forecast for ${missingText} is unavailable.`,
           ) +
           "</p>"
         : "";
@@ -175,20 +196,20 @@
         "</p>" +
         gapNote +
         "</div>";
-    } else if (result.incomplete && available && missing) {
+    } else if (result.incomplete && availableDays.length && missingDays.length) {
       summary =
         "<p>" +
         t(
-          `Sem aviso de vento forte para ${shortLead(available)}; a previsão para ${shortLead(missing)} está indisponível. A maioria das quedas grandes ocorre sem aviso.`,
-          `No strong-wind warning for ${shortLead(available)}; the forecast for ${shortLead(missing)} is unavailable. Most large outages happen without one.`,
+          `Sem aviso de vento forte para ${availableText}; a previsão para ${missingText} está indisponível. A maioria das quedas grandes ocorre sem aviso.`,
+          `No strong-wind warning for ${availableText}; the forecast for ${missingText} is unavailable. Most large outages happen without one.`,
         ) +
         "</p>";
     } else {
       summary =
         "<p>" +
         t(
-          "Sem aviso de vento forte para amanhã ou depois. A maioria das quedas grandes ocorre sem aviso.",
-          "No strong-wind warning for tomorrow or the day after. Most large outages happen without one.",
+          "Sem aviso de vento forte para hoje, amanhã ou depois. A maioria das quedas grandes ocorre sem aviso.",
+          "No strong-wind warning for today, tomorrow or the day after. Most large outages happen without one.",
         ) +
         "</p>";
     }
@@ -196,16 +217,16 @@
     const details = [
       ...dayLines,
       t(
-        "Avalia apenas amanhã e depois de amanhã (não hoje). Para hoje, consulte os relatos ao vivo e os avisos do INMET.",
-        "Checks tomorrow and the day after only (not today). For today, check live reports and INMET warnings.",
+        "Hoje usa o nível de 24 h para que um aviso ativo não desapareça à meia-noite; o teste de 2025–2026 com a ANEEL avaliou previsões de 24 h e 48 h. Para hoje, acompanhe também os relatos ao vivo e os avisos do INMET.",
+        "Today uses the 1-day level so an active warning does not disappear at midnight; the 2025–2026 ANEEL test evaluated 1-day and 2-day forecasts. For today, also check live reports and INMET warnings.",
       ),
       t(
         "No teste de 2025–2026 em 33 cidades do Sul e Sudeste, cerca de três em cada quatro dias de queda grande ocorreram sem aviso de vento.",
         "In the 2025–2026 test across 33 South and Southeast cities, about three in four large outage days had no wind warning.",
       ),
       t(
-        `Os níveis usam a grade global do NOAA GFS (~25 km), que costuma marcar valores menores que rajadas locais em cidades serranas ou costeiras. Cada nível corresponde aos 10 dias de maior vento de ${year} por horizonte (em 2025–2026, cerca de 14 avisos por ano por horizonte, ou ~24 dias por ano somando os dois dias), testados nos registros da ANEEL. Não dispara notificações por e-mail.`,
-        `Levels use the coarse NOAA GFS grid (~25 km), which often reads lower than local gusts in hilly or coastal cities. Each level matches the top 10 forecast days of ${year} per lead (realized 2025–2026 rate: about 14 alerts a year per lead, or ~24 days a year across both days), tested on ANEEL records. Never triggers email alerts.`,
+        `Os níveis usam a grade global do NOAA GFS (~25 km), que costuma marcar valores menores que rajadas locais em cidades serranas ou costeiras. Cada nível usa a cota de 10/366 dos dias previstos de ${year} por horizonte (9º maior entre os 347 dias arquivados de ${year}; em 2025–2026, cerca de 14 avisos por ano por horizonte, ou ~24 dias por ano somando 24 h e 48 h), testados nos registros da ANEEL. Não dispara notificações por e-mail.`,
+        `Levels use the coarse NOAA GFS grid (~25 km), which often reads lower than local gusts in hilly or coastal cities. Each level uses the top 10/366 share of ${year} forecast days per lead (9th highest of 347 archived ${year} days; realized 2025–2026 rate: about 14 alerts a year per lead, or ~24 days a year across 1-day and 2-day leads), tested on ANEEL records. Never triggers email alerts.`,
       ),
     ];
     const checkedNote =
@@ -289,6 +310,7 @@
         .catch(() => {
           bookState = "failed";
           bookFailedAt = now();
+          onUpdate();
         });
     };
 
@@ -330,18 +352,25 @@
 
     const show = (city, open = false) => {
       const id = String(city.id),
-        nowMs = now();
+        nowMs = now(),
+        title =
+          '<h2 class="near">' +
+          t("Vento e quedas de energia", "Wind and power outages") +
+          "</h2>";
       if (!book) {
-        if (bookState === "failed" && nowMs - bookFailedAt < retryAfter) return "";
+        if (bookState === "failed" && nowMs - bookFailedAt < retryAfter) {
+          return (
+            title +
+            '<p id="outageWarn">' +
+            t("Previsão indisponível agora.", "Forecast unavailable right now.") +
+            "</p>"
+          );
+        }
         loadBook();
         return "";
       }
       if (!Object.hasOwn(book.cities, id)) return "";
       const thresholds = book.cities[id],
-        title =
-          '<h2 class="near">' +
-          t("Vento e quedas de energia", "Wind and power outages") +
-          "</h2>",
         cached = cache.get(id);
       if (!isFresh(cached, nowMs)) {
         if (failed.has(id) && nowMs - failed.get(id) < retryAfter) {

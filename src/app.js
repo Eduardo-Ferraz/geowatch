@@ -3104,11 +3104,26 @@
         outageWarnState = "failed";
         outageWarnAttempt++;
         outageWarnFailedAt = Date.now();
+        if (
+          !us &&
+          selected?.k === "city" &&
+          selected.id &&
+          outageWarnCities.has(String(selected.id))
+        )
+          detail();
       });
   }
   function outageWarn(a) {
     if (!outageWarnCities.has(String(a.id))) return "";
     if (!outageWarnMod) {
+      if (outageWarnState === "failed" && Date.now() - outageWarnFailedAt < 60000)
+        return (
+          '<h2 class="near">' +
+          t("Vento e quedas de energia", "Wind and power outages") +
+          '</h2><p id="outageWarn">' +
+          t("Previsão indisponível agora.", "Forecast unavailable right now.") +
+          "</p>"
+        );
       loadOutageWarn();
       return "";
     }
@@ -5554,8 +5569,8 @@
         ) +
         ": " +
         t(
-          "previsão de rajadas do modelo NOAA GFS (gfs_seamless) para amanhã e depois de amanhã, servida pela Open-Meteo (CC BY 4.0) diretamente no navegador em 34 cidades de seis estados do Sul e Sudeste, comparada aos níveis por cidade de 2024 testados com dados da ANEEL. Não avalia o dia de hoje; a maioria dos avisos passa sem queda grande e a falta de aviso não indica segurança. Não dispara notificações por e-mail.",
-          "tomorrow and day-after-tomorrow NOAA GFS (gfs_seamless) wind-gust forecast, served by Open-Meteo (CC BY 4.0) directly in the browser for 34 cities in six South and Southeast states, compared against per-city 2024 levels tested on ANEEL records. Does not check today; most warnings pass without a large outage and no warning does not mean safety. Never triggers email alerts.",
+          "previsão de rajadas do modelo NOAA GFS (gfs_seamless) para hoje, amanhã e depois de amanhã, servida pela Open-Meteo (CC BY 4.0) diretamente no navegador em 34 cidades de seis estados do Sul e Sudeste, comparada aos níveis por cidade de 2024 testados com dados da ANEEL. Hoje usa o nível de 24 h para que avisos ativos não desapareçam à meia-noite; a maioria dos avisos passa sem queda grande e a falta de aviso não indica segurança. Não dispara notificações por e-mail.",
+          "today, tomorrow and day-after-tomorrow NOAA GFS (gfs_seamless) wind-gust forecast, served by Open-Meteo (CC BY 4.0) directly in the browser for 34 cities in six South and Southeast states, compared against per-city 2024 levels tested on ANEEL records. Today uses the 1-day level so active warnings do not disappear at midnight; most warnings pass without a large outage and no warning does not mean safety. Never triggers email alerts.",
         ) +
         "</p>";
     if (us && gridMode && grid)

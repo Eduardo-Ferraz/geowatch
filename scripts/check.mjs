@@ -8512,25 +8512,38 @@ test("wind outage warning evaluates GFS gusts, caches, handles gaps/rollover, an
   assert.equal(gfsUrl.searchParams.get("forecast_days"), "4");
 
   const byDay = parseForecast(makeForecastBody([25.0, 50.4, 52.0, 29.0]), -23.6737, -46.5432);
-  // Exact threshold equality (50.4 === 50.4) and both days alerting
+  // Exact threshold equality (50.4 === 50.4) and tomorrow + day-after alerting (today quiet)
   const both = evaluate([50.4, 49.7], byDay, lateBrazilMs);
   assert.equal(both.active, true);
   assert.equal(both.incomplete, false);
-  assert.equal(both.days[0].alert, true);
+  assert.equal(both.days.length, 3);
+  assert.equal(both.days[0].lead, 0);
+  assert.equal(both.days[0].alert, false);
   assert.equal(both.days[1].alert, true);
+  assert.equal(both.days[2].alert, true);
+
+  // Midnight rollover on storm day: 90 km/h on Dec 31 must stay active at Dec 31 00:05 BRT as "Today"
+  const stormByDay = parseForecast(makeForecastBody([25.0, 90.0, 28.0, 26.0]), -23.6737, -46.5432);
+  const beforeMidnight = evaluate([50.4, 49.7], stormByDay, Date.parse("2026-12-31T02:50:00Z")); // Dec 30 23:50 BRT
+  const afterMidnight = evaluate([50.4, 49.7], stormByDay, Date.parse("2026-12-31T03:05:00Z")); // Dec 31 00:05 BRT
+  assert.equal(beforeMidnight.active, true);
+  assert.equal(beforeMidnight.days[1].alert, true); // Tomorrow (Dec 31)
+  assert.equal(afterMidnight.active, true);
+  assert.equal(afterMidnight.days[0].alert, true); // Today (Dec 31)
 
   // Day-2-only alert
   const day2Only = evaluate([60.0, 49.7], byDay, lateBrazilMs);
   assert.equal(day2Only.active, true);
   assert.equal(day2Only.days[0].alert, false);
-  assert.equal(day2Only.days[1].alert, true);
+  assert.equal(day2Only.days[1].alert, false);
+  assert.equal(day2Only.days[2].alert, true);
 
-  // Quiet day
+  // Quiet across all three days
   const quiet = evaluate([60.0, 60.0], byDay, lateBrazilMs);
   assert.equal(quiet.active, false);
   assert.equal(quiet.incomplete, false);
 
-  // Partial forecast (missing day 2) must NEVER claim all-clear for both days
+  // Partial forecast (missing day 2) must NEVER claim all-clear for all three days
   const partialByDay = parseForecast(makeForecastBody([25.0, 31.0, null, null]), -23.6737, -46.5432);
   const partialQuiet = evaluate([50.4, 49.7], partialByDay, lateBrazilMs);
   assert.equal(partialQuiet.active, false);
@@ -8551,20 +8564,25 @@ test("wind outage warning evaluates GFS gusts, caches, handles gaps/rollover, an
   assert.match(bothEn, /Strong wind forecast\./);
   assert.match(bothEn, /most of these alerts pass without one/);
   assert.match(bothEn, /50\.4 km\/h<br>Day after tomorrow/);
+  assert.match(bothEn, /9th highest of 347 archived 2024 days/);
   assert.match(bothEn, /<details class="projection" data-city="3547809" open>/);
   assert.match(bothEn, /Checked Dec 30, 22:30 BRT/);
+
+  const afterMidnightEn = renderResult("3547809", 2024, afterMidnight, Date.parse("2026-12-31T03:05:00Z"), enCtx);
+  assert.match(afterMidnightEn, /class="wind-alert"/);
+  assert.match(afterMidnightEn, /Today \(Dec 31\) · 90 km\/h/);
 
   const quietEn = renderResult("3547809", 2024, quiet, lateBrazilMs, enCtx);
   assert.doesNotMatch(quietEn, /class="wind-alert"/);
   const quietVisibleEn = quietEn.split("<details")[0];
-  assert.match(quietVisibleEn, /No strong-wind warning for tomorrow or the day after\./);
+  assert.match(quietVisibleEn, /No strong-wind warning for today, tomorrow or the day after\./);
   assert.match(quietVisibleEn, /Most large outages happen without one\./);
-  assert.match(quietEn, /Checks tomorrow and the day after only \(not today\)/);
+  assert.match(quietEn, /Today uses the 1-day level so an active warning does not disappear at midnight/);
   assert.doesNotMatch(quietEn, /\bsafe\b|low risk/i);
 
   const partialQuietEn = renderResult("3547809", 2024, partialQuiet, lateBrazilMs, enCtx);
-  assert.doesNotMatch(partialQuietEn, /for tomorrow or the day after/);
-  assert.match(partialQuietEn, /No strong-wind warning for tomorrow; the forecast for the day after tomorrow is unavailable\./);
+  assert.doesNotMatch(partialQuietEn, /for today, tomorrow or the day after/);
+  assert.match(partialQuietEn, /No strong-wind warning for today or tomorrow; the forecast for the day after tomorrow is unavailable\./);
   assert.match(partialQuietEn, /Day after tomorrow \(Jan 1\): forecast unavailable/);
 
   const partialActiveEn = renderResult("3547809", 2024, partialActive, lateBrazilMs, enCtx);
@@ -8572,7 +8590,7 @@ test("wind outage warning evaluates GFS gusts, caches, handles gaps/rollover, an
   assert.match(partialActiveEn, /The forecast for the day after tomorrow is unavailable\./);
 
   const quietPt = renderResult("3547809", 2024, quiet, lateBrazilMs, ptCtx);
-  assert.match(quietPt.split("<details")[0], /Sem aviso de vento forte para amanhã ou depois\. A maioria das quedas grandes ocorre sem aviso\./);
+  assert.match(quietPt.split("<details")[0], /Sem aviso de vento forte para hoje, amanhã ou depois\. A maioria das quedas grandes ocorre sem aviso\./);
   assert.doesNotMatch(quietPt, /\bsegur[oa]\b|baixo risco/i);
 
   // Stateful controller: privacy fetch, region gate, cache TTL, midnight BRT rollover, reset, invalid coords, loadBook retry
@@ -8641,7 +8659,7 @@ test("wind outage warning evaluates GFS gusts, caches, handles gaps/rollover, an
   badCoordCtrl.reset();
   assert.match(badCoordCtrl.show(santoAndre), /Loading wind forecast/);
 
-  // loadBook failure does not trigger no-op onUpdate, then retries after backoff
+  // loadBook failure notifies UI and renders "unavailable" instead of silent empty panel, then retries after backoff
   let bookAttempts = 0,
     bookUpdates = 0;
   const flakyBook = factory({
@@ -8660,14 +8678,14 @@ test("wind outage warning evaluates GFS gusts, caches, handles gaps/rollover, an
   assert.equal(flakyBook.show(santoAndre), "");
   await settle();
   assert.equal(bookAttempts, 1);
-  assert.equal(bookUpdates, 0);
-  assert.equal(flakyBook.show(santoAndre), "");
+  assert.equal(bookUpdates, 1);
+  assert.match(flakyBook.show(santoAndre), /Forecast unavailable right now\./);
   assert.equal(bookAttempts, 1, "honors 1-minute backoff on book failure");
   now += 61000;
   assert.equal(flakyBook.show(santoAndre), "");
   await settle();
   assert.equal(bookAttempts, 2);
-  assert.equal(bookUpdates, 1);
+  assert.equal(bookUpdates, 2);
 
   // City fetch failure backoff + reset override
   let failFetches = 0;
