@@ -59,7 +59,9 @@ test("every notice stands beside the last reading before its hour, in both langu
 
 test("notices link to the bodies that published them and both languages use the same sources", () => {
   const links = (lang) => [...html[lang].split('<table id="notices"')[1].split("</table>")[0].matchAll(/href="([^"]+)"/g)].map(([, url]) => url);
-  assert.equal(links("en").length, published.length);
+  // One link for each notice, and one for the extension of the warning of 30 April, 10:12.
+  assert.equal(links("en").length, published.length + 1);
+  assert.equal(table(html.en, "notices")[2][2], "Weather institute New red rain warning, until 18:00. Later extended to 18:00 on May 1");
   assert.deepEqual(links("en"), links("pt"));
   for (const url of links("en"))
     assert.match(url, /^https:\/\/(avisos\.inmet\.gov\.br|rigeo\.sgb\.gov\.br|www\.estado\.rs\.gov\.br|www\.defesacivil\.rs\.gov\.br)\//);

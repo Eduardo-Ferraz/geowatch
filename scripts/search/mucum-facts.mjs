@@ -32,7 +32,7 @@ export const facts = {
   // whole hours above the alert stage in which no reading left a band of 1.35 m.
   jump: ["2024-05-01T12:00", "2024-05-01T13:00"],
   pause: ["2024-04-30T17:00", "2024-05-01T09:00"],
-  // `label` is the short form that stands in the picture.
+  // `label` is the short form that stands in the picture. `more` is a later page about the same notice.
   notices: [
     {
       at: "2024-04-29T20:19", by: inmet, url: "https://avisos.inmet.gov.br/47240",
@@ -48,6 +48,10 @@ export const facts = {
     {
       at: "2024-04-30T10:12", by: inmet, url: "https://avisos.inmet.gov.br/47245",
       text: ["Novo aviso vermelho de chuva, até as 18:00", "New red rain warning, until 18:00"],
+      more: {
+        url: "https://avisos.inmet.gov.br/47251",
+        text: ["Depois estendido até as 18:00 de 1º de maio", "Later extended to 18:00 on May 1"],
+      },
       label: ["Novo aviso vermelho de chuva", "New red rain warning"],
     },
     bulletin("2024-04-30T11:49", ["2024-04-30T10:00", 993], ["2024-04-30T14:00", 1332]),

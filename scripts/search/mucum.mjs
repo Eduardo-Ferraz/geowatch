@@ -187,7 +187,7 @@ export function floodBody(en, series = readings) {
     cm: series.cm[before(series, n.at)],
     i: after(series, n.at),
   }));
-  const said = (n) => `<b>${a(n.url, n.by)}</b> ${n.text}`;
+  const said = (n) => `<b>${a(n.url, n.by)}</b> ${n.text}${n.more ? ". " + a(n.more.url, n.more.text[+en]) : ""}`;
   const row = (n) =>
     `<tr data-from="${n.i}"><th scope="row"><i class="mark${n.read ? " ring" : ""}" aria-hidden="true"></i><time datetime="${n.at}-03:00">${stamp(n.at, en)}</time></th><td>${meters(n.cm, en)}</td><td>${said(n)}</td></tr>`;
   const hourly = series.cm.flatMap((cm, i) => {
@@ -199,6 +199,7 @@ export function floodBody(en, series = readings) {
   const latest = notices.at(-1);
   const ana = "http://telemetriaws1.ana.gov.br/ServiceANA.asmx",
     report = "https://rigeo.sgb.gov.br/handle/doc/22943",
+    sent = "https://apiprevmet3.inmet.gov.br/avisos/rss/47240",
     count = "https://www.defesacivil.rs.gov.br/defesa-civil-atualiza-lista-de-obitos-e-desaparecidos-decorrentes-da-inundacao-de-2024";
   return `<header><a href="${t("/br", "/")}" id="brand"><span class="globe" aria-hidden="true"></span>Geowatch</a><nav><a href="/br/river-levels">${t("Rios agora", "Rivers now")}</a><a href="${paths[t("en", "pt")]}" hreflang="${t("en", "pt-BR")}" lang="${t("en", "pt-BR")}" data-lang="${t("en", "pt")}">${t("English", "Português")}</a></nav></header>
 <main>
@@ -232,8 +233,8 @@ ${notices.map(row).join("\n")}
     `The bank and the stages come from the ${a(report, "Geological Survey")}. The bank was surveyed on July 22, 2022, before the floods of 2023 and 2024, up to 21.69 m. The picture shows only the section at the gauge, not how far the water went into town.`,
   )}</p>
 <p>${t(
-    "Os arquivos do INMET trazem a hora UTC, convertida aqui para a hora local. As páginas do Estado foram lidas em 30 de dezembro de 2026, e a maioria foi editada depois da hora de publicação.",
-    "INMET, the weather institute, prints UTC hours in its files. They are local here. The state pages were read on December 30, 2026, and most were edited after their hour of publication.",
+    `A hora de um aviso do INMET é a do envio. Só o ${a(sent, "arquivo do aviso")} traz essa hora, em UTC, embora marcada como -03:00. Aqui ela está na hora local. A página do INMET mostra o início do aviso, de 1 a 3 minutos depois. As páginas do Estado foram lidas em 30 de dezembro de 2026, e a maioria foi editada depois da hora de publicação.`,
+    `The hour of a warning by INMET, the weather institute, is when it was sent. Only the ${a(sent, "file of the warning")} has that hour, in UTC although marked -03:00. Here it is local. INMET's page shows when the warning starts, 1 to 3 minutes later. The state pages were read on December 30, 2026, and most were edited after their hour of publication.`,
   )}</p>
 <details><summary>${t("Nível de hora em hora", "Level hour by hour")}</summary><table id="hours"><thead><tr><th scope="col">${t("Hora em Muçum", "Time in Muçum")}</th><th scope="col">${t("Nível", "Level")}</th><th scope="col">${t("Em 1 hora", "In 1 hour")}</th></tr></thead><tbody>
 ${hourly.join("\n")}
