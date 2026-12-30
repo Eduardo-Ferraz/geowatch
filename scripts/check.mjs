@@ -3726,7 +3726,7 @@ test("a Brazilian city shows its last water test, the failures and the later tes
       };
       vm.createContext(context);
       vm.runInContext(
-        code.slice(code.indexOf("let waterBook = null"), code.indexOf("function outageShare(")) +
+        code.slice(code.indexOf("const yearBooks = {}"), code.indexOf("function waterLoss(")) +
           ";this.show = waterTests",
         context,
       );
@@ -3772,6 +3772,142 @@ test("a Brazilian city shows its last water test, the failures and the later tes
   assert.equal(box.innerHTML, "Unavailable right now.");
   down.show({ id: 1 });
   assert.equal(down.asked.length, 2, "it tries again when the panel is drawn again");
+});
+test("the panel of a city shows its water loss, and a doubt instead of an unlikely figure", async () => {
+  const code = await fs.readFile("src/app.js", "utf8"),
+    book = {
+      year: 2025,
+      liters: 364,
+      half: [28.4, 143],
+      rows: {
+        3201308: [62.1, 28.4, 876, 104426, 56608, 0, 0],
+        3205002: [38.6, 29.7, 591, 82000, 19000, 14832, 0],
+        3106200: [78.4, 78.2, 2679, 772149, 2125, 0, 1],
+        1: [91, 91, 700, 1500, 0, 0, 2],
+        2: [0.4, 0.4, 3, 130, 0, 0, 0],
+        3: [1.2, 1.2, 5, 130, 0, 0, 0],
+        4: [71.7, 71.7, 1071, 1960, 0, 0, 3],
+        5: [40, 40, 300, 50000, 0, 1500, 0],
+      },
+    },
+    page = {},
+    open = (en) => {
+      const context = {
+        locale: () => (en ? "en-US" : "pt-BR"),
+        t: (pt, english) => (en ? english : pt),
+        ext: (url, text) => "<" + url + ">" + text,
+        $: (path) => page[path],
+        selected: { k: "city" },
+        detail: () => {},
+        get: async () => book,
+      };
+      vm.createContext(context);
+      vm.runInContext(
+        code.slice(code.indexOf("const yearBooks = {}"), code.indexOf("function outageShare(")) +
+          ";this.show = (id) => waterLoss({ id })",
+        context,
+      );
+      return context.show;
+    },
+    en = open(true),
+    pt = open(false);
+  assert.match(en(1), /Loading…/);
+  assert.match(pt(1), /Carregando…/);
+  await new Promise((done) => setImmediate(done));
+  const cariacica = en(3201308);
+  assert.match(cariacica, /<b>62 of every 100 liters that stay in the city are lost<\/b><br>That is 876 liters lost a day.*average is 364, and half of the cities lose less than 143/);
+  assert.match(cariacica, /104 million m³ enter each year, and 57 million m³ go on.*28.4% of what enters.*62.1% of what stays/);
+  assert.match(cariacica, /Half of the cities lose less than 28.4%/);
+  assert.doesNotMatch(cariacica, /exceeds the water treated|in doubt<\/b>/);
+  assert.match(pt(3201308), /<b>De cada 100 litros que ficam na cidade, 62 se perdem<\/b>.*Entram 104 milhões de m³ por ano, e 57 milhões de m³ seguem.*28,4% do que entra/);
+  const summary = (text) => text.split("<details")[0];
+  assert.match(summary(pt(3205002)), /supera a tratada em 15 milhões de m³/, "a heavy caution goes next to the percentage");
+  assert.doesNotMatch(summary(pt(5)), /supera a tratada/);
+  assert.match(pt(5), /supera a tratada em 1,5 milhão de m³/);
+  const doubtful = en(3106200);
+  assert.match(doubtful, /<b>Figure in doubt<\/b><br>The reported loss is 2,679 liters.*more than three times/);
+  assert(!/\d%|of every 100/.test(summary(doubtful)), "no percentage in the summary of a doubtful figure");
+  assert.match(doubtful, /The published loss is 78.2% of what enters.*78.4% of what stays/);
+  assert.doesNotMatch(doubtful, /Half of the cities/);
+  assert.match(pt(1), /Dado em dúvida.*menos de um terço da média.*Entram 1,5 milhão de m³ por ano\. No total publicado para a cidade, nada segue/);
+  assert.match(summary(pt(4)), /Dado em dúvida.*não bate com o total publicado/);
+  assert.match(pt(4), /Entram 2 milhões de m³ por ano/, "the plural follows the rounded number");
+  assert.match(pt(2), /menos de 1 se perde</);
+  assert.match(en(2), /Less than 1 of every 100 liters that stay in the city is lost/);
+  assert.match(pt(3), /, 1 se perde</);
+  assert.match(en(9), /no complete loss figure for 2025.*does not mean/);
+  page["#waterLoss details"] = { open: true, dataset: { city: "2" } };
+  assert.match(en(2), /data-city="2" open>/);
+  assert.doesNotMatch(en(3), / open>/);
+});
+test("the panel asks for the water loss only in Brazil, and a failed file says so and is tried again", async () => {
+  const code = await fs.readFile("src/app.js", "utf8"),
+    [, line] = code.match(/\((!us && a\.k === "city" && a\.id \? .*? : "")\);/),
+    settled = () => new Promise((done) => setImmediate(done));
+  for (const answer of [() => Promise.reject(new Error("offline")), async () => ({})]) {
+    const asked = [],
+      page = { "#waterTests": {}, "#waterLoss": {} },
+      context = {
+        locale: () => "en-US",
+        t: (pt, en) => en,
+        $: (path) => page[path],
+        selected: { k: "city" },
+        detail: () => {},
+        get: (file) => (asked.push(file), answer()),
+      };
+    vm.createContext(context);
+    vm.runInContext(
+      code.slice(code.indexOf("const yearBooks = {}"), code.indexOf("function outageShare(")) +
+        ";this.panel = (us, a) => " + line,
+      context,
+    );
+    const city = { k: "city", id: 3205309 };
+    assert.equal(context.panel(true, city), "");
+    assert.equal(context.panel(false, { k: "river", id: 1 }), "");
+    assert.deepEqual(asked, []);
+    assert.match(context.panel(false, city), /id="waterTests".*Water loss.*id="waterLoss">Loading/);
+    assert.deepEqual(asked, ["/water-tests-br.json", "/water-loss-cities-br.json"]);
+    for (const file of asked) assert.equal((await request(file.slice(1))).status, 200, file);
+    await settled();
+    for (const box of Object.values(page)) assert.equal(box.innerHTML, "Unavailable right now.");
+    context.panel(false, city);
+    assert.equal(asked.length, 4, "it tries again when the panel is drawn again");
+    await settled();
+  }
+});
+test("the bundled water loss of every city is in range and marks what is out of scale", async () => {
+  const cities = await (await request("cities.json")).json(),
+    book = await (await request("water-loss-cities-br.json")).json(),
+    region = await (await request("water-loss-br.json")).json(),
+    rows = Object.entries(book.rows),
+    clear = rows.filter(([, row]) => !row[6]).map(([, row]) => row[0]).sort((a, b) => a - b);
+  assert.deepEqual(Object.keys(book).sort(), ["half", "liters", "published", "rows", "year"]);
+  assert(rows.length > 4500 && clear.length > 0.9 * rows.length);
+  assert(Math.abs(clear[clear.length >> 1] - book.half[0]) < 0.2);
+  for (const [id, row] of rows) {
+    assert(cities[id], id);
+    assert(row.length === 7 && row.every((n) => Number.isFinite(n) && n >= 0), id);
+    const [stays, published, liters, enters, passes, , doubt] = row;
+    assert(published <= stays && stays <= 100 && passes <= enters && [0, 1, 2, 3].includes(doubt), id);
+    if (doubt !== 3) assert.equal(doubt === 1, liters > 3 * book.liters, id);
+  }
+  // Figures of 2025, so that a change in the script or in the file is noticed.
+  const known = {
+    1302603: [45.2, 45.2, 667, 0], // Manaus: one utility, which buys part of its water
+    1501402: [15.5, 15.5, 357, 3], // Belém and Aracaju: a second utility took over in the year
+    2800308: [71.7, 71.7, 1071, 3],
+    2927408: [53.7, 53.7, 576, 0], // Salvador
+    3106200: [78.4, 78.2, 2679, 1], // Belo Horizonte
+    3109006: [39.4, 0.7, 265, 0], // Brumadinho: almost all of the water goes on
+    3303302: [13.1, 13, 227, 0], // Niterói: treated volumes are blank
+    3303500: [95.4, 95.4, 16911, 3], // Nova Iguaçu: the water sent on is missing from the total
+    3304557: [33.8, 33.8, 618, 3], // Rio de Janeiro
+    3550308: [33.4, 28.3, 370, 0], // São Paulo
+  };
+  for (const [id, row] of Object.entries(known))
+    assert.deepEqual([...book.rows[id].slice(0, 3), book.rows[id][6]], row, id);
+  for (const { id, stays, published, liters, enters, passes, untreated } of region.regions[0].rows)
+    assert.deepEqual(book.rows[id].slice(0, 6), [stays, published, liters, enters, passes, untreated]);
 });
 test("the bundled water tests cover known cities only and carry no address", async () => {
   const cities = await (await request("cities.json")).json(),

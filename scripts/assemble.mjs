@@ -36,6 +36,7 @@ for (let file of [
   "risk-ibge.json",
   "dams-br.json",
   "water-loss-br.json",
+  "water-loss-cities-br.json",
   "grid.json",
   "grid-us.json",
   ...fs.readdirSync("src").filter((f) => /^regional-(us|br)(-[-0-9_]+)?\.json$/.test(f)),

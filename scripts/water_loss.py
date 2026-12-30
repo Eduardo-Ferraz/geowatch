@@ -1,4 +1,4 @@
-"""Build the bundled comparison of water loss between neighboring cities.
+"""Build the bundled figures of water loss in Brazilian cities.
 
 Usage: python3 scripts/water_loss.py [SINISA_Planilhas_Agua_2025.zip]
 
@@ -14,6 +14,13 @@ A city where the water produced exceeds the water treated is marked, and the
 page leaves it out of the order. To add a region, add it to REGIONS and run this
 again. It stops at a city whose figures are blank or do not add up. Without a file name the script downloads it.
 City outlines come from IBGE. It needs only the Python standard library.
+
+src/water-loss-cities-br.json holds the same two percentages for every city whose
+figures are complete and add up, without outlines, for the panel of a city. The
+others are left out. A city is marked as in doubt, and the page says so instead of
+a percentage, when what its utilities reported one by one does not match the total
+published for the city, when the loss per connection is more than three times the
+national figure, or when the use per connection is less than a third of the average.
 """
 
 import io
@@ -23,6 +30,7 @@ import sys
 import urllib.request
 import zipfile
 from pathlib import Path
+from statistics import median
 from xml.etree import ElementTree
 
 SRC = Path(__file__).resolve().parent.parent / "src"
@@ -73,6 +81,8 @@ REGIONS = [
 VOLUMES = ["GTA1001", "GTA1002", "GTA1003", "GTA1009", "GTA1203", "GTA1207", "GTA1211", "GTA0003"]
 # Percent of the water that enters, and liters per connection per day.
 RATIOS = ["IAG2013", "IAG2015"]
+# What the utilities of a city must agree with its total on: loss and connections.
+BALANCE = ["GTA1001", "GTA1009", "GTA1203", "GTA1207", "GTA1211", "GTA0003"]
 SHEET = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
@@ -103,8 +113,8 @@ def cells(book):
                 row.clear()
 
 
-def table(rows, codes, cities):
-    """Read the publication day and the coded columns of the wanted cities."""
+def table(rows, codes, cities=None):
+    """Read the publication day and the coded columns of the wanted cities, or of all."""
     place, found, day = None, {}, None
     for row in rows:
         if place is None:
@@ -116,15 +126,52 @@ def table(rows, codes, cities):
                 place = {code: heads[code] for code in codes}
             continue
         city = str(row.get("A", "")).removesuffix(".0")
-        if city in cities:
+        if city in cities if cities else re.fullmatch(r"\d{7}", city):
             if city in found:
                 raise ValueError(f"{city} appears twice")
             found[city] = {code: row.get(column) for code, column in place.items()}
-    if missing := set(cities) - set(found):
+    if missing := set(cities or ()) - set(found):
         raise ValueError(f"cities missing from the file: {sorted(missing)}")
     if not day:
         raise ValueError("no publication day in the file")
     return day, found
+
+
+def number(value):
+    """Read a figure that one workbook stores as a number and another as "1234,5"."""
+    return float(str(value).replace(",", ".")) if value not in (None, "", "-") else 0.0
+
+
+def reported(rows):
+    """Add up, for each city, what each of its utilities reported."""
+    place, sums = None, {}
+    for row in rows:
+        if place is None:
+            heads = {str(value): column for column, value in row.items()}
+            if BALANCE[0] in heads:
+                place = {code: heads[code] for code in BALANCE}
+            continue
+        city = str(row.get("A", "")).removesuffix(".0")
+        if re.fullmatch(r"\d{7}", city):
+            total = sums.setdefault(city, dict.fromkeys(BALANCE, 0.0))
+            for code, column in place.items():
+                total[code] += number(row.get(column))
+    return sums
+
+
+def agrees(stays, connections, total):
+    """Tell if the utilities, added up, give the city's loss and its connections.
+
+    They do not when a utility took over during the year and both reported the same
+    customers, or when the total left out the water that one sold to another.
+    """
+    stay = total["GTA1001"] + total["GTA1009"] - total["GTA1203"]
+    lost = stay - total["GTA1207"] - total["GTA1211"]
+    return (
+        stay > 0
+        and abs(lost / stay * 100 - stays) <= 5
+        and abs(total["GTA0003"] - connections) <= 0.05 * connections
+    )
 
 
 def city(code, name, utility, volumes, ratios):
@@ -142,7 +189,7 @@ def city(code, name, utility, volumes, ratios):
         raise ValueError(f"{name}: the volumes do not give the published loss")
     # A ratio cannot tell m³ from 1,000 m³. The liters per connection can.
     liters = lost * 1e6 / 365 / volumes["GTA0003"] if volumes["GTA0003"] else 0
-    if abs(liters - ratios["IAG2015"]) > 0.01 * ratios["IAG2015"]:
+    if abs(liters - ratios["IAG2015"]) > max(1, 0.01 * ratios["IAG2015"]):
         raise ValueError(f"{name}: the volumes do not give the published liters per connection")
     untreated = volumes["GTA1001"] - volumes["GTA1002"] - volumes["GTA1003"]
     return dict(
@@ -200,6 +247,49 @@ def interior_point(ring):
     return [round(best[1][0], 4), round(best[1][1], 4)]
 
 
+def country(volumes, ratios, nation, utilities):
+    """Summarize every city whose figures are complete and add up.
+
+    Each row holds both percentages, over what stays first, the liters per connection
+    per day, the volumes that enter, pass on and were not treated, and a doubt: 1 when
+    the loss per connection is out of scale, 2 when the use is, 3 when the utilities
+    do not match the total of the city.
+    """
+    good = {}
+    for code, figures in volumes.items():
+        treated = [figures["GTA1002"], figures["GTA1003"]]
+        if None in treated or min(treated) < 0:
+            # The loss does not depend on them. Without them nothing is said of treatment.
+            figures = figures | dict(GTA1002=figures["GTA1001"], GTA1003=0.0)
+        try:
+            good[code] = city(code, code, "", figures, ratios[code])
+        except ValueError:
+            continue
+    good = {code: row for code, row in good.items() if volumes[code]["GTA0003"]}
+
+    def total(column):
+        return sum(volumes[code][column] for code in good)
+
+    average = total("GTA1211") / total("GTA0003")
+    rows = {}
+    for code, row in sorted(good.items()):
+        used = volumes[code]["GTA1211"] / volumes[code]["GTA0003"]
+        doubt = 0
+        if not agrees(row["stays"], volumes[code]["GTA0003"], utilities[code]):
+            doubt = 3
+        elif row["liters"] > 3 * nation:
+            doubt = 1
+        elif used < average / 3:
+            doubt = 2
+        rows[code] = [
+            *(row[key] for key in ("stays", "published", "liters", "enters", "passes", "untreated")),
+            doubt,
+        ]
+    clear = [row for row in rows.values() if not row[-1]]
+    half = [round(median(row[i] for row in clear), digits) for i, digits in ((0, 1), (2, None))]
+    return dict(liters=round(nation), half=half, rows=rows)
+
+
 def outline(mesh):
     """Keep the mainland rings, as latitude and longitude, and a point for the label."""
     geometry = mesh["features"][0]["geometry"]
@@ -233,19 +323,31 @@ def read(url):
         return response.read()
 
 
+def save(name, result):
+    text = json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n"
+    (SRC / name).write_text(text, "utf-8", newline="\n")
+
+
 def main():
     data = Path(sys.argv[1]).read_bytes() if len(sys.argv) > 1 else read(SOURCE)
     with zipfile.ZipFile(io.BytesIO(data)) as files:
 
-        def book(ending):
-            names = [n for n in files.namelist() if n.endswith(f"{ending}_Base Municipal_{YEAR}.xlsx")]
+        def book(ending, scope="Base Municipal"):
+            names = [n for n in files.namelist() if n.endswith(f"{ending}_{scope}_{YEAR}.xlsx")]
             if len(names) != 1:
                 raise ValueError(f"expected one workbook for {ending}, found {len(names)}")
             return cells(files.read(names[0]))
 
-        wanted = {code for region in REGIONS for group in region["cities"].values() for code in group}
-        published, volumes = table(book("Gestão Técnica de Água"), VOLUMES, wanted)
-        _, ratios = table(book("Indicadores"), RATIOS, wanted)
+        published, volumes = table(book("Gestão Técnica de Água"), VOLUMES)
+        _, ratios = table(book("Indicadores"), RATIOS)
+        nation = table(book("Indicadores", "UF_MR_BR"), RATIOS, {"Brasil"})[1]["Brasil"]["IAG2015"]
+        utilities = reported(book("Gestão Técnica de Água", "Locais e Regionais"))
+    everywhere = country(volumes, ratios, nation, utilities)
+    if len(everywhere["rows"]) < 4500:
+        raise ValueError(f"only {len(everywhere['rows'])} cities have figures that add up")
+    save("water-loss-cities-br.json", dict(year=YEAR, published=published, **everywhere))
+    doubts = [row[-1] for row in everywhere["rows"].values()]
+    print(len(doubts), "cities, in doubt", *(doubts.count(i) for i in (1, 2, 3)), "median", *everywhere["half"])
     regions = []
     for region in REGIONS:
         rows = [
@@ -258,9 +360,7 @@ def main():
         regions.append(dict(place=region["place"], rows=rows))
         for row in rows:
             print(row["name"], row["published"], row["stays"], row["liters"], row["untreated"])
-    result = dict(year=YEAR, published=published, regions=regions)
-    path = SRC / "water-loss-br.json"
-    path.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
+    save("water-loss-br.json", dict(year=YEAR, published=published, regions=regions))
 
 
 if __name__ == "__main__":

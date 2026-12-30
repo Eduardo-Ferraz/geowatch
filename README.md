@@ -85,6 +85,8 @@ A coastal wave overlay sits in the same menu, also off by default. For Brazil it
 
 With Brazil selected, the panel of a city also shows its **drinking water tests**: the day of the last *Escherichia coli* test on record, how many samples in the latest published 12-month period had the bacterium and how many have a later test at a matching address. It holds no address, and it never triggers alerts or emails. See [the source notes](docs/SOURCES.md#drinking-water-tests-in-brazilian-cities).
 
+Below it, **water loss** says how many of every 100 liters that stay in the city are lost, for 4,681 cities. In another 453 the published figure is out of scale or does not match what the utilities reported, and the panel says that it is in doubt and why. See [the source notes](docs/SOURCES.md#water-loss-in-every-brazilian-city).
+
 ## Animated map
 
 Six original 36-frame Blender animations are served as WebP sheets. The map staggers playback and respects reduced motion. Zooming in reveals individual INPE satellite detections when the feed provides coordinates. Overlapping markers are thinned for legibility.
