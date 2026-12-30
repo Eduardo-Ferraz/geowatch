@@ -199,13 +199,13 @@ export function floodBody(en, series = readings) {
   const latest = notices.at(-1);
   const ana = "http://telemetriaws1.ana.gov.br/ServiceANA.asmx",
     report = "https://rigeo.sgb.gov.br/handle/doc/22943",
-    count = "https://www.estado.rs.gov.br/defesa-civil-atualiza-balanco-das-enchentes-no-rs-24-4";
+    count = "https://www.defesacivil.rs.gov.br/defesa-civil-atualiza-lista-de-obitos-e-desaparecidos-decorrentes-da-inundacao-de-2024";
   return `<header><a href="${t("/br", "/")}" id="brand"><span class="globe" aria-hidden="true"></span>Geowatch</a><nav><a href="/br/river-levels">${t("Rios agora", "Rivers now")}</a><a href="${paths[t("en", "pt")]}" hreflang="${t("en", "pt-BR")}" lang="${t("en", "pt-BR")}" data-lang="${t("en", "pt")}">${t("English", "Português")}</a></nav></header>
 <main>
 <div class="top"><div><h1>${title[t("pt", "en")]}</h1><p>${lead[t("pt", "en")]}</p>
 <p>${t(
-    `As enchentes daquele mês mataram 184 pessoas no Rio Grande do Sul. Outras 25 seguiam desaparecidas na ${a(count, "contagem de 24 de abril de 2025")}.`,
-    `The floods of that month killed 184 people in the state of Rio Grande do Sul. Another 25 were still missing in the ${a(count, "count of April 24, 2025")}.`,
+    `As enchentes daquele mês mataram 185 pessoas no Rio Grande do Sul, e 23 seguiam desaparecidas na ${a(count, "contagem de 19 de agosto de 2025")}.`,
+    `The floods of that month killed 185 people in the state of Rio Grande do Sul, and 23 were still missing in the ${a(count, "count of August 19, 2025")}.`,
   )}</p></div>
 <div class="now"><b id="level">${meters(peak, en)}</b><p><span id="when">${stamp(moment(series, last), en, "year")}</span><br><span id="stage">${against(peak, en)}</span></p><button id="play" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="go" d="M5 2.5v13l10.5-6.5z"/><path class="wait" d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/></svg></button></div></div>
 ${scene(en, series, notices)}

@@ -138,8 +138,8 @@ test("no dot in the picture covers another, from phones to wide screens", () => 
 
 test("each page names both peaks, what is missing and what an hour means", () => {
   const say = {
-    en: ["25.57 m", "26.00 m", "Phone alerts and city notices are not in this record", "not when people received it", "184 people", "July 22, 2022"],
-    pt: ["25,57 m", "26,00 m", "Alertas por celular e avisos da prefeitura não estão neste registro", "não a de quando as pessoas receberam", "184 pessoas", "22 de julho de 2022"],
+    en: ["25.57 m", "26.00 m", "Phone alerts and city notices are not in this record", "not when people received it", "185 people", "23 were still missing in the count of August 19, 2025", "July 22, 2022"],
+    pt: ["25,57 m", "26,00 m", "Alertas por celular e avisos da prefeitura não estão neste registro", "não a de quando as pessoas receberam", "185 pessoas", "23 seguiam desaparecidas na contagem de 19 de agosto de 2025", "22 de julho de 2022"],
   };
   for (const lang of ["en", "pt"]) {
     const page = text(html[lang]);
