@@ -3053,6 +3053,48 @@
       municipalCount: a.n,
     };
   }
+  let outageWarnState = "",
+    outageWarnAttempt = 0,
+    outageWarnFailedAt = 0,
+    outageWarnMod = null;
+  function loadOutageWarn() {
+    if (outageWarnMod || outageWarnState === "pending") return;
+    if (outageWarnState === "failed" && Date.now() - outageWarnFailedAt < 60000)
+      return;
+    outageWarnState = "pending";
+    import(
+      "/outage-warning.js" +
+        (outageWarnAttempt ? "?retry=" + outageWarnAttempt : "")
+    )
+      .then(() => {
+        outageWarnMod = window.geowatchOutageWarning({
+          get,
+          t,
+          locale,
+          ext,
+          onUpdate: () => {
+            if (!us && selected?.k === "city" && selected.id) detail();
+          },
+        });
+        outageWarnState = "ready";
+        if (!us && selected?.k === "city" && selected.id) detail();
+      })
+      .catch(() => {
+        outageWarnState = "failed";
+        outageWarnAttempt++;
+        outageWarnFailedAt = Date.now();
+      });
+  }
+  function outageWarn(a) {
+    if (!outageWarnMod) {
+      loadOutageWarn();
+      return "";
+    }
+    const open =
+      $("#outageWarn details")?.open &&
+      $("#outageWarn details").dataset.city === String(a.id);
+    return outageWarnMod.show(a, open);
+  }
   function powerInfo(a) {
     if (a.incident)
       return (
@@ -5203,6 +5245,7 @@
       '<button class="text" id="coverage">' +
       t("Cobertura de energia", "Power coverage") +
       "</button>" +
+      (!us && a.k === "city" && a.id ? outageWarn(a) : "") +
       // Live reports come first. This is a yearly summary.
       (!us && a.k === "city" && a.id ? waterTests(a) : "");
     if (us) $("#coverage").hidden = true;
@@ -5481,6 +5524,16 @@
         t(
           "previsão do modelo Météo-France MFWAM, servida pela Open-Meteo (CC BY 4.0) e gerada com informações do E.U. Copernicus Marine Service. Não é aviso oficial. Os critérios são da Marinha: ressaca, ondas acima de 2,5 m atingindo a costa; mar grosso, 3,0 m ou mais em área costeira.",
           "forecast from the Météo-France MFWAM model, served by Open-Meteo (CC BY 4.0) and generated using E.U. Copernicus Marine Service Information. It is not an official warning. The criteria are the Brazilian Navy’s: storm surf (ressaca), waves above 2.5 m reaching the coast; rough sea (mar grosso), 3.0 m or more in coastal areas.",
+        ) +
+        "</p><p>" +
+        ext(
+          "https://open-meteo.com/en/docs/gfs-api",
+          t("Vento e quedas de energia", "Wind and power outages"),
+        ) +
+        ": " +
+        t(
+          "previsão de rajadas do modelo NOAA GFS para os próximos dois dias, servida pela Open-Meteo (CC BY 4.0) diretamente no navegador em 34 cidades do Sul e Sudeste, comparada aos níveis por cidade de 2024 testados com dados da ANEEL. A maioria dos avisos passa sem queda grande, e a falta de aviso não indica segurança. Não dispara notificações por e-mail.",
+          "two-day NOAA GFS wind-gust forecast, served by Open-Meteo (CC BY 4.0) directly in the browser for 34 South and Southeast cities, compared against per-city 2024 levels tested on ANEEL records. Most warnings pass without a large outage, and no warning does not mean safety. Never triggers email alerts.",
         ) +
         "</p>";
     if (us && gridMode && grid)

@@ -8424,3 +8424,186 @@ test("US wind profiles keep EIA IDs, annual dates and verified counts distinct",
   assert.ok(br.sites.every((r) => !r.id.startsWith("w")));
   assert.equal((await request("api/turbines-br")).status, 404);
 });
+
+test("wind outage warning table covers 34 South and Southeast cities in cities.json", async () => {
+  const cities = await (await request("cities.json")).json(),
+    resp = await request("outage-warning-br.json");
+  assert.equal(resp.headers.get("content-type"), "application/json; charset=UTF-8");
+  const book = await resp.json(),
+    rows = Object.entries(book.cities);
+  assert.equal(book.year, 2024);
+  assert.equal(rows.length, 34);
+  assert.deepEqual(book.cities["3547809"], [49.5, 49.2]);
+  assert.deepEqual(book.cities["3550308"], [45.2, 47.2]);
+  const southSoutheast = new Set(["31", "32", "33", "35", "41", "42", "43"]);
+  for (const [id, pair] of rows) {
+    assert(cities[id], id);
+    assert(southSoutheast.has(id.slice(0, 2)), id);
+    assert(Array.isArray(pair) && pair.length === 2, id);
+    assert(pair.every((v) => Number.isFinite(v) && v >= 25 && v <= 85), id);
+  }
+});
+
+test("wind outage warning evaluates GFS gusts, caches, retries, and never labels quiet days safe", async () => {
+  const source = await fs.readFile("src/outage-warning.js", "utf8"),
+    fetchCalls = [],
+    sandbox = {
+      window: {},
+      URLSearchParams,
+      Date,
+      AbortSignal,
+      fetch: async (url, opts) => {
+        fetchCalls.push({ url, opts });
+        return {
+          ok: true,
+          json: async () => ({
+            daily: {
+              time: ["2026-12-30", "2026-12-31", "2027-01-01"],
+              wind_gusts_10m_max: [28.0, 54.2, 31.4],
+            },
+          }),
+        };
+      },
+    };
+  vm.createContext(sandbox);
+  vm.runInContext(source, sandbox);
+  const factory = sandbox.window.geowatchOutageWarning,
+    { parseConfig, forecastUrl, brazilDate, parseForecast, evaluate, renderResult } =
+      factory.test;
+
+  assert.throws(() => parseConfig({}));
+  assert.throws(() => parseConfig({ year: 2024, cities: { bad: [40, 40] } }));
+  assert.throws(() => parseConfig({ year: 2024, cities: { "3547809": [10, 40] } }));
+  assert.throws(() => parseForecast({ daily: { time: ["2026-12-30"], wind_gusts_10m_max: [null] } }));
+
+  // 01:30 UTC on Dec 31 is still Dec 30 22:30 in Brazil (UTC-3)
+  const lateBrazilMs = Date.parse("2026-12-31T01:30:00Z");
+  assert.equal(brazilDate(lateBrazilMs, 0), "2026-12-30");
+  assert.equal(brazilDate(lateBrazilMs, 1), "2026-12-31");
+  assert.equal(brazilDate(lateBrazilMs, 2), "2027-01-01");
+
+  const gfsUrl = new URL(forecastUrl(-23.6639, -46.5383));
+  assert.equal(gfsUrl.origin + gfsUrl.pathname, "https://api.open-meteo.com/v1/gfs");
+  assert.equal(gfsUrl.searchParams.get("daily"), "wind_gusts_10m_max");
+  assert.equal(gfsUrl.searchParams.get("timezone"), "America/Sao_Paulo");
+
+  const byDay = parseForecast({
+    daily: {
+      time: ["2026-12-30", "2026-12-31", "2027-01-01"],
+      wind_gusts_10m_max: [25.0, 54.2, 31.4],
+    },
+  });
+  const active = evaluate([49.5, 49.2], byDay, lateBrazilMs);
+  assert.equal(active.active, true);
+  assert.equal(active.days[0].alert, true);
+  assert.equal(active.days[1].alert, false);
+
+  const quiet = evaluate([60.0, 60.0], byDay, lateBrazilMs);
+  assert.equal(quiet.active, false);
+
+  const ext = (u, label) => `<a href="${u}">${label}</a>`;
+  const enCtx = { t: (_pt, en) => en, locale: () => "en-US", ext, open: false };
+  const ptCtx = { t: (pt, _en) => pt, locale: () => "pt-BR", ext, open: false };
+
+  const activeEn = renderResult("3547809", 2024, active, enCtx);
+  assert.match(activeEn, /class="medical"/);
+  assert.match(activeEn, /Strong wind forecast\./);
+  assert.match(activeEn, /most of these alerts pass without one/);
+  assert.match(activeEn, /54\.2 km\/h/);
+
+  const quietEn = renderResult("3547809", 2024, quiet, enCtx);
+  assert.doesNotMatch(quietEn, /class="medical"/);
+  assert.match(quietEn, /No strong-wind warning for tomorrow or the day after\./);
+  assert.match(quietEn, /three in four large outage days had no wind warning/);
+  assert.doesNotMatch(quietEn, /\bsafe\b|low risk/i);
+
+  const quietPt = renderResult("3547809", 2024, quiet, ptCtx);
+  assert.match(quietPt, /Sem aviso de vento forte para amanhã ou depois\./);
+  assert.doesNotMatch(quietPt, /\bsegur[oa]\b|baixo risco/i);
+
+  // Stateful controller: privacy fetch, region gate, cache TTL, failure backoff
+  let now = lateBrazilMs,
+    updates = 0;
+  const book = { year: 2024, cities: { "3547809": [49.5, 49.2] } };
+  const ctrl = factory({
+    get: async () => book,
+    t: (_pt, en) => en,
+    locale: () => "en-US",
+    ext,
+    onUpdate: () => updates++,
+    now: () => now,
+  });
+  const settle = () => new Promise((r) => setImmediate(r));
+  const santoAndre = { id: "3547809", lat: -23.6639, lng: -46.5383 };
+  const fortaleza = { id: "2304400", lat: -3.7319, lng: -38.5267 };
+
+  assert.equal(ctrl.show(santoAndre), "");
+  await settle();
+  assert.equal(updates, 1);
+  // Outside South/Southeast: zero UI, zero Open-Meteo call
+  assert.equal(ctrl.show(fortaleza), "");
+  assert.equal(fetchCalls.length, 0);
+  // Inside calibrated table: loading -> privacy fetch -> cached render
+  assert.match(ctrl.show(santoAndre), /Loading wind forecast/);
+  await settle();
+  assert.equal(fetchCalls.length, 1);
+  assert.equal(fetchCalls[0].opts.credentials, "omit");
+  assert.equal(fetchCalls[0].opts.referrerPolicy, "no-referrer");
+  assert.match(ctrl.show(santoAndre), /Strong wind forecast\./);
+  // Cached within 30 minutes
+  now += 10 * 60000;
+  assert.match(ctrl.show(santoAndre), /Strong wind forecast\./);
+  assert.equal(fetchCalls.length, 1);
+  // Expired after 30 minutes
+  now += 25 * 60000;
+  assert.match(ctrl.show(santoAndre), /Loading wind forecast/);
+  await settle();
+  assert.equal(fetchCalls.length, 2);
+
+  // Failure backoff + retry after 1 minute
+  let failFetches = 0;
+  const failing = factory({
+    get: async () => book,
+    fetchJson: async () => {
+      failFetches++;
+      throw Error("offline");
+    },
+    t: (_pt, en) => en,
+    locale: () => "en-US",
+    ext,
+    onUpdate: () => {},
+    now: () => now,
+  });
+  failing.show(santoAndre);
+  await settle();
+  failing.show(santoAndre);
+  await settle();
+  assert.equal(failFetches, 1);
+  assert.match(failing.show(santoAndre), /Forecast unavailable right now\./);
+  assert.equal(failFetches, 1, "does not hammer during 1-minute backoff");
+  now += 61000;
+  assert.match(failing.show(santoAndre), /Loading wind forecast/);
+  await settle();
+  assert.equal(failFetches, 2, "retries after backoff expires");
+});
+
+test("wind outage warning loads lazily on Brazil cities only and never touches Worker or alerts", async () => {
+  const app = await fs.readFile("src/app.js", "utf8"),
+    html = await fs.readFile("src/index.html", "utf8");
+  assert(!html.includes("outage-warning"));
+  assert.equal(app.match(/\/outage-warning\.js/g).length, 1);
+  assert.match(app, /!us && a\.k === "city" && a\.id \? outageWarn\(a\) : ""/);
+  assert.equal(
+    (await request("outage-warning.js")).headers.get("content-type"),
+    "application/javascript; charset=UTF-8",
+  );
+  for (const file of [
+    "src/feeds.mjs",
+    "cloudflare/notify.mjs",
+    "cloudflare/poll.mjs",
+  ]) {
+    const content = await fs.readFile(file, "utf8");
+    assert(!content.includes("outage-warning"), file);
+    assert(!content.includes("open-meteo"), file);
+  }
+});

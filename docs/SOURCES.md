@@ -27,6 +27,7 @@ The adapters and exact request parameters live in [feeds.mjs](../src/feeds.mjs).
 | BR | Mining dams on alert | [ANM](https://www.gov.br/anm/pt-br/assuntos/barragens), the National Mining Agency. Optional overlay from a dated copy. It never triggers alerts. See [mining dams](#mining-dams-on-alert-in-brazil). |
 | BR | Water loss in Greater Vitória | [SINISA](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa), the federal sanitation information system. Optional overlay from a yearly file. It never triggers alerts. See [water loss](#water-loss-in-greater-vitória). |
 | BR | Coastal wave overlay | [Open-Meteo Marine API](https://open-meteo.com/en/docs/marine-weather-api), Météo-France MFWAM model, CC BY 4.0. A model forecast for 47 points off the coast that the browser requests from the provider. It is not a warning or a measurement and never triggers alerts. See [coastal waves](#coastal-waves). |
+| BR | Wind outage watch | [Open-Meteo GFS API](https://open-meteo.com/en/docs/gfs-api), NOAA GFS model, CC BY 4.0, with per-city 2024 levels tested on [ANEEL](https://dadosabertos.aneel.gov.br/) records. Requested in the browser only when one of 34 South and Southeast cities is opened. Never triggers alerts. See [wind outage watch](#wind-outage-watch-in-south-and-southeast-brazil). |
 | US | Coastal wave overlay | [Open-Meteo Marine API](https://open-meteo.com/en/docs/marine-weather-api), Météo-France MFWAM at 68 offshore locations, plus [NWS alerts](https://www.weather.gov/documentation/services-web-alerts), High Surf Warning and High Surf Advisory only, with outlines from the [NOAA watch and warning map service](https://mapservices.weather.noaa.gov/eventdriven/rest/services/WWA/watch_warn_adv/MapServer/1). Official text that the browser requests from the provider. The overlay never triggers alerts. See [coastal waves](#coastal-waves). |
 
 ## Geological risk areas in Brazil
@@ -145,6 +146,14 @@ The basemap menu for Brazil has an optional overlay of water loss in the seven c
 Run `python3 scripts/water_loss.py` to build the file again. It downloads the workbooks (24 MB) and needs only the Python standard library.
 
 **To add a region**, add its name, utilities and IBGE city codes to `REGIONS` in that script and run it. It reads 5,076 of the 5,272 cities in the workbooks of 2025, and stops at one whose figures are blank or do not add up. Each region has its own table and order, a region can have several utilities, and the panel follows the map to the closest one. Then describe it here, in the README, in `sources()` of [app.js](../src/app.js) and in [topics.mjs](../scripts/search/topics.mjs), which today name only Greater Vitória.
+
+## Wind outage watch in South and Southeast Brazil
+
+Opening the panel for any of 34 calibrated cities in the South and Southeast loads [outage-warning.js](../src/outage-warning.js) on demand and compares the browser's live [Open-Meteo GFS](https://open-meteo.com/en/docs/gfs-api) peak daily 10 m wind-gust forecast for tomorrow and the day after against that city's bundled 2024 level in `src/outage-warning-br.json`. Nothing is requested on startup, for US locations, or for Brazilian cities outside the 34-city table, and no Worker, queue or email notification uses this forecast.
+
+- **Scope and calibration.** Each city's 24-hour and 48-hour thresholds are the `1 - 10/366` quantiles of its 2024 archived GFS daily peak wind gusts (~10 alert days per year), built by [outage_warning.py](../scripts/outage_warning.py) using only the Python standard library. Only South and Southeast municipalities passing the 2024–2026 ANEEL completeness and year-to-year comparability filters are included (33 multi-city test municipalities plus Santo André).
+- **Evidence and limits.** In the 2025–2026 retrospective test across 33 South and Southeast cities ([experiment record](experiments/outage-warning/llm-thought-process.md)), the wind rule caught 26% of large outage days 24 hours ahead (4% by chance) and 24 of 46 severe (>5x) days, while 14% of alerts coincided with a large outage day. Most warnings pass without a large outage, and about three in four large outage days occur without a wind warning. The panel never labels a quiet forecast as safe.
+- **Privacy and caching.** Requests go directly from the browser to Open-Meteo (`credentials: "omit"`, `referrerPolicy: "no-referrer"`), cached in memory for 30 minutes per city with a 1-minute retry interval on failure. Open-Meteo is used under CC BY 4.0.
 
 ## INMET warnings
 
