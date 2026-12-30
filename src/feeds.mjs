@@ -626,12 +626,16 @@ function alerts(xml, now) {
     let poly = paths.reduce((a, b) => (a.length > b.length ? a : b)),
       [lat, lng] = [0, 1].map(
         (i) => poly.reduce((n, p) => p[i] + n, 0) / poly.length,
-      );
+      ),
+      text = field("description") || field("headline"),
+      instruction = field("instruction");
     out.push({
       id: field("identifier"),
       name: field("areaDesc"),
       event: field("event").split(" - ").pop(),
-      text: field("description") || field("headline"),
+      text,
+      // What to do, as published. Absent when it is empty or already in the text above.
+      instruction: text.includes(instruction) ? undefined : instruction,
       source: field("senderName"),
       sent: Date.parse(field("sent")),
       t,
