@@ -78,10 +78,10 @@ export const facts = {
       at: "2024-04-30T18:33", by: defense,
       url: "https://www.defesacivil.rs.gov.br/alerta-de-inundacao-do-rio-taquari-a-partir-de-encantado",
       text: [
-        "Rio Taquari acima da cota de inundação a partir de Encantado e segue em elevação",
-        "Taquari above flood stage from Encantado on, and still rising",
+        "Rio Taquari acima da cota de inundação a partir de Encantado, rio abaixo de Muçum, e segue em elevação",
+        "Taquari above flood stage from Encantado, downstream of Muçum, and still rising",
       ],
-      label: ["Taquari em inundação a partir de Encantado", "Taquari in flood from Encantado on, rising"],
+      label: ["Taquari em inundação a partir de Encantado", "Taquari in flood from Encantado downstream"],
     },
     bulletin("2024-04-30T21:52", ["2024-04-30T19:00", 1484], ["2024-04-30T23:00", 1610]),
     bulletin("2024-04-30T23:27", ["2024-04-30T22:00", 1496], ["2024-05-01T02:00", 1338]),

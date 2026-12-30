@@ -61,7 +61,7 @@ function notice(n, en) {
   if (n.text) return { by: pick(n.by), text: pick(n.text), label: pick(n.label) };
   const clock = (at) => at.slice(11),
     read = meters(n.read[1], en) + (en ? " at " : " às ") + clock(n.read[0]),
-    next = n.next && (en ? `${meters(n.next[1], en)} likely by ${clock(n.next[0])}` : `provavelmente ${meters(n.next[1], en)} até ${clock(n.next[0])}`);
+    next = n.next && (en ? `${meters(n.next[1], en)} likely by ${clock(n.next[0])}` : `provavelmente ${meters(n.next[1], en)} até as ${clock(n.next[0])}`);
   return {
     by: pick(n.by),
     text:
@@ -230,7 +230,7 @@ ${notices.map(row).join("\n")}
     `The ${a(ana, "ANA sensor")} reads the level every 15 minutes and reached ${meters(peak, en)}. On the staff, read by a person, the water stood at ${meters(facts.staff.cm, en)} at 07:00 on May 2. That is the maximum the ${a("https://rigeo.sgb.gov.br/handle/doc/26209", "Geological Survey")} uses for this flood.`,
   )}</p>
 <p>${t(
-    `A margem e as cotas vêm do ${a(report, "Serviço Geológico")}, levantadas em 22 de julho de 2022, antes das enchentes de 2023 e 2024. O levantamento termina a 21,69 m. A figura mostra só a seção da régua, não até onde a água entrou na cidade.`,
+    `A margem e as cotas vêm do ${a(report, "Serviço Geológico")}. A margem foi levantada em 22 de julho de 2022, antes das enchentes de 2023 e 2024, até 21,69 m. A figura mostra só a seção da régua, não até onde a água entrou na cidade.`,
     `The bank and the stages come from the ${a(report, "Geological Survey")}. The bank was surveyed on July 22, 2022, before the floods of 2023 and 2024, up to 21.69 m. The picture shows only the section at the gauge, not how far the water went into town.`,
   )}</p>
 <p>${t(
