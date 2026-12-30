@@ -3053,6 +3053,13 @@
       municipalCount: a.n,
     };
   }
+  const outageWarnCities = new Set([
+    "3106200", "3301009", "3301702", "3303302", "3303401", "3303500", "3303906",
+    "3304557", "3304904", "3503208", "3509502", "3518701", "3518800", "3525904",
+    "3526902", "3538709", "3543402", "3547809", "3549904", "3550308", "3552205",
+    "3555406", "4104808", "4106902", "4108304", "4113700", "4119905", "4205407",
+    "4209102", "4305108", "4314100", "4314407", "4314902", "4315602",
+  ]);
   let outageWarnState = "",
     outageWarnAttempt = 0,
     outageWarnFailedAt = 0,
@@ -3069,15 +3076,29 @@
       .then(() => {
         outageWarnMod = window.geowatchOutageWarning({
           get,
+          signal: stream.signal,
           t,
           locale,
+          stamp,
           ext,
-          onUpdate: () => {
-            if (!us && selected?.k === "city" && selected.id) detail();
+          onUpdate: (id) => {
+            if (
+              !us &&
+              selected?.k === "city" &&
+              selected.id &&
+              (!id || String(selected.id) === id)
+            )
+              detail();
           },
         });
         outageWarnState = "ready";
-        if (!us && selected?.k === "city" && selected.id) detail();
+        if (
+          !us &&
+          selected?.k === "city" &&
+          selected.id &&
+          outageWarnCities.has(String(selected.id))
+        )
+          detail();
       })
       .catch(() => {
         outageWarnState = "failed";
@@ -3086,6 +3107,7 @@
       });
   }
   function outageWarn(a) {
+    if (!outageWarnCities.has(String(a.id))) return "";
     if (!outageWarnMod) {
       loadOutageWarn();
       return "";
@@ -5532,8 +5554,8 @@
         ) +
         ": " +
         t(
-          "previsão de rajadas do modelo NOAA GFS para os próximos dois dias, servida pela Open-Meteo (CC BY 4.0) diretamente no navegador em 34 cidades do Sul e Sudeste, comparada aos níveis por cidade de 2024 testados com dados da ANEEL. A maioria dos avisos passa sem queda grande, e a falta de aviso não indica segurança. Não dispara notificações por e-mail.",
-          "two-day NOAA GFS wind-gust forecast, served by Open-Meteo (CC BY 4.0) directly in the browser for 34 South and Southeast cities, compared against per-city 2024 levels tested on ANEEL records. Most warnings pass without a large outage, and no warning does not mean safety. Never triggers email alerts.",
+          "previsão de rajadas do modelo NOAA GFS (gfs_seamless) para amanhã e depois de amanhã, servida pela Open-Meteo (CC BY 4.0) diretamente no navegador em 34 cidades de seis estados do Sul e Sudeste, comparada aos níveis por cidade de 2024 testados com dados da ANEEL. Não avalia o dia de hoje; a maioria dos avisos passa sem queda grande e a falta de aviso não indica segurança. Não dispara notificações por e-mail.",
+          "tomorrow and day-after-tomorrow NOAA GFS (gfs_seamless) wind-gust forecast, served by Open-Meteo (CC BY 4.0) directly in the browser for 34 cities in six South and Southeast states, compared against per-city 2024 levels tested on ANEEL records. Does not check today; most warnings pass without a large outage and no warning does not mean safety. Never triggers email alerts.",
         ) +
         "</p>";
     if (us && gridMode && grid)
@@ -6950,7 +6972,15 @@
       else loadReport(selected);
     }
   }
-  $("#refresh").onclick = () => (plantMode ? loadPlants(true) : gridMode ? (loadGrid(), refresh()) : refresh());
+  $("#refresh").onclick = () => {
+    outageWarnFailedAt = 0;
+    outageWarnMod?.reset();
+    return plantMode
+      ? loadPlants(true)
+      : gridMode
+        ? (loadGrid(), refresh())
+        : refresh();
+  };
   new ResizeObserver(() => {
     map.invalidateSize({ pan: false });
     if (plant) map.panTo(plants.wind?.farms[plant[0]]?.slice(1) || [plant[6], plant[7]], { animate: false });

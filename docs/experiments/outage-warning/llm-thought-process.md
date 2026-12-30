@@ -27,8 +27,8 @@ Run `python test.py cities.json daily.csv forecasts.csv` (needs numpy) in the [e
 
 ## Recommendation applied in Geowatch
 
-- Use the plain wind rule only in the South and Southeast, with one calibrated 2024 level per city (34 cities in `src/outage-warning-br.json`: the 33 validated cities from the multi-city test plus Santo André, using the exact same `10/366` 2024 GFS gust quantile via `scripts/outage_warning.py`).
+- Use the plain wind rule only in the South and Southeast, with two calibrated 2024 levels per city (24h and 48h) stored in `src/outage-warning-br.json` (34 cities across 6 states: the 33 validated cities from the multi-city test plus Santo André, using the exact same `10/366` 2024 rank selector as `test.py` via `scripts/outage_warning.py`, spanning `30.6–67.0 km/h`).
 - Keep the page copy blunt: a large outage is more likely when strong wind is forecast, but most alerts pass without one.
-- Never show a day without an alert as safe: about three in four large outage days there had none.
+- Never show a day without an alert as safe, and surface the miss rate directly on quiet days: about three in four large outage days there had none.
 - Do not trigger email or push notifications from this model forecast, and do not retry GFS rain or storm energy on these data unless new evidence puts the gain cleanly above zero.
 - Not yet tested at scale: other global weather models (such as ICON) or local Doppler radar for small summer downbursts.
