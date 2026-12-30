@@ -34,6 +34,7 @@ STAGES = ("attention", "alert", "flood")
 SEEN = {"86510000", "86472000"}
 # check could not show that ANA and SACE publish the same sensor for these gauges.
 UNMATCHED = {"74100000", "75900000", "85900000"}
+LIMITS = {"episode": 1 / 2, "crossing": 2 / 3}
 COVERAGE, STORM_GAP, FEWEST_STORMS, DRAWS = 0.75, 48 * HOUR, 10, 10_000
 PAUSE, GIVE_UP = 3, 5
 LEVEL = re.compile(
@@ -47,6 +48,10 @@ def clock(stamp):
 
 def date(stamp):
     return time.strftime("%Y-%m-%d", time.gmtime(stamp - 3 * HOUR))
+
+
+def observer_time(stamp):
+    return (stamp - 3 * HOUR) % DAY in (7 * HOUR, 17 * HOUR)
 
 
 def gauges():
@@ -126,15 +131,17 @@ def check(folder, sace):
     for path in glob.glob(os.path.join(sace, "*.json.gz")):
         record = rule.load(path)
         saved[record["q"]] = record
-    counts, differ, apart = collections.Counter(), [], []
+    counts, differ, apart, total = collections.Counter(), [], [], 0
     for gauge in gauges():
-        ours, theirs = series(folder, gauge, ["recent"]), saved[gauge["sace"]]
-        if len(ours["t"]) < 50 or len(theirs["t"]) < 50:
+        ours, theirs = series(folder, gauge, ["recent"]), saved.get(gauge["sace"])
+        if not theirs or len(ours["t"]) < 50 or len(theirs["t"]) < 50:
             differ.append(f"{gauge['code']} without a recent series")
             continue
         level = dict(zip(ours["t"], ours["v"]))
-        gaps = [abs(level[t] - v) for t, v in zip(theirs["t"], theirs["v"]) if t in level]
-        apart += gaps
+        shared = [(t, abs(level[t] - v)) for t, v in zip(theirs["t"], theirs["v"]) if t in level]
+        gaps = [x for _, x in shared]
+        apart += [t for t, x in shared if x]
+        total += len(shared)
         close = sum(x <= 1 for x in gaps) / len(gaps) if gaps else 0
         if close < 0.95:
             differ.append(f"{gauge['code']} {close:.0%} of {len(gaps)} within 1 cm")
@@ -157,7 +164,8 @@ def check(folder, sace):
             len(scored) == 2 and scored[0] == scored[1]
         )
         counts["gauges compared"] += len(scored) == 2
-    print(f"shared readings {len(apart)}, equal {sum(x == 0 for x in apart) / len(apart):.2%}")
+    print(f"shared readings {total}, equal {1 - len(apart) / total:.2%};"
+          f" {len(apart)} differ, {sum(map(observer_time, apart))} of them at 07:00 or 17:00")
     for name, count in counts.items():
         print(f"{name}: {count}")
     print("to look at:", *differ, sep="\n  ")
@@ -267,17 +275,30 @@ def staff_readings(folder, gauge):
     return found
 
 
+def beside(level, stamp):
+    """The telemetry around a stamp. At 07:00 and 17:00 itself, ANA often carries an observer entry instead."""
+    found = [level[stamp + m * 60] for m in (-30, -15, 15, 30) if stamp + m * 60 in level]
+    return statistics.median(found) if len(found) >= 2 else None
+
+
+def without_observer_entries(station):
+    kept = [(t, v) for t, v in zip(station["t"], station["v"]) if not observer_time(t)]
+    return station | {"t": [t for t, _ in kept], "v": [v for _, v in kept]}
+
+
 def compare_staff(folder, station):
     """The monthly median of telemetry minus staff gauge, and the hour shift at which the two agree best."""
     staff, level = staff_readings(folder, station), dict(zip(station["t"], station["v"]))
     months = collections.defaultdict(list)
     for stamp, value in staff.items():
-        if stamp in level:
-            months[date(stamp)[:7]].append(level[stamp] - value)
+        here = beside(level, stamp)
+        if here is not None:
+            months[date(stamp)[:7]].append(here - value)
     offsets = {m: statistics.median(d) for m, d in months.items() if len(d) >= 10}
     misses = {}
     for hours in range(-3, 4):
-        gaps = [level[s + hours * HOUR] - x for s, x in staff.items() if s + hours * HOUR in level]
+        gaps = [(beside(level, s + hours * HOUR), x) for s, x in staff.items()]
+        gaps = [here - x for here, x in gaps if here is not None]
         if len(gaps) >= 100:
             middle = statistics.median(gaps)
             misses[hours] = statistics.fmean(min(abs(g - middle), 100) for g in gaps)
@@ -336,8 +357,9 @@ def compare_upstream(stations):
     split = clock("2024-01-01 00:00:00")
     pairs, previous = [], {}
     for station in sorted(stations, key=lambda s: s["code"]):
-        upper = previous.get(station["river"])
-        previous[station["river"]] = station
+        river = station["basin"], station["river"]
+        upper = previous.get(river)
+        previous[river] = station
         if upper:
             lower = station | {"upper": upper}
             both, alone = fit(lower, split)
@@ -356,7 +378,7 @@ def study(folder):
         station["covered"] = [coverage(station, year) for year in YEARS]
     full = [s for s in everything if min(s["covered"]) >= COVERAGE and s["code"] not in UNMATCHED]
     stations = [s for s in full if s["code"] not in SEEN]
-    seen = [s for s in full if s["code"] in SEEN]
+    seen = [s for s in everything if s["code"] in SEEN]
     basins = collections.Counter(s["basin"] for s in stations)
     print(f"candidates {len(everything)}, with {COVERAGE:.0%} of the hours of each year {len(full)},"
           f" in the main sample {len(stations)} {dict(basins)}, readings {sum(len(s['t']) for s in stations)}")
@@ -383,15 +405,17 @@ def study(folder):
     for basin in sorted(basins):
         line(basin, [e for e in found if e["gauge"]["basin"] == basin])
     header("Gauge")
-    spread = {"episode": [], "crossing": []}
     for station in stations:
         line(f"{station['name']} ({station['code']})", [e for e in found if e["gauge"] is station])
-        rest = [e for e in found if e["gauge"] is not station]
-        for what, shares in spread.items():
-            kept = [e["hit"] for e in rest if e["what"] == what]
-            shares.append(sum(kept) / len(kept))
-    for what, shares in spread.items():
-        print(f"leaving out one gauge at a time, share of each {what} met: {min(shares):.1%} to {max(shares):.1%}")
+    print()
+    for what, limit in LIMITS.items():
+        hits = {s["code"]: [e["hit"] for e in found if e["gauge"] is s and e["what"] == what] for s in stations}
+        rest = [[x for code in hits if code != left for x in hits[code]] for left in hits]
+        shares = [sum(x) / len(x) for x in rest]
+        enough = {s["code"]: s["name"] for s in stations if len(hits[s["code"]]) >= 10}
+        under = [name for code, name in enough.items() if sum(hits[code]) / len(hits[code]) < limit]
+        print(f"{what}s: leaving out one gauge at a time gives {min(shares):.1%} to {max(shares):.1%};"
+              f" {len(under)} of {len(enough)} gauges with ten or more are under the limit: {', '.join(under)}")
 
     print("\nwindow horizon | as in docs/RIVER_RISE.md")
     print(f"   6 h     6 h | {rule.row(*rule.totals(*scored))}")
@@ -404,7 +428,7 @@ def study(folder):
     offsets, shifts, checked = {}, collections.Counter(), collections.Counter()
     for station in stations:
         offsets[station["code"]], shift = compare_staff(folder, station)
-        shifts[shift] += 1
+        shifts[f"{shift:+d} h"] += 1
     for event in found:
         offset = offsets[event["gauge"]["code"]].get(date(event["start"])[:7])
         event["staff"] = "none" if offset is None else "agrees" if abs(offset) <= 10 else "differs"
@@ -412,9 +436,13 @@ def study(folder):
     line("Only months where the staff gauge agrees within 10 cm", [e for e in found if e["staff"] == "agrees"])
     for cm in (-50, 50):
         line(f"Every threshold {cm:+d} cm", measure([shifted(s, cm) for s in stations])[1])
-    line("With the two gauges already scored in the trial", measure(stations + seen)[1])
-    line("The two gauges already scored in the trial", measure(seen)[1])
+    line("With Muçum and Linha José Júlio", measure(stations + seen)[1])
+    apart = measure(seen)[1]
+    for station in seen:
+        line(f"{station['name']} alone", [e for e in apart if e["gauge"] is station])
     line("Every candidate, whatever its coverage", measure(everything)[1])
+    line("Without the 07:00 and 17:00 readings (added later)",
+         measure([without_observer_entries(s) for s in stations])[1])
     months = [abs(x) for by_month in offsets.values() for x in by_month.values()]
     print(f"\nstaff gauge: {sum(bool(o) for o in offsets.values())} of {len(stations)} gauges,"
           f" {len(months)} gauge-months, median offset over 10 cm in {sum(x > 10 for x in months)};"
