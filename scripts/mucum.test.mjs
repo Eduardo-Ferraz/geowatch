@@ -59,8 +59,8 @@ test("every notice stands beside the last reading before its hour, in both langu
 
 test("notices link to the bodies that published them and both languages use the same sources", () => {
   const links = (lang) => [...html[lang].split('<table id="notices"')[1].split("</table>")[0].matchAll(/href="([^"]+)"/g)].map(([, url]) => url);
-  // One link for each notice, and one for the extension of the warning of 30 April, 10:12.
-  assert.equal(links("en").length, published.length + 1);
+  // One link for each notice, one for the extension of the warning of 30 April, 10:12 and one for the alert that followed on 2 May.
+  assert.equal(links("en").length, published.length + 2);
   assert.equal(table(html.en, "notices")[2][2], "Weather institute New red rain warning, until 18:00. Later extended to 18:00 on May 1");
   assert.deepEqual(links("en"), links("pt"));
   for (const url of links("en"))
@@ -140,8 +140,8 @@ test("no dot in the picture covers another, from phones to wide screens", () => 
 
 test("each page names both peaks, what is missing and what an hour means", () => {
   const say = {
-    en: ["25.57 m", "26.00 m", "Phone alerts and city notices are not in this record", "not when people received it", "185 people", "23 were still missing in the count of August 19, 2025", "July 22, 2022"],
-    pt: ["25,57 m", "26,00 m", "Alertas por celular e avisos da prefeitura não estão neste registro", "não a de quando as pessoas receberam", "185 pessoas", "23 seguiam desaparecidas na contagem de 19 de agosto de 2025", "22 de julho de 2022"],
+    en: ["25.57 m", "26.00 m", "Phone alerts, city notices and the state's weather bulletins are not in this record", "not when people received it", "185 people", "23 were still missing in the count of August 19, 2025", "July 22, 2022"],
+    pt: ["25,57 m", "26,00 m", "Alertas por celular, avisos da prefeitura e boletins do tempo do Estado não estão neste registro", "não a de quando as pessoas receberam", "185 pessoas", "23 seguiam desaparecidas na contagem de 19 de agosto de 2025", "22 de julho de 2022"],
   };
   for (const lang of ["en", "pt"]) {
     const page = text(html[lang]);

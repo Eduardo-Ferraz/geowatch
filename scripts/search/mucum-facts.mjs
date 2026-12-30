@@ -112,6 +112,10 @@ export const facts = {
         "Rio Taquari em inundação severa, com extremo risco à vida. Busque abrigo em locais seguros",
         "Taquari in severe flood, with extreme risk to life. Seek shelter in safe places",
       ],
+      more: {
+        url: "https://www.defesacivil.rs.gov.br/alerta-extremo-rio-taquari-em-inundacao-severa",
+        text: ["Alerta extremo às 01:15", "Extreme alert at 01:15"],
+      },
       label: ["Inundação severa, extremo risco à vida", "Severe flood, extreme risk to life"],
     },
     // The table of this one says only that the river is rising again.

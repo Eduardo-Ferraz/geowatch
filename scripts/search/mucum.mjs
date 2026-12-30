@@ -199,6 +199,7 @@ export function floodBody(en, series = readings) {
   const latest = notices.at(-1);
   const ana = "http://telemetriaws1.ana.gov.br/ServiceANA.asmx",
     report = "https://rigeo.sgb.gov.br/handle/doc/22943",
+    press = "https://auonline.com.br/noticia/vale-do-taquari-defesa-civil-emite-alerta-de-inundacao-dos-rios-jacui-e-taquari/119340",
     sent = "https://apiprevmet3.inmet.gov.br/avisos/rss/47240",
     count = "https://www.defesacivil.rs.gov.br/defesa-civil-atualiza-lista-de-obitos-e-desaparecidos-decorrentes-da-inundacao-de-2024";
   return `<header><a href="${t("/br", "/")}" id="brand"><span class="globe" aria-hidden="true"></span>Geowatch</a><nav><a href="/br/river-levels">${t("Rios agora", "Rivers now")}</a><a href="${paths[t("en", "pt")]}" hreflang="${t("en", "pt-BR")}" lang="${t("en", "pt-BR")}" data-lang="${t("en", "pt")}">${t("English", "Português")}</a></nav></header>
@@ -213,15 +214,15 @@ ${scene(en, series, notices)}
 <p id="latest"><b><i class="mark${latest.read ? " ring" : ""}" aria-hidden="true"></i><time>${stamp(latest.at, en)}</time></b> ${said(latest)}</p>
 <section><h2>${t("O que páginas oficiais já tinham publicado", "What official pages had published")}</h2>
 <p>${t(
-    "Estes são os avisos vermelhos de chuva, os boletins do rio e as páginas do Estado encontradas que citam Muçum ou o Taquari. Alertas por celular e avisos da prefeitura não estão neste registro, então um intervalo aqui não quer dizer silêncio. A hora é a da publicação da página, ou a do arquivo no caso dos boletins do rio, e não a de quando as pessoas receberam.",
-    "These are the red rain warnings, the river bulletins and the state pages found that name Muçum or the Taquari. Phone alerts and city notices are not in this record, so a gap here does not mean silence. The hour is when a page was published, or when the file was saved for river bulletins, not when people received it.",
+    "Estes são os avisos vermelhos de chuva, os boletins do rio e as páginas do Estado encontradas que citam Muçum ou o Taquari. Alertas por celular, avisos da prefeitura e boletins do tempo do Estado não estão neste registro, então um intervalo aqui não quer dizer silêncio. A hora é a da publicação da página, ou a do arquivo no caso dos boletins do rio, e não a de quando as pessoas receberam.",
+    "These are the red rain warnings, the river bulletins and the state pages found that name Muçum or the Taquari. Phone alerts, city notices and the state's weather bulletins are not in this record, so a gap here does not mean silence. The hour is when a page was published, or when the file was saved for river bulletins, not when people received it.",
   )}</p>
 <table id="notices"><thead><tr><th scope="col">${t("Hora em Muçum", "Time in Muçum")}</th><th scope="col">${t("Rio", "River")}</th><th scope="col">${t("Publicado", "Published")}</th></tr></thead><tbody>
 ${notices.map(row).join("\n")}
 </tbody></table>
 <p>${t(
-    `Na noite de 1º de maio, ${a("https://serranossa.com.br/defesa-civil-do-rs-pede-que-cidades-do-vale-do-taquari-sejam-evacuadas/", "a imprensa noticiou")} uma orientação do Estado para que moradores de áreas de risco em Muçum saíssem. ${a("https://www.defesacivil.rs.gov.br/emergencia-atencao-moradores-do-vale-do-taquari", "A página do Estado com essas palavras")} é de 2 de maio, 15:54, por isso não está nesta lista.`,
-    `On the night of May 1 ${a("https://serranossa.com.br/defesa-civil-do-rs-pede-que-cidades-do-vale-do-taquari-sejam-evacuadas/", "the press reported")} a state instruction for people in risk areas of Muçum to leave. ${a("https://www.defesacivil.rs.gov.br/emergencia-atencao-moradores-do-vale-do-taquari", "The state page with those words")} is dated May 2, 15:54, so it is not in this list.`,
+    `Em 30 de abril, ${a(press, "a imprensa noticiou")} um alerta do Estado naquela manhã para inundação do Taquari. A página desse alerta não foi encontrada. Na noite de 1º de maio, ${a("https://serranossa.com.br/defesa-civil-do-rs-pede-que-cidades-do-vale-do-taquari-sejam-evacuadas/", "foi noticiada")} uma orientação do Estado para que moradores de áreas de risco em Muçum saíssem. ${a("https://www.defesacivil.rs.gov.br/emergencia-atencao-moradores-do-vale-do-taquari", "A página do Estado com essas palavras")} é de 2 de maio, 15:54, por isso não está nesta lista.`,
+    `On April 30 ${a(press, "the press reported")} that the state had sent a flood alert for the Taquari that morning. The page of that alert was not found. On the night of May 1 ${a("https://serranossa.com.br/defesa-civil-do-rs-pede-que-cidades-do-vale-do-taquari-sejam-evacuadas/", "the press also reported")} a state instruction for people in risk areas of Muçum to leave. ${a("https://www.defesacivil.rs.gov.br/emergencia-atencao-moradores-do-vale-do-taquari", "The state page with those words")} is dated May 2, 15:54, so it is not in this list.`,
   )}</p></section>
 <section><h2>${t("As medições", "The readings")}</h2>
 <p>${t(
