@@ -6,6 +6,8 @@ const assets = {};
 for (let file of [
   "index.html",
   "app.js",
+  "mucum-2024.js",
+  "mucum-2024.css",
   "satellite.js",
   "routes.js",
   "weather.js",
