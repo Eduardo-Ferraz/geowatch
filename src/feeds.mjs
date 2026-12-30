@@ -801,6 +801,7 @@ const usOrigins = {
   usalert:
     "https://api.weather.gov/alerts/active?status=actual&message_type=alert,update&region_type=land",
 };
+const winterWarning = /^(Blizzard|Winter Storm|Ice Storm|Lake Effect Snow) Warning$/i;
 usOrigins.usrivermore = usOrigins.usriver.replace(
   "flood%3C%3E%27%27",
   "observed%3C%3E%27%27%20AND%20%28flood%3D%27%27%20OR%20flood%20IS%20NULL%29",
@@ -884,6 +885,13 @@ function usFeed(key, str, at) {
               /^[A-Z]{2}C[0-9]{3}$/.test(code) && states.has(code.slice(0, 2)),
           );
           if (counties.length) rows.push({ ...event, counties });
+        } else if (winterWarning.test(p.event)) {
+          // NWS issues these by forecast zone, without a polygon.
+          const zones = p.geocode.UGC.filter(
+            (code) =>
+              /^[A-Z]{2}Z[0-9]{3}$/.test(code) && states.has(code.slice(0, 2)),
+          );
+          if (zones.length) rows.push({ ...event, zones });
         }
         continue;
       }

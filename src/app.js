@@ -3902,7 +3902,46 @@
       "</small></div>"
     );
   }
+  // Zone outlines locate the icon and answer whether a place is covered. The map does not shade them.
+  function mapZones(feed) {
+    const db = geometry.uszones?.zones;
+    if (!db) return;
+    for (const a of feed.rows) {
+      if (!a.zones || a.paths) continue;
+      const paths = [],
+        holes = [];
+      for (const code of a.zones) {
+        if (!db[code]) {
+          feed.partial = true;
+          continue;
+        }
+        for (const [outer, ...inner] of db[code]) {
+          paths.push(decodeLine(outer, 1000));
+          holes.push(inner.map((s) => decodeLine(s, 1000)));
+        }
+      }
+      if (!paths.length) continue;
+      a.paths = paths;
+      a.holes = holes;
+      const ring = paths.reduce((a, b) => (a.length > b.length ? a : b));
+      const p = L.latLngBounds(ring).getCenter();
+      a.lat = p.lat;
+      a.lng = p.lng;
+    }
+  }
+  // The outlines load after the feed so they cannot hold back a tornado warning.
+  async function loadZones(feed) {
+    if (geometry.uszones || !feed?.rows?.some((a) => a.zones)) return false;
+    try {
+      geometry.uszones = await get("/uszones.json");
+      mapZones(feed);
+    } catch {
+      feed.partial = true;
+    }
+    return true;
+  }
   async function usAlerts(feed) {
+    mapZones(feed);
     const missing = feed.rows.filter((a) => a.counties);
     if (!missing.length) return feed;
     try {
@@ -3934,6 +3973,11 @@
           "O ícone representa os condados citados no aviso. A posição de um tornado é desconhecida.",
           "The icon represents the counties named in the notice. It does not locate a tornado.",
         )
+      : a.zones
+        ? t(
+            "O ícone representa as zonas de previsão citadas no aviso. As condições variam dentro delas.",
+            "The icon represents the forecast zones named in the warning. Conditions vary within them.",
+          )
       : a.k === "tornado"
         ? t(
             "Área do aviso do NWS. A trajetória não é determinada pelo marcador.",
@@ -4379,8 +4423,8 @@
         ) +
         "<p>" +
         t(
-          "As áreas em vermelho indicam alertas de tornado com limites publicados pelo NWS. Avisos por condado aparecem apenas como ícones. Textos oficiais em inglês.",
-          "Red areas show tornado warnings and emergencies with NWS boundaries. County-only notices use icons. Official text is in English.",
+          "As áreas em vermelho indicam alertas de tornado com limites publicados pelo NWS. Avisos por condado e alertas de nevasca, tempestade de inverno, tempestade de gelo e neve de efeito lago aparecem apenas como ícones. Outros avisos sem limites publicados ficam fora do mapa. Textos oficiais em inglês.",
+          "Red areas show tornado warnings and emergencies with NWS boundaries. County-only notices and warnings for blizzards, winter storms, ice storms and lake effect snow use icons. Other notices without a published boundary are not on the map. Official text is in English.",
         ) +
         "</p>" +
         line(
@@ -6852,6 +6896,7 @@
       return true;
     }
     const outlines = us && perimeters();
+    let zones;
     await Promise.all(
       feeds.map(async (k) => {
         if (k === "river") return gauges();
@@ -6878,6 +6923,8 @@
         }
         if (k === "rain") rainLayer();
         normalize();
+        if (us && k === "alert")
+          zones = loadZones(data[k]).then((added) => added && renderFeed());
         if (gridMode && grid && k === "fire") {
           main();
           draw();
@@ -6889,6 +6936,7 @@
       }),
     );
     if (await outlines) renderFeed();
+    await zones;
     checked = Date.now();
     loading = false;
     updateFooter();
