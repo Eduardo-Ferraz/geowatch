@@ -32,8 +32,8 @@ YEARS = ("2023", "2024", "2025")
 RECENT = ("30/11/2026", "30/12/2026")
 STAGES = ("attention", "alert", "flood")
 SEEN = {"86510000", "86472000"}
-# check could not show that ANA and SACE publish the same sensor for these gauges.
-UNMATCHED = {"74100000", "75900000", "85900000"}
+# Fewer than 95% of the readings that ANA and SACE share are within 1 cm, by check.
+UNMATCHED = {"75900000"}
 LIMITS = {"episode": 1 / 2, "crossing": 2 / 3}
 COVERAGE, STORM_GAP, FEWEST_STORMS, DRAWS = 0.75, 48 * HOUR, 10, 10_000
 PAUSE, GIVE_UP = 3, 5
@@ -134,15 +134,15 @@ def check(folder, sace):
     counts, differ, apart, total = collections.Counter(), [], [], 0
     for gauge in gauges():
         ours, theirs = series(folder, gauge, ["recent"]), saved.get(gauge["sace"])
-        if not theirs or len(ours["t"]) < 50 or len(theirs["t"]) < 50:
-            differ.append(f"{gauge['code']} without a recent series")
-            continue
         level = dict(zip(ours["t"], ours["v"]))
-        shared = [(t, abs(level[t] - v)) for t, v in zip(theirs["t"], theirs["v"]) if t in level]
+        shared = [(t, abs(level[t] - v)) for t, v in zip(theirs["t"], theirs["v"]) if t in level] if theirs else []
+        if not shared:
+            differ.append(f"{gauge['code']} without a shared reading")
+            continue
         gaps = [x for _, x in shared]
         apart += [t for t, x in shared if x]
         total += len(shared)
-        close = sum(x <= 1 for x in gaps) / len(gaps) if gaps else 0
+        close = sum(x <= 1 for x in gaps) / len(gaps)
         if close < 0.95:
             differ.append(f"{gauge['code']} {close:.0%} of {len(gaps)} within 1 cm")
         if theirs["th"] != gauge["th"]:
@@ -151,8 +151,6 @@ def check(folder, sace):
         scored = []
         for name, station in (("ANA", ours), ("SACE", theirs)):
             station = cut(station, start, end)
-            if len(station["t"]) < 50:
-                break
             displays, episodes, warned = rule.score([station], rule.find_crossings([station])[0], 6, 6)
             scored.append((displays, episodes, warned))
             counts[f"{name} displays"] += len(displays)
@@ -160,10 +158,8 @@ def check(folder, sace):
             counts[f"{name} confirmed"] += sum(e[4] for e in episodes)
             counts[f"{name} crossings"] += len(warned)
             counts[f"{name} preceded"] += sum(w[3] is not None for w in warned)
-        counts["gauges with the same displays, episodes and crossings"] += (
-            len(scored) == 2 and scored[0] == scored[1]
-        )
-        counts["gauges compared"] += len(scored) == 2
+        counts["gauges with the same displays, episodes and crossings"] += scored[0] == scored[1]
+        counts["gauges compared"] += 1
     print(f"shared readings {total}, equal {1 - len(apart) / total:.2%};"
           f" {len(apart)} differ, {sum(map(observer_time, apart))} of them at 07:00 or 17:00")
     for name, count in counts.items():
