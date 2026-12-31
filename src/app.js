@@ -923,6 +923,32 @@
       })
       .join("");
   }
+  // The final yearly total has its own dates. It is never split into months or
+  // added to them, and a plant missing from the survey has no line here.
+  function annualDetail(r) {
+    const total = us ? plants.annual?.totals[r[0]] : null;
+    if (total == null) return "";
+    return (
+      '<div class="plant-stat"><span>' +
+      t("Geração líquida em ", "Net generation in ") +
+      esc(plants.annual.year) +
+      "</span><b>" +
+      num(total) +
+      " MWh</b></div><small>" +
+      t(
+        "Total anual final da EIA, separado das leituras mensais.",
+        "Final EIA annual total, separate from the monthly readings.",
+      ) +
+      (total < 0
+        ? " " +
+          t(
+            "Valor negativo: a usina consumiu mais energia do que gerou.",
+            "Negative: the plant used more electricity than it generated.",
+          )
+        : "") +
+      "</small>"
+    );
+  }
   function plantDetail(r) {
     const wind = us && r[2] === "wind";
     const farm = wind && plants.wind?.farms[r[0]];
@@ -978,7 +1004,8 @@
           shortPeriod(times.at(-1)) +
           "</small>"
         : "");
-    const unit = us ? " MWh" : " MW";
+    const unit = us ? " MWh" : " MW",
+      annual = annualDetail(r);
     if (series) {
       let min = Math.min(0, ...series),
         max = Math.max(0, ...series),
@@ -1018,12 +1045,17 @@
     } else
       content +=
         "<p>" +
-        t(
-          "Sem histórico de geração publicado para esta usina.",
-          "No matching generation history for this plant.",
-        ) +
+        (annual
+          ? t(
+              "Sem leituras mensais publicadas para esta usina.",
+              "No monthly readings published for this plant.",
+            )
+          : t(
+              "Sem histórico de geração publicado para esta usina.",
+              "No matching generation history for this plant.",
+            )) +
         "</p>";
-    content += reservoirDetail(r);
+    content += annual + reservoirDetail(r);
     content += demand
       ? metric(
           t("Demanda regional", "Regional demand"),
@@ -5633,8 +5665,8 @@
           "</p><p>" +
           (us
             ? t(
-                "A EIA publica mensalmente a geração líquida de usinas térmicas e eólicas. A demanda horária é da região de operação.",
-                "EIA reports monthly net generation for thermal plants and wind farms. Hourly demand covers the balancing area.",
+                "A EIA publica mensalmente a geração líquida de parte das usinas térmicas e eólicas e, uma vez por ano, o total final das demais. A demanda horária é da região de operação.",
+                "EIA reports monthly net generation for some thermal plants and wind farms, and a final annual total for most others. Hourly demand covers the balancing area.",
               )
             : t(
                 "A ANEEL registra a potência instalada. O ONS informa geração por usina ou conjunto e demanda por região. Pequenas usinas abaixo de 1 MW aparecem com localização aproximada.",

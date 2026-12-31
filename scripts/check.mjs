@@ -6046,6 +6046,30 @@ test("every plant type ships a 36-frame transparent sprite", async () => {
     assert.ok(bytes[20] & 16);
   }
 });
+test("annual generation keeps its year and stays apart from the months", async () => {
+  const app = await fs.readFile("src/app.js", "utf8");
+  const source = app.slice(
+    app.indexOf("  function annualDetail(r) {"),
+    app.indexOf("  function plantDetail(r) {"),
+  );
+  const show = (id, { us = true, annual = { year: "2025", totals: { 1: 1200, 2: 0, 3: -157, w3: 90 } }, pt } = {}) =>
+    vm.runInNewContext(source + ";annualDetail", {
+      us,
+      t: (p, e) => (pt ? p : e),
+      esc: String,
+      num: String,
+      plants: { annual },
+    })([id]);
+  assert.ok(show("1").includes("<span>Net generation in 2025</span><b>1200 MWh</b>"));
+  assert.ok(show("1", { pt: true }).includes("Geração líquida em 2025"));
+  assert.ok(show("2").includes("<b>0 MWh</b>"), "zero is a reading");
+  assert.ok(!show("2").includes("Negative"));
+  assert.ok(show("3").includes("<b>-157 MWh</b>") && show("3").includes("Negative"));
+  assert.ok(show("w3").includes("<b>90 MWh</b>"), "wind and thermal units of one site stay apart");
+  assert.equal(show("4"), "", "a missing total is not zero");
+  assert.equal(show("1", { annual: null }), "", "snapshots from before this field still load");
+  assert.equal(show("1", { us: false }), "");
+});
 test("reservoir readings keep their own day and never invent storage", async () => {
   const app = await fs.readFile("src/app.js", "utf8");
   const source = app.slice(
