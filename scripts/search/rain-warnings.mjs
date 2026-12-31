@@ -76,6 +76,10 @@ function body(en) {
   };
   const notes = {
     R05: t("A hora encontrada é a da entrada da água na cidade, não a das mortes.", "The hour that was found is when the water entered the town, not when people died."),
+    R08: t(
+      `O registro oficial é de 6 de setembro, mas o governador já havia ${a("https://sul21.com.br/noticias/geral/2023/09/chuvas-deixam-21-mortos-no-rs-15-vitimas-sao-da-cidade-de-mucum/", "confirmado mortes na cidade no dia 5")}.`,
+      `The official record is dated 6 September, but the governor had already ${a("https://sul21.com.br/noticias/geral/2023/09/chuvas-deixam-21-mortos-no-rs-15-vitimas-sao-da-cidade-de-mucum/", "confirmed deaths in the town on the 5th")}.`,
+    ),
     R09: t("O serviço geológico data o deslizamento em 2 de maio. O prefeito e notícias de 30 de abril datam os deslizamentos em 29 e 30 de abril. Se foi na madrugada do dia 30, um aviso vermelho também veio antes.", "The geological survey dates the landslide to 2 May. The mayor and news of 30 April date the landslides to 29 and 30 April. If it was in the early hours of the 30th, a red warning also came before."),
     R11: t("As horas encontradas são as dos chamados, que chegam depois dos deslizamentos.", "The hours that were found are those of the notices, which come after the landslides."),
     R12: t("O registro oficial não liga a queda da rocha à chuva.", "The official record does not link the fall of the rock to rain."),

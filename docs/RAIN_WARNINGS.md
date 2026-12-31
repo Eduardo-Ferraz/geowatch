@@ -57,7 +57,7 @@ The table has two counts of hours. `hours_before` is from the first warning in f
 [Discussion 19](https://github.com/orgs/Tokens4Humanity/discussions/19) has two counts by day of all the records with deaths. A rain warning was in force at some hour of the recorded day in 96% of 282 records, and 95% in the second count. A red one was in 45%, and 44% in the second.
 
 * **Red is higher here, 13 of 21 or 62%, because of the list and not because of the hour.** Counted by day, red is in 21 of these 34 disasters and in 13 of the 21 with an hour, 62% both times. These are the disasters with most deaths.
-* **Any level** is in 33 of the 34 by day. The one without is Muçum. Its record is dated 6 September 2023, and the news dates the flood to the days before.
+* **Any level** is in 33 of the 34 by day. The one without is Muçum. Its record is dated 6 September 2023, but the governor had [already confirmed deaths there](https://sul21.com.br/noticias/geral/2023/09/chuvas-deixam-21-mortos-no-rs-15-vitimas-sao-da-cidade-de-mucum/) on the afternoon of the 5th, 15 against 14 in the record. Orange or red warnings were in force from 10:00 on the 3rd to 23:00 on the 4th. The row says that the record came later.
 * **Ordinary days** had a warning in 58% there and 52% here. A whole day has more hours for a warning than a range.
 * **Seven of the 21 happened on another day than the record says.** The landslides of Recife, Jaboatão dos Guararapes and Camaragibe are recorded on 29 May 2022, and the sources date them to the morning of the 28th. The page says so in each of the seven rows.
 
