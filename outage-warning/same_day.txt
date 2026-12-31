@@ -1,0 +1,11 @@
+33 cities, 22,077 city-days, 476 large outage days, 46 severe
+Same day, 24-hour level: 874 days, 14.5 a year for each city, right 16%, finds 30% of the large days and 27 severe
+24 hours before: 853 days, 14.1 a year for each city, right 14%, finds 26% of the large days and 24 severe
+48 hours before: 812 days, 13.4 a year for each city, right 15%, finds 25% of the large days and 23 severe
+24 or 48 hours before: 1129 days, 18.7 a year for each city, right 13%, finds 31% of the large days and 28 severe
+Any of the three: 1336 days, 22.1 a year for each city, right 13%, finds 35% of the large days and 30 severe
+Warned before, and still above the level on the day: 667 days, 11.0 a year for each city, right 18%, finds 26% of the large days and 25 severe
+Warned before, and below the level on the day: 462 days, 7.6 a year for each city, right 6%, finds 5% of the large days and 3 severe
+Right on the same day minus 24 hours before: +0.3 to +3.4 points (95%)
+Days a year with a warning on the page, checking tomorrow and the day after: 24.1
+Days a year with a warning on the page, checking today too: 34.8
