@@ -122,14 +122,14 @@ The feed keeps no past. To replay later what was public before a flood, [a workf
 The basemap menu for Brazil has an optional overlay of the mining dams that the National Mining Agency (ANM) lists at an alert or emergency level. It is off by default and never feeds alerts, emails or the marker layers. The code is [dams.js](../src/dams.js).
 
 - **What is drawn.** One numbered mark per dam: A for *nível de alerta*, then emergency levels 1, 2 and 3, with 3 the most severe. On 28 December 2026 there were 75: 10 on alert, 59 at level 1, 5 at level 2 and 1 at level 3.
-- **A dated copy.** The browser reads `dams-br.json` from this site and never contacts ANM. The label states the day of the copy and, after 30 days, that it may be out of date. A level can change at any time, so the copy can be wrong before that.
+- **A dated copy.** [A workflow](../.github/workflows/dams.yml) asks ANM four times a day and writes `dams/br.json` on the [observations branch](https://github.com/Tokens4Humanity/geowatch/tree/observations). GitHub can start it hours late and skip some runs. The browser reads that copy from `/api/dams-br` and the bundled `dams-br.json`, uses the newer one that it can read, and never contacts ANM. The label states the day of the copy and, after three days, that it may be out of date. A level can change at any time, so the copy can be wrong before that.
 - **What it is not.** It is not an evacuation order or a civil defense alert. A dam that is not listed is not necessarily safe. Water and hydropower dams are outside this register.
 - **Reading.** [dams_br.py](../scripts/dams_br.py) asks ANM's public map service for dams with `IDNivelEmergencial` from 0 to 3. ANM's own web map gives the meaning of the codes. The script stops, and keeps the previous file, if the answer is empty, cut or has a missing or unknown level, a repeated dam or a dam without a position. It also stops if the total falls below half of the previous copy.
-- **Comparison.** ANM's October 2026 bulletin listed 77 dams on 1 November. Seven dams changed level between then and the copy, which explains the whole difference.
+- **Comparison.** ANM's October 2026 bulletin listed 77 dams on 1 November. Seven dams changed level between then and the 28 December copy, which explains the whole difference.
 - **Left out.** The operator, because it can be the full name of a private person. Dam names are kept as registered, and a few may echo a person's name. Flood zones, because they are studies of hypothetical failures with uneven dates and labels.
 - **Terms.** The map service states no license. On 28 December 2026, ANM's dam safety team confirmed by email that the data can be used because it is public, and that the service is updated several times a day. The monthly bulletin allows reproduction with credit. ANM is credited in the label and in Sources.
 
-Run `python3 scripts/dams_br.py` to refresh the copy. It needs only the Python standard library.
+Run `python3 scripts/dams_br.py` to refresh the bundled copy, or add `--output FOLDER` to write `FOLDER/dams/br.json`. It needs only the Python standard library.
 
 ## Water loss in Brazilian regions
 
