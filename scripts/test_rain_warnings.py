@@ -129,6 +129,10 @@ class OrderOfWarningAndDisaster(unittest.TestCase):
         self.assertEqual(self.label(warning("15 10:00", "15 10:00", "16 10:00", stopped="15 16:00")), "none")
         self.assertEqual(self.label(warning("15 10:00", "15 10:00", "16 10:00", stopped="15 17:30")), "before")
 
+    def test_a_warning_canceled_before_its_planned_start_was_never_in_force(self):
+        self.assertEqual(self.label(warning("15 10:00", "15 19:00", "16 10:00", stopped="15 18:00")), "none")
+        self.assertEqual(self.label(warning("15 10:00", "15 19:00", "16 10:00", stopped="15 19:01")), "before")
+
     def test_a_time_inside_the_range_leaves_the_order_unknown(self):
         for sent in ("15 17:00", "15 18:30", "15 20:00"):
             self.assertEqual(self.label(warning(sent, sent, "16 10:00")), "during")

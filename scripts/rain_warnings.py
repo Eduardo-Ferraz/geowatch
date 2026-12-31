@@ -186,7 +186,7 @@ def classify(warnings, a, b, level=1):
     """Section 10 of the rule: was a warning sent before, during or after the range from a to b, or was there none?"""
     # No warning lasts more than 31 days, so older ones cannot matter.
     warnings = [w for w in warnings if w["level"] >= level and a - timedelta(days=31) <= w["sent"] <= b + 25 * HOUR]
-    in_force = lambda w: w["start"] <= b and over(w) > a
+    in_force = lambda w: w["start"] <= b and over(w) > max(a, w["start"])
     first = [min(w["sent"] for w in g) for g in replacements(warnings) if any(map(in_force, g))]
     if first and min(first) < a:
         sent = min(first)
