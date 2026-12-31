@@ -104,8 +104,8 @@ def on(text):
     return datetime.strptime("2022-02-" + text, "%Y-%m-%d %H:%M")
 
 
-def warning(sent, start, end, level=1, stopped=None, n=1):
-    return {"n": n, "sent": on(sent), "start": on(start), "end": on(end), "stopped": stopped and on(stopped), "level": level}
+def warning(sent, start, end, level=1, stopped=None, n=1, canceled=True):
+    return {"n": n, "sent": on(sent), "start": on(start), "end": on(end), "stopped": stopped and on(stopped), "canceled": bool(stopped) and canceled, "level": level}
 
 
 class OrderOfWarningAndDisaster(unittest.TestCase):
@@ -152,6 +152,18 @@ class OrderOfWarningAndDisaster(unittest.TestCase):
         self.assertEqual(self.label(old, warning("15 18:00", "15 18:00", "16 10:00", n=2)), "before")
         self.assertEqual(self.label(old, warning("15 18:01", "15 18:01", "16 10:00", n=2)), "during")
 
+    def test_the_hours_of_the_warning_in_force_do_not_count_the_ones_it_replaced(self):
+        # The rule counts from 09:00. The warning that was in force at the disaster was sent at 16:30.
+        old = warning("15 09:00", "15 09:00", "16 10:00", stopped="15 16:00")
+        got = classify([old, warning("15 16:30", "15 16:30", "16 10:00", n=2)], self.A, self.B)
+        self.assertEqual((got["hours_to_start"], got["hours_to_end"]), (8, 11))
+        self.assertEqual(got["in_force_sent"], on("15 16:30"))
+
+    def test_an_update_counts_from_its_own_time(self):
+        old = warning("15 09:00", "15 09:00", "16 10:00", stopped="15 16:30", canceled=False)
+        got = classify([old, warning("15 16:30", "15 16:30", "16 10:00", n=2)], self.A, self.B)
+        self.assertEqual((got["class"], got["hours_to_start"]), ("before", 0.5))
+
     def test_each_level_is_read_alone(self):
         yellow, red = warning("15 09:00", "15 09:00", "16 10:00"), warning("15 18:00", "15 18:00", "16 10:00", level=3, n=2)
         self.assertEqual([self.label(yellow, red, level=k) for k in (1, 2, 3)], ["before", "during", "during"])
@@ -173,6 +185,7 @@ class ReadTheArchive(unittest.TestCase):
         ])
         self.assertEqual([w["n"] for w in got], [1, 3])
         self.assertEqual([w["stopped"] for w in got], [on("15 14:00"), None])
+        self.assertEqual([w["canceled"] for w in got], [True, False])
 
     def test_an_update_without_an_hour_takes_the_time_of_the_next_number_and_says_so(self):
         got = clean([
@@ -191,7 +204,7 @@ class ReadTheArchive(unittest.TestCase):
             self.message(41610, "2022-12-28T12:59:00-03:00", towns=(1302603,), **day),
         ])[:2]
         a, b = datetime(2022, 12, 28, 21), datetime(2022, 12, 28, 23)
-        self.assertEqual(got[0]["stopped"], datetime(2022, 12, 28, 9, 59))
+        self.assertEqual((got[0]["stopped"], got[0]["canceled"]), (datetime(2022, 12, 28, 9, 59), False))
         self.assertEqual([classify(got, a, b, k)["class"] for k in (1, 2, 3)], ["before", "none", "none"])
 
     def test_only_rain_messages_stay(self):

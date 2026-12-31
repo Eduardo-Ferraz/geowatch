@@ -145,11 +145,13 @@ def clean(messages, shift=3, updates_end=True):
     has_hour = lambda m: m["sent"][11:19] not in ("00:00:00", "03:00:00")
     timed = [(m["n"], clock(m["sent"]) - timedelta(hours=shift)) for m in rows if has_hour(m)]
     numbers = [n for n, _ in timed]
-    out, stopped = [], {}
+    out, stopped, canceled = [], {}, set()
     for m in rows:
         sent = timed[min(bisect_left(numbers, m["n"]), len(timed) - 1)][1]
         if m["type"] == "Cancel" or m["type"] == "Update" and updates_end:
             for old in set(re.findall(r"urn:oid:[\w.]+", m["refers"] or "")) - {m["id"]}:
+                if old not in stopped and m["type"] == "Cancel":
+                    canceled.add(old)
                 stopped.setdefault(old, sent)
         if m["type"] != "Cancel" and m["event"] in RAIN:
             start, end = clock(m["onset"]), clock(m["expires"])
@@ -159,7 +161,7 @@ def clean(messages, shift=3, updates_end=True):
                 end = start + timedelta(days=1)
             out.append({"n": m["n"], "id": m["id"], "sent": sent, "exact": has_hour(m), "start": start, "end": end, "level": LEVELS[m["severity"]], "event": m["event"], "towns": m["towns"]})
     for w in out:
-        w["stopped"] = stopped.get(w["id"])
+        w["stopped"], w["canceled"] = stopped.get(w["id"]), w["id"] in canceled
     return out
 
 
@@ -169,10 +171,10 @@ def over(w):
 
 
 def replacements(warnings):
-    """Groups of warnings that count as one: each was sent within 60 minutes of the end of an earlier one that was canceled or replaced."""
+    """Groups of warnings that count as one: each was sent within 60 minutes of the cancellation of an earlier one."""
     groups = []
     for w in sorted(warnings, key=lambda w: w["n"]):
-        group = next((g for g in groups if any(o["stopped"] and abs(w["sent"] - o["stopped"]) <= HOUR for o in g)), None)
+        group = next((g for g in groups if any(o["canceled"] and abs(w["sent"] - o["stopped"]) <= HOUR for o in g)), None)
         if group:
             group.append(w)
         else:
@@ -188,7 +190,8 @@ def classify(warnings, a, b, level=1):
     first = [min(w["sent"] for w in g) for g in replacements(warnings) if any(map(in_force, g))]
     if first and min(first) < a:
         sent = min(first)
-        return {"class": "before", "note": "", "sent": sent, "hours_to_start": (a - sent) / HOUR, "hours_to_end": (b - sent) / HOUR}
+        own = min((w["sent"] for w in warnings if in_force(w) and w["sent"] < a), default=sent)
+        return {"class": "before", "note": "", "sent": sent, "in_force_sent": own, "hours_to_start": (a - sent) / HOUR, "hours_to_end": (b - sent) / HOUR}
     notes = []
     if any(a - 72 * HOUR <= w["sent"] < a and over(w) <= a for w in warnings):
         notes.append("ended_before")
@@ -255,7 +258,8 @@ def result(row, warnings):
         usual = [classify(warnings, d + (a - midnight), d + (b - midnight), level)["class"] == "before" for d in days]
         out[name] = got["class"] if found_hour else "unknown"
         out[name + "_note"] = got["note"] if found_hour else ""
-        out[name + "_hours_before"] = f"{got['hours_to_start']:.1f} to {got['hours_to_end']:.1f}" if found_hour and got["class"] == "before" else ""
+        for column, sent in {"_hours_before": "in_force_sent", "_hours_before_by_rule": "sent"}.items():
+            out[name + column] = f"{(a - got[sent]) / HOUR:.1f} to {(b - got[sent]) / HOUR:.1f}" if found_hour and got["class"] == "before" else ""
         out[name + "_ordinary"] = f"{sum(usual) / len(usual):.3f}" if usual else ""
     out["ordinary_days"] = len(days) or ""
     out["warnings"] = "; ".join(tell(w) for w in warnings if over(w) > a - timedelta(days=3) and w["sent"] <= b + timedelta(days=1))
