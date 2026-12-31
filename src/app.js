@@ -3053,6 +3053,85 @@
       municipalCount: a.n,
     };
   }
+  const outageWarnCities = new Set([
+    "3106200", "3301009", "3301702", "3303302", "3303401", "3303500", "3303906",
+    "3304557", "3304904", "3503208", "3509502", "3518701", "3518800", "3525904",
+    "3526902", "3538709", "3543402", "3547809", "3549904", "3550308", "3552205",
+    "3555406", "4104808", "4106902", "4108304", "4113700", "4119905", "4205407",
+    "4209102", "4305108", "4314100", "4314407", "4314902", "4315602",
+  ]);
+  let outageWarnState = "",
+    outageWarnAttempt = 0,
+    outageWarnFailedAt = 0,
+    outageWarnMod = null;
+  function loadOutageWarn() {
+    if (outageWarnMod || outageWarnState === "pending") return;
+    if (outageWarnState === "failed" && Date.now() - outageWarnFailedAt < 60000)
+      return;
+    outageWarnState = "pending";
+    import(
+      "/outage-warning.js" +
+        (outageWarnAttempt ? "?retry=" + outageWarnAttempt : "")
+    )
+      .then(() => {
+        outageWarnMod = window.geowatchOutageWarning({
+          get,
+          signal: stream.signal,
+          t,
+          locale,
+          stamp,
+          ext,
+          onUpdate: (id) => {
+            if (
+              !us &&
+              selected?.k === "city" &&
+              selected.id &&
+              (!id || String(selected.id) === id)
+            )
+              detail();
+          },
+        });
+        outageWarnState = "ready";
+        if (
+          !us &&
+          selected?.k === "city" &&
+          selected.id &&
+          outageWarnCities.has(String(selected.id))
+        )
+          detail();
+      })
+      .catch(() => {
+        outageWarnState = "failed";
+        outageWarnAttempt++;
+        outageWarnFailedAt = Date.now();
+        if (
+          !us &&
+          selected?.k === "city" &&
+          selected.id &&
+          outageWarnCities.has(String(selected.id))
+        )
+          detail();
+      });
+  }
+  function outageWarn(a) {
+    if (!outageWarnCities.has(String(a.id))) return "";
+    if (!outageWarnMod) {
+      if (outageWarnState === "failed" && Date.now() - outageWarnFailedAt < 60000)
+        return (
+          '<h2 class="near">' +
+          t("Vento e quedas de energia", "Wind and power outages") +
+          '</h2><p id="outageWarn">' +
+          t("Previsão indisponível agora.", "Forecast unavailable right now.") +
+          "</p>"
+        );
+      loadOutageWarn();
+      return "";
+    }
+    const open =
+      $("#outageWarn details")?.open &&
+      $("#outageWarn details").dataset.city === String(a.id);
+    return outageWarnMod.show(a, open);
+  }
   function powerInfo(a) {
     if (a.incident)
       return (
@@ -5203,6 +5282,7 @@
       '<button class="text" id="coverage">' +
       t("Cobertura de energia", "Power coverage") +
       "</button>" +
+      (!us && a.k === "city" && a.id ? outageWarn(a) : "") +
       // Live reports come first. This is a yearly summary.
       (!us && a.k === "city" && a.id ? waterTests(a) : "");
     if (us) $("#coverage").hidden = true;
@@ -5481,6 +5561,16 @@
         t(
           "previsão do modelo Météo-France MFWAM, servida pela Open-Meteo (CC BY 4.0) e gerada com informações do E.U. Copernicus Marine Service. Não é aviso oficial. Os critérios são da Marinha: ressaca, ondas acima de 2,5 m atingindo a costa; mar grosso, 3,0 m ou mais em área costeira.",
           "forecast from the Météo-France MFWAM model, served by Open-Meteo (CC BY 4.0) and generated using E.U. Copernicus Marine Service Information. It is not an official warning. The criteria are the Brazilian Navy’s: storm surf (ressaca), waves above 2.5 m reaching the coast; rough sea (mar grosso), 3.0 m or more in coastal areas.",
+        ) +
+        "</p><p>" +
+        ext(
+          "https://open-meteo.com/en/docs/gfs-api",
+          t("Vento e quedas de energia", "Wind and power outages"),
+        ) +
+        ": " +
+        t(
+          "previsão de rajadas do modelo NOAA GFS (gfs_seamless) para hoje, amanhã e depois de amanhã, servida pela Open-Meteo (CC BY 4.0) diretamente no navegador em 34 cidades de seis estados do Sul e Sudeste, comparada aos níveis por cidade de 2024 testados com dados da ANEEL. Hoje usa o nível de 24 h para que avisos ativos não desapareçam à meia-noite; a maioria dos avisos passa sem queda grande e a falta de aviso não indica segurança. Não dispara notificações por e-mail.",
+          "today, tomorrow and day-after-tomorrow NOAA GFS (gfs_seamless) wind-gust forecast, served by Open-Meteo (CC BY 4.0) directly in the browser for 34 cities in six South and Southeast states, compared against per-city 2024 levels tested on ANEEL records. Today uses the 1-day level so active warnings do not disappear at midnight; most warnings pass without a large outage and no warning does not mean safety. Never triggers email alerts.",
         ) +
         "</p>";
     if (us && gridMode && grid)
@@ -6897,7 +6987,15 @@
       else loadReport(selected);
     }
   }
-  $("#refresh").onclick = () => (plantMode ? loadPlants(true) : gridMode ? (loadGrid(), refresh()) : refresh());
+  $("#refresh").onclick = () => {
+    outageWarnFailedAt = 0;
+    outageWarnMod?.reset();
+    return plantMode
+      ? loadPlants(true)
+      : gridMode
+        ? (loadGrid(), refresh())
+        : refresh();
+  };
   new ResizeObserver(() => {
     map.invalidateSize({ pan: false });
     if (plant) map.panTo(plants.wind?.farms[plant[0]]?.slice(1) || [plant[6], plant[7]], { animate: false });

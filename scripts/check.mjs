@@ -8451,3 +8451,373 @@ test("US wind profiles keep EIA IDs, annual dates and verified counts distinct",
   assert.ok(br.sites.every((r) => !r.id.startsWith("w")));
   assert.equal((await request("api/turbines-br")).status, 404);
 });
+
+test("wind outage warning table covers 34 South and Southeast cities in cities.json", async () => {
+  const cities = await (await request("cities.json")).json(),
+    resp = await request("outage-warning-br.json");
+  assert.equal(resp.headers.get("content-type"), "application/json; charset=UTF-8");
+  const book = await resp.json(),
+    rows = Object.entries(book.cities);
+  assert.equal(book.year, 2024);
+  assert.equal(rows.length, 34);
+  assert.deepEqual(book.cities["3547809"], [50.4, 49.7]);
+  assert.deepEqual(book.cities["3550308"], [46.4, 48.2]);
+  assert.deepEqual(book.cities["3552205"], [50.8, 55.8]);
+  assert.deepEqual(book.cities["4106902"], [48.6, 51.8]);
+  const southSoutheast = new Set(["31", "32", "33", "35", "41", "42", "43"]);
+  for (const [id, pair] of rows) {
+    assert(cities[id], id);
+    assert(southSoutheast.has(id.slice(0, 2)), id);
+    assert(Array.isArray(pair) && pair.length === 2, id);
+    assert(pair.every((v) => Number.isFinite(v) && v >= 25 && v <= 85), id);
+  }
+  const app = await fs.readFile("src/app.js", "utf8"),
+    match = app.match(/const outageWarnCities = new Set\(\[([^\]]+)\]\)/);
+  assert(match, "outageWarnCities gate exists in src/app.js");
+  const gated = [...match[1].matchAll(/"(\d{7})"/g)].map((m) => m[1]).sort();
+  assert.deepEqual(gated, Object.keys(book.cities).sort());
+});
+
+test("wind outage warning evaluates GFS gusts, caches, handles gaps/rollover, and never labels quiet days safe", async () => {
+  const source = await fs.readFile("src/outage-warning.js", "utf8"),
+    fetchCalls = [],
+    makeForecastBody = (gusts, extra = {}) => ({
+      latitude: -23.625,
+      longitude: -46.5,
+      daily_units: { wind_gusts_10m_max: "km/h" },
+      daily: {
+        time: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"],
+        wind_gusts_10m_max: gusts,
+      },
+      ...extra,
+    }),
+    sandbox = {
+      window: {},
+      URLSearchParams,
+      Date,
+      Intl,
+      AbortSignal,
+      fetch: async (url, opts) => {
+        fetchCalls.push({ url, opts });
+        return {
+          ok: true,
+          json: async () => makeForecastBody([28.0, 54.2, 31.4, 29.0]),
+        };
+      },
+    };
+  vm.createContext(sandbox);
+  vm.runInContext(source, sandbox);
+  const factory = sandbox.window.geowatchOutageWarning,
+    { parseConfig, forecastUrl, brazilDate, parseForecast, evaluate, renderResult } =
+      factory.test;
+
+  assert.throws(() => parseConfig({}));
+  assert.throws(() => parseConfig({ year: 2024, cities: { bad: [40, 40] } }));
+  assert.throws(() => parseConfig({ year: 2024, cities: { "3547809": [10, 40] } }));
+  assert.throws(() =>
+    parseForecast(makeForecastBody([25, 30, 35, 40], { daily_units: { wind_gusts_10m_max: "mp/h" } }), -23.67, -46.54),
+  );
+  assert.throws(() =>
+    parseForecast(makeForecastBody([25, 30, 35, 40], { latitude: -10.0, longitude: -46.5 }), -23.67, -46.54),
+  );
+  assert.throws(() =>
+    parseForecast({ daily_units: { wind_gusts_10m_max: "km/h" }, daily: { time: ["2026-12-30"], wind_gusts_10m_max: [null] } }),
+  );
+
+  // 01:30 UTC on Dec 31 is Dec 30 22:30 in America/Sao_Paulo
+  const lateBrazilMs = Date.parse("2026-12-31T01:30:00Z");
+  assert.equal(brazilDate(lateBrazilMs, 0), "2026-12-30");
+  assert.equal(brazilDate(lateBrazilMs, 1), "2026-12-31");
+  assert.equal(brazilDate(lateBrazilMs, 2), "2027-01-01");
+
+  const gfsUrl = new URL(forecastUrl(-23.6737, -46.5432));
+  assert.equal(gfsUrl.origin + gfsUrl.pathname, "https://api.open-meteo.com/v1/gfs");
+  assert.equal(gfsUrl.searchParams.get("daily"), "wind_gusts_10m_max");
+  assert.equal(gfsUrl.searchParams.get("models"), "gfs_seamless");
+  assert.equal(gfsUrl.searchParams.get("wind_speed_unit"), "kmh");
+  assert.equal(gfsUrl.searchParams.get("timezone"), "America/Sao_Paulo");
+  assert.equal(gfsUrl.searchParams.get("forecast_days"), "4");
+
+  const byDay = parseForecast(makeForecastBody([25.0, 50.4, 52.0, 29.0]), -23.6737, -46.5432);
+  // Exact threshold equality (50.4 === 50.4) and tomorrow + day-after alerting (today quiet)
+  const both = evaluate([50.4, 49.7], byDay, lateBrazilMs);
+  assert.equal(both.active, true);
+  assert.equal(both.incomplete, false);
+  assert.equal(both.days.length, 3);
+  assert.equal(both.days[0].lead, 0);
+  assert.equal(both.days[0].alert, false);
+  assert.equal(both.days[1].alert, true);
+  assert.equal(both.days[2].alert, true);
+
+  // Midnight rollover on storm day: 90 km/h on Dec 31 must stay active at Dec 31 00:05 BRT as "Today"
+  const stormByDay = parseForecast(makeForecastBody([25.0, 90.0, 28.0, 26.0]), -23.6737, -46.5432);
+  const beforeMidnight = evaluate([50.4, 49.7], stormByDay, Date.parse("2026-12-31T02:50:00Z")); // Dec 30 23:50 BRT
+  const afterMidnight = evaluate([50.4, 49.7], stormByDay, Date.parse("2026-12-31T03:05:00Z")); // Dec 31 00:05 BRT
+  assert.equal(beforeMidnight.active, true);
+  assert.equal(beforeMidnight.days[1].alert, true); // Tomorrow (Dec 31)
+  assert.equal(afterMidnight.active, true);
+  assert.equal(afterMidnight.days[0].alert, true); // Today (Dec 31)
+
+  // Day-2-only alert
+  const day2Only = evaluate([60.0, 49.7], byDay, lateBrazilMs);
+  assert.equal(day2Only.active, true);
+  assert.equal(day2Only.days[0].alert, false);
+  assert.equal(day2Only.days[1].alert, false);
+  assert.equal(day2Only.days[2].alert, true);
+
+  // Quiet across all three days
+  const quiet = evaluate([60.0, 60.0], byDay, lateBrazilMs);
+  assert.equal(quiet.active, false);
+  assert.equal(quiet.incomplete, false);
+
+  // Partial forecast (missing day 2) must NEVER claim all-clear for all three days
+  const partialByDay = parseForecast(makeForecastBody([25.0, 31.0, null, null]), -23.6737, -46.5432);
+  const partialQuiet = evaluate([50.4, 49.7], partialByDay, lateBrazilMs);
+  assert.equal(partialQuiet.active, false);
+  assert.equal(partialQuiet.incomplete, true);
+
+  const partialActive = evaluate([30.0, 49.7], partialByDay, lateBrazilMs);
+  assert.equal(partialActive.active, true);
+  assert.equal(partialActive.incomplete, true);
+
+  const ext = (u, label) => `<a href="${u}">${label}</a>`;
+  const stamp = () => "Dec 30, 22:30 BRT";
+  const enCtx = { t: (_pt, en) => en, locale: () => "en-US", stamp, ext, open: true };
+  const ptCtx = { t: (pt, _en) => pt, locale: () => "pt-BR", stamp, ext, open: false };
+
+  const bothEn = renderResult("3547809", 2024, both, lateBrazilMs, enCtx);
+  assert.match(bothEn, /class="wind-alert"/);
+  assert.doesNotMatch(bothEn, /class="medical"/);
+  assert.match(bothEn, /Strong wind forecast\./);
+  assert.match(bothEn, /most of these alerts pass without one/);
+  assert.match(bothEn, /50\.4 km\/h<br>Day after tomorrow/);
+  assert.match(bothEn, /9th highest of 347 archived 2024 days/);
+  assert.match(bothEn, /<details class="projection" data-city="3547809" open>/);
+  assert.match(bothEn, /Checked Dec 30, 22:30 BRT/);
+
+  const afterMidnightEn = renderResult("3547809", 2024, afterMidnight, Date.parse("2026-12-31T03:05:00Z"), enCtx);
+  assert.match(afterMidnightEn, /class="wind-alert"/);
+  assert.match(afterMidnightEn, /Today \(Dec 31\) · 90 km\/h/);
+
+  const quietEn = renderResult("3547809", 2024, quiet, lateBrazilMs, enCtx);
+  assert.doesNotMatch(quietEn, /class="wind-alert"/);
+  const quietVisibleEn = quietEn.split("<details")[0];
+  assert.match(quietVisibleEn, /No strong-wind warning for today, tomorrow or the day after\./);
+  assert.match(quietVisibleEn, /Most large outages happen without one\./);
+  assert.match(quietEn, /Today uses the 1-day level so an active warning does not disappear at midnight/);
+  assert.doesNotMatch(quietEn, /\bsafe\b|low risk/i);
+
+  const partialQuietEn = renderResult("3547809", 2024, partialQuiet, lateBrazilMs, enCtx);
+  assert.doesNotMatch(partialQuietEn, /for today, tomorrow or the day after/);
+  assert.match(partialQuietEn, /No strong-wind warning for today or tomorrow; the forecast for the day after tomorrow is unavailable\./);
+  assert.match(partialQuietEn, /Day after tomorrow \(Jan 1\): forecast unavailable/);
+
+  const partialActiveEn = renderResult("3547809", 2024, partialActive, lateBrazilMs, enCtx);
+  assert.match(partialActiveEn, /Strong wind forecast\./);
+  assert.match(partialActiveEn, /The forecast for the day after tomorrow is unavailable\./);
+
+  const quietPt = renderResult("3547809", 2024, quiet, lateBrazilMs, ptCtx);
+  assert.match(quietPt.split("<details")[0], /Sem aviso de vento forte para hoje, amanhã ou depois\. A maioria das quedas grandes ocorre sem aviso\./);
+  assert.doesNotMatch(quietPt, /\bsegur[oa]\b|baixo risco/i);
+
+  // Stateful controller: privacy fetch, region gate, cache TTL, midnight BRT rollover, reset, invalid coords, loadBook retry
+  let now = Date.parse("2026-12-31T02:45:00Z"); // 23:45 BRT Dec 30
+  const updateIds = [];
+  const book = { year: 2024, cities: { "3547809": [50.4, 49.7] } };
+  const ctrl = factory({
+    get: async () => book,
+    t: (_pt, en) => en,
+    locale: () => "en-US",
+    stamp,
+    ext,
+    onUpdate: (id) => updateIds.push(id),
+    now: () => now,
+  });
+  const settle = () => new Promise((r) => setImmediate(r));
+  const santoAndre = { id: "3547809", lat: -23.6737, lng: -46.5432 };
+  const fortaleza = { id: "2304400", lat: -3.7319, lng: -38.5267 };
+
+  assert.equal(ctrl.show(santoAndre), "");
+  await settle();
+  assert.deepEqual(updateIds, [undefined]);
+  assert.equal(ctrl.show(fortaleza), "");
+  assert.equal(fetchCalls.length, 0);
+
+  // First fetch for calibrated city
+  assert.match(ctrl.show(santoAndre), /Loading wind forecast/);
+  await settle();
+  assert.equal(fetchCalls.length, 1);
+  assert.equal(updateIds.at(-1), "3547809");
+  assert.equal(fetchCalls[0].opts.credentials, "omit");
+  assert.equal(fetchCalls[0].opts.referrerPolicy, "no-referrer");
+  assert.match(ctrl.show(santoAndre), /Strong wind forecast\./);
+
+  // Cached 10 min later on same BRT calendar day (23:55 BRT)
+  now += 10 * 60000;
+  assert.match(ctrl.show(santoAndre), /Strong wind forecast\./);
+  assert.equal(fetchCalls.length, 1);
+
+  // Midnight BRT rollover (00:05 BRT Dec 31 — only 20 min old, still inside 30m TTL!) must invalidate cache
+  now += 10 * 60000;
+  assert.match(ctrl.show(santoAndre), /Loading wind forecast/);
+  await settle();
+  assert.equal(fetchCalls.length, 2);
+
+  // Manual reset clears cache immediately
+  ctrl.reset();
+  assert.match(ctrl.show(santoAndre), /Loading wind forecast/);
+  await settle();
+  assert.equal(fetchCalls.length, 3);
+
+  // Invalid coordinates must never throw or permanently wedge pending
+  const badCoordCtrl = factory({
+    get: async () => book,
+    t: (_pt, en) => en,
+    locale: () => "en-US",
+    stamp,
+    ext,
+    onUpdate: () => {},
+    now: () => now,
+  });
+  badCoordCtrl.show(santoAndre);
+  await settle();
+  const badHtml = badCoordCtrl.show({ id: "3547809", lat: NaN, lng: -46.5 });
+  assert.match(badHtml, /Forecast unavailable right now\./);
+  badCoordCtrl.reset();
+  assert.match(badCoordCtrl.show(santoAndre), /Loading wind forecast/);
+
+  // loadBook failure notifies UI and renders "unavailable" instead of silent empty panel, then retries after backoff
+  let bookAttempts = 0,
+    bookUpdates = 0;
+  const flakyBook = factory({
+    get: async () => {
+      bookAttempts++;
+      if (bookAttempts === 1) throw Error("offline");
+      return book;
+    },
+    t: (_pt, en) => en,
+    locale: () => "en-US",
+    stamp,
+    ext,
+    onUpdate: () => bookUpdates++,
+    now: () => now,
+  });
+  assert.equal(flakyBook.show(santoAndre), "");
+  await settle();
+  assert.equal(bookAttempts, 1);
+  assert.equal(bookUpdates, 1);
+  assert.match(flakyBook.show(santoAndre), /Forecast unavailable right now\./);
+  assert.equal(bookAttempts, 1, "honors 1-minute backoff on book failure");
+  now += 61000;
+  assert.equal(flakyBook.show(santoAndre), "");
+  await settle();
+  assert.equal(bookAttempts, 2);
+  assert.equal(bookUpdates, 2);
+
+  // City fetch failure backoff + reset override
+  let failFetches = 0;
+  const failing = factory({
+    get: async () => book,
+    fetchJson: async () => {
+      failFetches++;
+      throw Error("offline");
+    },
+    t: (_pt, en) => en,
+    locale: () => "en-US",
+    stamp,
+    ext,
+    onUpdate: () => {},
+    now: () => now,
+  });
+  failing.show(santoAndre);
+  await settle();
+  failing.show(santoAndre);
+  await settle();
+  assert.equal(failFetches, 1);
+  assert.match(failing.show(santoAndre), /Forecast unavailable right now\./);
+  assert.equal(failFetches, 1, "does not hammer during 1-minute backoff");
+  failing.reset();
+  assert.match(failing.show(santoAndre), /Loading wind forecast/);
+  await settle();
+  assert.equal(failFetches, 2, "reset overrides failure backoff");
+});
+
+test("wind outage warning loads lazily only for the 34 cities, isolates cross-city updates, and never touches Worker or alerts", async () => {
+  const app = await fs.readFile("src/app.js", "utf8"),
+    html = await fs.readFile("src/index.html", "utf8"),
+    css = await fs.readFile("src/style.css", "utf8");
+  assert(!html.includes("outage-warning"));
+  assert.equal(app.match(/\/outage-warning\.js/g).length, 1);
+  assert.match(app, /!us && a\.k === "city" && a\.id \? outageWarn\(a\) : ""/);
+  assert.match(css, /main \.wind-alert/);
+  assert.equal(
+    (await request("outage-warning.js")).headers.get("content-type"),
+    "application/javascript; charset=UTF-8",
+  );
+  for (const file of [
+    "src/feeds.mjs",
+    "cloudflare/notify.mjs",
+    "cloudflare/poll.mjs",
+  ]) {
+    const content = await fs.readFile(file, "utf8");
+    assert(!content.includes("outage-warning"), file);
+    assert(!content.includes("open-meteo"), file);
+  }
+
+  // Execute the real outageWarn + loadOutageWarn wiring from src/app.js in a VM
+  const slice = app
+    .slice(app.indexOf("const outageWarnCities = new Set("), app.indexOf("function powerInfo("))
+    .replace(/\bimport\(/g, "loadMod(");
+  let capturedOnUpdate = null,
+    imported = 0,
+    redrawn = 0;
+  const ctx = {
+    us: false,
+    selected: { k: "city", id: "2304400" },
+    stream: { signal: new AbortController().signal },
+    Date,
+    Set,
+    String,
+    $: () => null,
+    get: async () => ({}),
+    t: (_p, e) => e,
+    locale: () => "en-US",
+    stamp: () => "now",
+    ext: (u, s) => s,
+    detail: () => redrawn++,
+    window: {},
+    loadMod: async () => {
+      imported++;
+      ctx.window.geowatchOutageWarning = ({ onUpdate }) => {
+        capturedOnUpdate = onUpdate;
+        return { show: (c) => "shown:" + c.id, reset: () => {} };
+      };
+    },
+  };
+  vm.createContext(ctx);
+  vm.runInContext(slice + ";this.outageWarn = outageWarn;", ctx);
+  const settle = () => new Promise((r) => setImmediate(r));
+
+  // Uncalibrated city (Fortaleza): zero dynamic import, zero redraw
+  assert.equal(ctx.outageWarn({ id: "2304400" }), "");
+  await settle();
+  assert.equal(imported, 0);
+  assert.equal(redrawn, 0);
+
+  // Calibrated city (Santo Andre): imports once and redraws when still selected
+  ctx.selected = { k: "city", id: "3547809" };
+  assert.equal(ctx.outageWarn({ id: "3547809" }), "");
+  await settle();
+  assert.equal(imported, 1);
+  assert.equal(redrawn, 1);
+  assert.equal(ctx.outageWarn({ id: "3547809" }), "shown:3547809");
+
+  // Switching to Fortaleza before Sao Paulo finishes must NOT clobber Fortaleza DOM
+  ctx.selected = { k: "city", id: "2304400" };
+  capturedOnUpdate("3550308");
+  assert.equal(redrawn, 1);
+  // Updating currently selected city DOES redraw
+  ctx.selected = { k: "city", id: "3550308" };
+  capturedOnUpdate("3550308");
+  assert.equal(redrawn, 2);
+});

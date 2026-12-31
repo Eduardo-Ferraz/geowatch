@@ -1986,7 +1986,8 @@ main p.comparison {
 main p.comparison.power {
   color: #945500;
 }
-main .medical {
+main .medical,
+main .wind-alert {
   border-left: 3px solid #945500;
   margin: 12px 0;
   padding-left: 12px;
