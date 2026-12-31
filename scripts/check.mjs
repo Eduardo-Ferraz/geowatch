@@ -7403,6 +7403,27 @@ test("the text of each rain disaster lists its warnings as they were sent", asyn
   assert.match(words(rows.r07), /Between 18:00 on 22 Mar 2024 and 06:00 on 23 Mar 2024/);
   for (const row of Object.values(rows)) assert.doesNotMatch(row, /undefined|NaN|Invalid/);
 });
+test("the rain warning page says what an hour is, which day is contested and that no person has checked it", async () => {
+  const { html, rows } = await beforeAfterPage("en"),
+    { html: pt, rows: linhas } = await beforeAfterPage("pt");
+  // Seven records carry another day than the one the sources give. Jaboatão: record of 29 May 2022, landslides on the 28th.
+  const other = (rows, text) => Object.entries(rows).filter(([, row]) => words(row).includes(text)).map(([id]) => id).sort();
+  const moved = ["r02", "r03", "r04", "r09", "r13", "r19", "r21", "r32"];
+  assert.deepEqual(other(rows, "The official record is dated"), moved);
+  assert.deepEqual(other(linhas, "O registro oficial é de"), moved);
+  assert.match(words(rows.r02), /28 May 2022\. Two readers found this hour\. The official record is dated 29 May\./);
+  assert.match(words(rows.r02), /orange or red on 19% and red on 0%\./);
+  // The survey and the mayor give different days for Roca Sales.
+  assert.match(words(rows.r09), /geological survey dates the landslide to 2 May\. The mayor and news of 30 April/);
+  assert.match(words(html), /for the event that killed most people in the town/);
+  assert.match(words(html), /No person has checked these hours yet\./);
+  assert.match(words(pt), /Nenhuma pessoa conferiu essas horas ainda\./);
+  // The first sentence, which search results also show, does not leave out how common a warning is.
+  for (const [page, half] of [[html, "about half of ordinary days"], [pt, "cerca de metade dos dias comuns"]])
+    assert.ok(page.match(/<meta data-page name="description" content="([^"]*)"/)[1].includes(half));
+  // The file of 86 MB is not a surprise.
+  assert.match(words(rows.r27), /atlasdigital\.mdr\.gov\.br \(CSV, 86 MB\)/);
+});
 test("a reader of the current weather warnings can reach the past ones", async () => {
   const code = await fs.readFile("src/inmet.js", "utf8");
   for (const path of Object.values(beforeAfter)) assert.ok(code.includes(`"/${path}"`), path);

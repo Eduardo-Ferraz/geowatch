@@ -8,8 +8,8 @@ export const title = {
   en: "Did the rain warning come before the disaster?",
 };
 const lead = {
-  pt: "O INMET já tinha enviado um aviso de chuva antes de cada um dos 21 deslizamentos e enxurradas com mortes cuja hora é conhecida. Antes de 13 deles, já tinha enviado um vermelho, o nível mais alto.",
-  en: "Brazil’s weather institute had sent a rain warning before each of the 21 deadly landslides and flash floods whose hour is known. Before 13 of them it had sent a red one, the highest level.",
+  pt: "O INMET já tinha enviado um aviso de chuva antes de cada um dos 21 deslizamentos e enxurradas com mortes cuja hora é conhecida, mas isso também ocorre em cerca de metade dos dias comuns. Um vermelho, o nível mais alto, veio antes de 13 deles.",
+  en: "Brazil’s weather institute had sent a rain warning before each of the 21 deadly landslides and flash floods whose hour is known, but it also does so on about half of ordinary days. A red one, the highest level, came before 13 of them.",
 };
 
 const [names, ...lines] = fs
@@ -60,7 +60,7 @@ function body(en) {
   const t = (pt, us) => (en ? us : pt),
     a = (url, text) => `<a href="${url}">${text}</a>`,
     number = (n) => (en ? n : n.replace(".", ",")),
-    percent = (part) => number((100 * part).toFixed(part && part < 0.1 ? 1 : 0)) + "%";
+    percent = (part) => number((100 * part).toFixed(+part && part < 0.1 ? 1 : 0)) + "%";
   const months = t("jan fev mar abr mai jun jul ago set out nov dez", "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec").split(" ");
   const day = (text, year = true) => `${+text.slice(8, 10)}\u00a0${months[text.slice(5, 7) - 1]}${year ? " " + text.slice(0, 4) : ""}`,
     stamp = (text, by) => `${day(text, false)}, ${by ? t("até ", "by ") : ""}${text.slice(11)}`;
@@ -76,12 +76,12 @@ function body(en) {
   };
   const notes = {
     R05: t("A hora encontrada é a da entrada da água na cidade, não a das mortes.", "The hour that was found is when the water entered the town, not when people died."),
-    R09: t("O registro oficial é de 28 de abril. O deslizamento com mais mortes foi em 2 de maio.", "The official record is dated 28 April. The landslide with most deaths was on 2 May."),
+    R09: t("O serviço geológico data o deslizamento em 2 de maio. O prefeito e notícias de 30 de abril datam os deslizamentos em 29 e 30 de abril. Se foi no dia 30, um aviso vermelho também veio antes.", "The geological survey dates the landslide to 2 May. The mayor and news of 30 April date the landslides to 29 and 30 April. If it was on the 30th, a red warning also came before."),
     R11: t("As horas encontradas são as dos chamados, que chegam depois dos deslizamentos.", "The hours that were found are those of the notices, which come after the landslides."),
     R12: t("O registro oficial não liga a queda da rocha à chuva.", "The official record does not link the fall of the rock to rain."),
     R19: t("O registro oficial é de 29 de abril, mas as notícias datam o deslizamento em 2 de maio, sem a hora.", "The official record is dated 29 April, but the news dates the landslide to 2 May, without its hour."),
     R22: t("O aviso laranja das 09:48 foi trocado por um amarelo até 09:59.", "The orange warning of 09:48 was replaced by a yellow one by 09:59."),
-    R33: t("Um deslizamento tem hora, mas o evento com mais mortes não tem.", "One landslide has an hour, but the event with most deaths does not."),
+    R33: t("O deslizamento com hora conhecida matou 2 pessoas. As outras 3 mortes foram em uma casa perto do limite com Itaara, em hora desconhecida.", "The landslide with a known hour killed 2 people. The other 3 deaths were in one house near the border with Itaara, at an unknown hour."),
   };
   function answer(r, name) {
     if (!r.start) return t("Hora desconhecida", "Hour not known");
@@ -110,8 +110,12 @@ function body(en) {
       "no hour": t("Nenhum leitor achou a hora.", "No reader found the hour."),
     }[r.hour_from];
     const urls = r.sources.split(" ").filter(Boolean),
-      hosts = urls.map((url) => new URL(url).hostname.replace(/^www\./, ""));
-    const said = [range, how, notes[r.row]].filter(Boolean).join(" ");
+      hosts = urls.map((url) => new URL(url).hostname.replace(/^www\./, "") + (url.endsWith(".csv") ? " (CSV, 86\u00a0MB)" : ""));
+    const moved =
+      r.start && ![r.start, r.end].some((text) => text.startsWith(r.record_date))
+        ? t(`O registro oficial é de ${day(r.record_date, false)}.`, `The official record is dated ${day(r.record_date, false)}.`)
+        : "";
+    const said = [range, how, moved, notes[r.row]].filter(Boolean).join(" ");
     const days = r.start
       ? `<p>${t(
           `Em ${r.ordinary_days} dias comuns na cidade, às mesmas horas, já havia aviso em ${percent(r.any_ordinary)}, laranja ou vermelho em ${percent(r.orange_or_red_ordinary)} e vermelho em ${percent(r.red_ordinary)}.`,
@@ -148,8 +152,8 @@ ${rows.map(row).join("\n")}</section>`;
 <main>
 <h1>${title[t("pt", "en")]}</h1><p>${lead[t("pt", "en")]}</p>
 <p>${t(
-    "Estes são os 34 desastres de chuva com mais mortes no Brasil entre agosto de 2021 e dezembro de 2025. A hora de cada um é um intervalo. O arquivo mostra quando um aviso foi enviado, não quem o recebeu.",
-    "These are the 34 rain disasters with most deaths in Brazil from August 2021 to December 2025. The hour of each one is a range. The archive shows when a warning was sent, not who received it.",
+    "Estes são os 34 desastres de chuva com mais mortes no Brasil entre agosto de 2021 e dezembro de 2025. Quando a hora é conhecida, ela é um intervalo, para o evento que matou mais pessoas na cidade. O arquivo mostra quando o INMET enviou um aviso, não quem o recebeu nem o que outros órgãos enviaram.",
+    "These are the 34 rain disasters with most deaths in Brazil from August 2021 to December 2025. Where the hour is known, it is a range, for the event that killed most people in the town. The archive shows when the institute sent a warning, not who received it or what other agencies sent.",
   )}</p>
 <fieldset><legend>${t("Aviso enviado antes do desastre", "Warning sent before the disaster")}</legend>
 ${levels
@@ -183,12 +187,12 @@ ${levels.map((name) => `<tr><th scope="row">${level[name]}</th>${counted(known, 
   )}</p></section>
 <section><h2>${t("Como a hora foi encontrada", "How the hour was found")}</h2>
 <p>${t(
-    "Dois leitores, ambos modelos de IA, procuraram a hora cada um por si, sem ver os avisos, em documentos oficiais, bombeiros e Defesa Civil, artigos científicos e notícias de até 3 dias depois. O intervalo cobre as duas leituras. “À tarde” vale das 12:00 às 18:00. Mais de 12 horas não conta como hora conhecida.",
-    "Two readers, both AI models, looked for the hour, each alone and without seeing the warnings, in official documents, statements of fire brigades and Civil Defense, papers and news of up to 3 days after. The range covers both readings. “In the afternoon” means 12:00 to 18:00. More than 12 hours does not count as a known hour.",
+    "Dois leitores, ambos modelos de IA, procuraram a hora cada um por si, sem ver os avisos, em documentos oficiais, bombeiros e Defesa Civil, artigos científicos e notícias de até 3 dias depois. O intervalo cobre as duas leituras. “À tarde” vale das 12:00 às 18:00. Mais de 12 horas não conta como hora conhecida. Outras mortes na mesma cidade podem ser de outras horas ou dias. Nenhuma pessoa conferiu essas horas ainda.",
+    "Two readers, both AI models, looked for the hour, each alone and without seeing the warnings, in official documents, statements of fire brigades and Civil Defense, papers and news of up to 3 days after. The range covers both readings. “In the afternoon” means 12:00 to 18:00. More than 12 hours does not count as a known hour. Other deaths in the same town can be from other hours or days. No person has checked these hours yet.",
   )}</p>
 <p>${t(
-    `A regra foi escrita antes de abrir os avisos. Um ponto mudou depois: um aviso trocado por outro agora termina na troca. Sem isso, laranja ou vermelho seria 16 de ${known.length}. ${a(repository + "docs/RAIN_WARNINGS.md", "O estudo")} explica o método e os limites, e a ${a(repository + "docs/rain-warnings.csv", "tabela")} traz cada linha.`,
-    `The rule was written before the warnings were opened. One point changed after: a warning replaced by another now ends at that moment. Without this, orange or red would be 16 of ${known.length}. ${a(repository + "docs/RAIN_WARNINGS.md", "The study")} explains the method and its limits, and ${a(repository + "docs/rain-warnings.csv", "the table")} has every row.`,
+    `A regra foi escrita antes de abrir os avisos. Dois pontos foram decididos depois. Um aviso trocado por outro agora termina na troca: sem isso, laranja ou vermelho seria 16 de ${known.length}. E as horas de cada linha contam do primeiro aviso ainda em vigor, não de um anterior já cancelado. ${a(repository + "docs/RAIN_WARNINGS.md", "O estudo")} explica o método e os limites, e a ${a(repository + "docs/rain-warnings.csv", "tabela")} traz cada linha.`,
+    `The rule was written before the warnings were opened. Two points were decided after. A warning replaced by another now ends at that moment: without this, orange or red would be 16 of ${known.length}. And the hours in each row count from the first warning still in force, not from an earlier one already canceled. ${a(repository + "docs/RAIN_WARNINGS.md", "The study")} explains the method and its limits, and ${a(repository + "docs/rain-warnings.csv", "the table")} has every row.`,
   )}</p>
 <p>${t(
     `Avisos do ${a("https://avisos.inmet.gov.br/", "INMET")}, no ${a("https://github.com/Eduardo-Ferraz/geowatch/tree/abafdfd4600187539cc733176918dae0d465052d/rain-warnings", "arquivo de Eduardo-Ferraz")}. Desastres e mortes do ${a("https://atlasdigital.mdr.gov.br/", "Atlas Digital de Desastres no Brasil")}. Horários de Brasília.`,
