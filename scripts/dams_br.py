@@ -124,7 +124,7 @@ def check_total(rows, previous):
     if len(rows) * 2 < previous:
         raise ValueError(
             f"Only {len(rows)} dams, the previous copy has {previous}. "
-            "If ANM confirms it, delete the file and run again"
+            "Check with ANM before using --confirm-drop"
         )
 
 
@@ -135,11 +135,12 @@ def saved(path):
         return 0
 
 
-def build(output=None):
+def build(output=None, *, confirm_drop=False):
     path = output / "dams" / "br.json" if output else SRC / "dams-br.json"
     cities = json.loads((SRC / "cities.json").read_text(encoding="utf-8"))
     rows = parse(fetch(), {c[0].casefold(): c[0] for c in cities.values()})
-    check_total(rows, saved(path))
+    if not confirm_drop:
+        check_total(rows, saved(path) or saved(SRC / "dams-br.json"))
     out = {"at": datetime.now(BRASILIA).strftime("%Y-%m-%d"), "rows": rows}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
@@ -155,4 +156,7 @@ def build(output=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path)
-    build(parser.parse_args().output)
+    parser.add_argument("--confirm-drop", action="store_true",
+                        help="Accept a decline of more than half after checking with ANM")
+    args = parser.parse_args()
+    build(args.output, confirm_drop=args.confirm_drop)

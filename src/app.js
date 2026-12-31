@@ -4118,8 +4118,40 @@
       a.holes = holes;
       const ring = paths.reduce((a, b) => (a.length > b.length ? a : b));
       const p = L.latLngBounds(ring).getCenter();
-      a.lat = p.lat;
-      a.lng = p.lng;
+      const point = inAlert(a, p.lat, p.lng)
+        ? p
+        : insideZone(ring, holes[paths.indexOf(ring)], p.lat);
+      if (point) {
+        a.lat = point.lat;
+        a.lng = point.lng;
+      }
+    }
+  }
+  // For a concave zone or an enclave, pick the widest interior span near
+  // the center. Scan between vertex latitudes so no edge lies on the scan.
+  function insideZone(outer, holes, center) {
+    const rings = [outer, ...holes];
+    const ys = [...new Set(rings.flat().map(([y]) => y))].sort((a, b) => a - b);
+    const scans = ys.slice(1).map((y, i) => (ys[i] + y) / 2);
+    scans.sort((a, b) => Math.abs(a - center) - Math.abs(b - center));
+    for (const lat of scans) {
+      const xs = [];
+      for (const ring of rings) {
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+          const [y, x] = ring[i], [v, u] = ring[j];
+          if (y > lat !== v > lat) xs.push(x + ((u - x) * (lat - y)) / (v - y));
+        }
+      }
+      xs.sort((a, b) => a - b);
+      let width = 0, lng;
+      for (let i = 1; i < xs.length; i += 2) {
+        if (xs[i] - xs[i - 1] > width) {
+          width = xs[i] - xs[i - 1];
+          lng = (xs[i] + xs[i - 1]) / 2;
+        }
+      }
+      if (width && inAlert({ paths: [outer], holes: [holes] }, lat, lng))
+        return { lat, lng };
     }
   }
   // The outlines load after the feed so they cannot hold back a tornado warning.

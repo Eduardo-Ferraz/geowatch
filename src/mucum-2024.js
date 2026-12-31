@@ -143,6 +143,7 @@ function start() {
       } catch {}
     };
   document.body.classList.add("live");
+  face();
   show(last);
 }
 if (typeof document !== "undefined") start();

@@ -66,11 +66,14 @@ class DamChecks(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     build(Path(folder))
                 for damaged in (None, '{"at":', "[]", "{}"):
-                    path.unlink()
+                    path.unlink(missing_ok=True)
                     if damaged:
                         path.write_text(damaged)
-                    build(Path(folder))
-                    self.assertEqual(len(json.loads(path.read_text())["rows"]), 30)
+                    with self.assertRaises(ValueError):
+                        build(Path(folder))
+                    self.assertEqual(path.read_text() if path.exists() else None, damaged)
+                build(Path(folder), confirm_drop=True)
+                self.assertEqual(len(json.loads(path.read_text())["rows"]), 30)
 
     def test_a_brief_failure_is_tried_again(self):
         answers = [OSError(), StringIO('{"features": []}')]

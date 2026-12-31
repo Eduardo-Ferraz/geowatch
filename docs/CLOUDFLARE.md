@@ -195,7 +195,7 @@ A [second workflow](../.github/workflows/dengue.yml) runs at 13:17 UTC daily. It
 
 ## Mining dams
 
-[A fourth workflow](../.github/workflows/dams.yml) refreshes the [mining dams on alert](SOURCES.md#mining-dams-on-alert-in-brazil) four times a day and writes only `dams/br.json` on the observations branch. GitHub can start runs late and skip some. If the answer looks incomplete, the run fails and the previous copy stays. If ANM confirms a real drop below half of the dams, delete `dams/br.json` from that branch and run the workflow again. The Worker serves the file at `/api/dams-br` through the same cache as the plant files, so a change reaches the map up to about an hour and a half after the commit.
+[A fourth workflow](../.github/workflows/dams.yml) refreshes the [mining dams on alert](SOURCES.md#mining-dams-on-alert-in-brazil) four times a day and writes only `dams/br.json` on the observations branch. GitHub can start runs late and skip some. If the answer looks incomplete, the run fails and the previous copy stays. If ANM confirms a real drop below half of the dams, run `python scripts/dams_br.py --output observations --confirm-drop` manually with the observations branch checked out in `observations/`. Review and commit the new file there. The scheduled job always checks the previous count, using the bundled copy if the saved file is missing or damaged. The Worker serves the file at `/api/dams-br` through the same cache as the plant files, so a change reaches the map up to about an hour and a half after the commit.
 
 ## Email alerts
 

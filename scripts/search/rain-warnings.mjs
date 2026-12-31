@@ -8,8 +8,8 @@ export const title = {
   en: "Did the rain warning come before the disaster?",
 };
 const lead = {
-  pt: "O INMET já tinha enviado um aviso de chuva antes de cada um dos 21 deslizamentos e enxurradas com mortes cuja hora é conhecida, mas isso também ocorre em cerca de metade dos dias comuns. Um vermelho, o nível mais alto, veio antes de 13 deles.",
-  en: "Brazil’s weather institute had sent a rain warning before each of the 21 deadly landslides and flash floods whose hour is known, but it also does so on about half of ordinary days. A red one, the highest level, came before 13 of them.",
+  pt: "O INMET já tinha enviado um aviso de chuva antes de cada um dos 21 deslizamentos e enxurradas com mortes com horário estimado, mas isso também ocorre em cerca de metade dos dias comuns. Um vermelho, o nível mais alto, veio antes de 13 deles.",
+  en: "Brazil’s weather institute had sent a rain warning before each of the 21 deadly landslides and flash floods with estimated timing, but it also does so on about half of ordinary days. A red one, the highest level, came before 13 of them.",
 };
 
 const [names, ...lines] = fs
@@ -156,8 +156,8 @@ ${rows.map(row).join("\n")}</section>`;
 <main>
 <h1>${title[t("pt", "en")]}</h1><p>${lead[t("pt", "en")]}</p>
 <p>${t(
-    "Estes são os 34 desastres de chuva com mais mortes no Brasil entre agosto de 2021 e dezembro de 2025. Quando a hora é conhecida, ela é um intervalo, para o evento que matou mais pessoas na cidade. O arquivo mostra quando o INMET enviou um aviso, não quem o recebeu nem o que outros órgãos enviaram.",
-    "These are the 34 rain disasters with most deaths in Brazil from August 2021 to December 2025. Where the hour is known, it is a range, for the event that killed most people in the town. The archive shows when the institute sent a warning, not who received it or what other agencies sent.",
+    "Estes são os 34 desastres de chuva com mais mortes no Brasil entre agosto de 2021 e dezembro de 2025. Dois modelos de IA estimaram os intervalos de horário para o evento mais letal de cada cidade. Esses horários ainda não passaram por revisão humana. O arquivo mostra quando o INMET enviou um aviso, não quem o recebeu nem o que outros órgãos enviaram.",
+    "These are the 34 deadliest rain disasters in Brazil from August 2021 to December 2025. Two AI models estimated the time windows for the event that killed most people in the town. No one has independently verified those times yet. The archive shows when the institute sent a warning, not who received it or what other agencies sent.",
   )}</p>
 <fieldset><legend>${t("Aviso enviado antes do desastre", "Warning sent before the disaster")}</legend>
 ${levels

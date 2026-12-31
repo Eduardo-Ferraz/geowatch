@@ -6769,7 +6769,10 @@ test("zone outlines cover the named places, exclude enclaves and report gaps", a
       getNorth: () => Math.max(...lat),
       getWest: () => Math.min(...lng),
       getEast: () => Math.max(...lng),
-      getCenter: () => ({ lat: 1, lng: 1 }),
+      getCenter: () => ({
+        lat: (Math.min(...lat) + Math.max(...lat)) / 2,
+        lng: (Math.min(...lng) + Math.max(...lng)) / 2,
+      }),
     };
   };
   let failed = false,
@@ -6800,6 +6803,9 @@ test("zone outlines cover the named places, exclude enclaves and report gaps", a
   assert.equal(app.inAlert(yosemite.rows[0], 37.875, -119.35), true);
   assert.equal(app.inAlert(yosemite.rows[0], 37.745, -119.593), false);
   const [enclosing, shapes] = Object.entries(zones.zones).find(([, list]) => list.some((q) => q.length > 1));
+  const all = { rows: Object.keys(zones.zones).map((code) => ({ zones: [code] })) };
+  app.mapZones(all);
+  for (const a of all.rows) assert.ok(app.inAlert(a, a.lat, a.lng), a.zones[0]);
   const around = feed(enclosing);
   app.mapZones(around);
   assert.deepEqual([...around.rows[0].holes.map((h) => h.length)], shapes.map((q) => q.length - 1));

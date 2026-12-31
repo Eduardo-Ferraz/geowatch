@@ -133,7 +133,7 @@
     const loc = locale(),
       title =
         '<h2 class="near">' +
-        t("Vento e quedas de energia", "Wind and power outages") +
+        t("Vento e quedas de energia (experimental)", "Wind and power outages (experimental)") +
         "</h2>",
       shortLead = (d) =>
         d.lead === 0
@@ -355,7 +355,7 @@
         nowMs = now(),
         title =
           '<h2 class="near">' +
-          t("Vento e quedas de energia", "Wind and power outages") +
+          t("Vento e quedas de energia (experimental)", "Wind and power outages (experimental)") +
           "</h2>";
       if (!book) {
         if (bookState === "failed" && nowMs - bookFailedAt < retryAfter) {
