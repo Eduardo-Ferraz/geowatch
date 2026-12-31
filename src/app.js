@@ -2980,20 +2980,22 @@
         .join("")
     );
   }
-  let waterBook = null,
-    waterState = "";
-  function needWaterTests() {
-    if (waterBook || waterState === "pending") return;
-    waterState = "pending";
-    get("/water-tests-br.json")
-      .then((book) => {
-        waterBook = book;
+  const yearBooks = {};
+  // A yearly file about every city, read when the first panel asks for it.
+  function yearBook(file, box) {
+    const book = (yearBooks[file] ??= {});
+    if (book.rows || book.pending) return book.rows && book;
+    book.pending = true;
+    get(file)
+      .then((read) => {
+        if (!read?.rows) throw new Error(file + " has no rows");
+        Object.assign(book, read);
         if (selected?.k === "city") detail();
       })
       .catch(() => {
-        waterState = "failed";
-        if (selected?.k === "city" && $("#waterTests"))
-          $("#waterTests").innerHTML = t("Indisponível agora.", "Unavailable right now.");
+        book.pending = false;
+        if (selected?.k === "city" && $(box))
+          $(box).innerHTML = t("Indisponível agora.", "Unavailable right now.");
       });
   }
   function waterTests(a) {
@@ -3005,10 +3007,8 @@
         year: "numeric",
       });
     const title = '<h2 class="near">' + t("Qualidade da água", "Water quality") + '</h2>';
-    if (!waterBook) {
-      needWaterTests();
-      return title + '<p id="waterTests">' + t("Carregando…", "Loading…") + "</p>";
-    }
+    const waterBook = yearBook("/water-tests-br.json", "#waterTests");
+    if (!waterBook) return title + '<p id="waterTests">' + t("Carregando…", "Loading…") + "</p>";
     const row = waterBook.rows[a.id];
     const [last, piped, pipedBad, other, otherBad, located, again, clean] = row || [];
     const total = piped + other, positives = pipedBad + otherBad;
@@ -3049,6 +3049,88 @@
       a.id + '"' + (open ? " open" : "") + '><summary>' + t("Ver detalhes", "View details") +
       '</summary><p class="explain">' + lines.join('</p><p class="explain">') + "<br>" +
       ext("https://dadosabertos.saude.gov.br/dataset/sisagua-vigilancia-parametros-basicos", t("Fonte: Sisagua", "Source: Sisagua")) +
+      "</p></details></div>";
+  }
+  function waterLoss(a) {
+    const title = '<h2 class="near">' + t("Perda de água", "Water loss") + "</h2>",
+      book = yearBook("/water-loss-cities-br.json", "#waterLoss");
+    if (!book) return title + '<p id="waterLoss">' + t("Carregando…", "Loading…") + "</p>";
+    if (!book.rows[a.id])
+      return title + '<p id="waterLoss">' + t(
+        "Esta cidade não tem uma conta de perda completa em " + book.year + ". Isso não quer dizer que ela não perca água.",
+        "This city has no complete loss figure for " + book.year + ". This does not mean that it loses no water.",
+      ) + "</p>";
+    const [stays, published, liters, enters, passes, untreated, doubt] = book.rows[a.id],
+      whole = (value) => value.toLocaleString(locale()),
+      percent = (value) =>
+        value.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%",
+      // Volumes come in 1,000 m³.
+      million = (value) => {
+        const shown = Number((value / 1000).toPrecision(value >= 100000 ? 3 : 2));
+        return whole(shown) + t(shown < 2 ? " milhão de m³" : " milhões de m³", " million m³");
+      },
+      lost = Math.round(stays),
+      nation = whole(book.liters),
+      caution = untreated ? t(
+        "A água produzida supera a tratada em " + million(untreated) + ". Essa diferença pode estar contada como perda.",
+        "The water produced exceeds the water treated by " + million(untreated) + ". That difference may be counted as lost.",
+      ) : "",
+      // At half of the loss or more, the caution goes next to the percentage.
+      heavy = untreated >= (enters * published) / 200,
+      loss = doubt ? t("A perda publicada é", "The published loss is") : t("A perda é", "The loss is");
+    const summary = doubt
+      ? "<b>" + t("Dado em dúvida", "Figure in doubt") + "</b><br>" +
+        (doubt === 1
+          ? t(
+              "A perda informada é de " + whole(liters) + " litros por dia em cada ligação, mais de três vezes a média do país, " + nation + ". Os volumes informados podem estar errados.",
+              "The reported loss is " + whole(liters) + " liters a day per connection, more than three times the national average, " + nation + ". The reported volumes may be wrong.",
+            )
+          : doubt === 2
+            ? t(
+                "O consumo informado é menos de um terço da média por ligação do país. Os volumes informados podem estar errados.",
+                "The reported use is less than a third of the national average per connection. The reported volumes may be wrong.",
+              )
+            : t(
+                "O que cada empresa de água informou não bate com o total publicado para a cidade. Parte da água pode estar contada duas vezes, ou faltar na conta.",
+                "What each water company reported does not match the total published for the city. Some of the water may be counted twice, or left out.",
+              ))
+      : "<b>" + t(
+          "De cada 100 litros que ficam na cidade, " + (lost || "menos de 1") + (lost > 1 ? " se perdem" : " se perde"),
+          (lost || "Less than 1") + " of every 100 liters that stay in the city " + (lost > 1 ? "are" : "is") + " lost",
+        ) + "</b><br>" + t(
+          "São " + whole(liters) + " litros perdidos por dia em cada ligação de água. A média do país é " + nation + ", e metade das cidades perde menos de " + whole(book.half[1]) + ".",
+          "That is " + whole(liters) + " liters lost a day per water connection. The national average is " + nation + ", and half of the cities lose less than " + whole(book.half[1]) + ".",
+        ) + (heavy && caution ? " " + caution : "");
+    const lines = [
+      t(
+        "Dados de " + book.year + ", informados ao governo federal por quem opera a rede. Não é uma leitura ao vivo.",
+        "Data for " + book.year + ", reported to the federal government by whoever runs the network. Not a live reading.",
+      ),
+      passes
+        ? t(
+            "Entram " + million(enters) + " por ano, e " + million(passes) + " seguem para outra cidade. " + loss + " de " + percent(published) + " do que entra, que é o índice federal, e de " + percent(stays) + " do que fica.",
+            million(enters) + " enter each year, and " + million(passes) + " go on to another city. " + loss + " " + percent(published) + " of what enters, the federal indicator, and " + percent(stays) + " of what stays.",
+          )
+        : t(
+            "Entram " + million(enters) + " por ano. No total publicado para a cidade, nada segue para outra. " + loss + " de " + percent(stays) + ".",
+            million(enters) + " enter each year. The total published for the city shows none going on to another. " + loss + " " + percent(stays) + ".",
+          ),
+    ];
+    if (caution && (doubt || !heavy)) lines.push(caution);
+    if (!doubt) lines.push(t(
+      "Metade das cidades perde menos de " + percent(book.half[0]) + " da água que fica nelas, sem contar as que têm dado em dúvida.",
+      "Half of the cities lose less than " + percent(book.half[0]) + " of the water that stays in them, leaving out those with a figure in doubt.",
+    ));
+    lines.push(t(
+      "Perda soma vazamentos e água usada sem registro, como em medidor antigo ou ligação irregular. Onde se mede pouco, o número pode errar para mais ou para menos.",
+      "Loss adds leaks and water used but not recorded, as with old meters or irregular connections. Where little is measured, the figure can be too high or too low.",
+    ));
+    const before = $("#waterLoss details"),
+      open = before?.open && before.dataset.city === String(a.id);
+    return title + '<div id="waterLoss"><p>' + summary + '</p><details class="projection" data-city="' +
+      a.id + '"' + (open ? " open" : "") + "><summary>" + t("Ver detalhes", "View details") +
+      '</summary><p class="explain">' + lines.join('</p><p class="explain">') + "<br>" +
+      ext("https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa", t("Fonte: SINISA", "Source: SINISA")) +
       "</p></details></div>";
   }
   function outageShare(a) {
@@ -5315,8 +5397,8 @@
       t("Cobertura de energia", "Power coverage") +
       "</button>" +
       (!us && a.k === "city" && a.id ? outageWarn(a) : "") +
-      // Live reports come first. This is a yearly summary.
-      (!us && a.k === "city" && a.id ? waterTests(a) : "");
+      // Live reports come first. These are yearly summaries.
+      (!us && a.k === "city" && a.id ? waterTests(a) + waterLoss(a) : "");
     if (us) $("#coverage").hidden = true;
     else $("#coverage").onclick = utilities;
     $("#back").onclick = clear;
@@ -5581,8 +5663,8 @@
         ) +
         ": " +
         t(
-          "volumes de 2025 informados ao SINISA, o sistema federal de saneamento, pela Cesan (sete cidades da Grande Vitória) e por Sabesp e SAESA (sete cidades do Grande ABC). É um dado anual, não uma leitura ao vivo. Contornos do IBGE.",
-          "volumes for 2025 reported to SINISA, the federal sanitation information system, by Cesan (seven cities of Greater Vitória) and by Sabesp and SAESA (seven cities of Grande ABC). They are yearly figures, not a live reading. Outlines from IBGE.",
+          "volumes de 2025 que as empresas de água informaram ao SINISA, o sistema federal de saneamento. O painel da cidade cobre o país, e o mapa, a Grande Vitória (Cesan) e o Grande ABC (Sabesp e SAESA), com sete cidades cada. É um dado anual, não uma leitura ao vivo. Contornos do IBGE.",
+          "volumes for 2025 that water utilities reported to SINISA, the federal sanitation information system. The panel of a city covers the country, and the map covers Greater Vitória (Cesan) and Grande ABC (Sabesp and SAESA), seven cities each. They are yearly figures, not a live reading. Outlines from IBGE.",
         ) +
         "</p><p>" +
         ext(

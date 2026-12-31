@@ -87,6 +87,8 @@ With Brazil selected, the panel of a city also shows its **drinking water tests*
 
 For 34 calibrated cities in six South and Southeast states of Brazil, the city panel also shows a **wind and power outages** watch: the browser requests today's, tomorrow's and the day-after-tomorrow's NOAA GFS (`gfs_seamless`) peak wind gusts directly from Open-Meteo and compares them against that city's 2024 levels tested on ANEEL records (today uses the 1-day level so an active storm warning does not vanish at midnight). It states explicitly if a forecast day or table is unavailable, never shows quiet days as safe, and never triggers alerts or emails. See [the source notes](docs/SOURCES.md#wind-outage-watch-in-south-and-southeast-brazil) and [the experiment record](docs/experiments/outage-warning/llm-thought-process.md).
 
+Below it, **water loss** says how many of every 100 liters that stay in the city are lost, for 4,681 cities. In another 453 the published figure is out of scale or does not match what the utilities reported, and the panel says that it is in doubt and why. See [the source notes](docs/SOURCES.md#water-loss-in-every-brazilian-city).
+
 ## Animated map
 
 Six original 36-frame Blender animations are served as WebP sheets. The map staggers playback and respects reduced motion. Zooming in reveals individual INPE satellite detections when the feed provides coordinates. Overlapping markers are thinned for legibility.
