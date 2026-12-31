@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { countries, voltages } from "./topics.mjs";
+import { floodPages, paths as flood, title as floodTitle } from "./mucum.mjs";
 
 export const origin = "https://geowatch.cc";
 const plants = JSON.parse(fs.readFileSync("scripts/search/plants.json"));
@@ -65,9 +66,10 @@ export function buildDirectory() {
     route = {},
     crumbs = [],
     image = "globe",
+    own = {},
   ) => {
     if (pages.has(path)) throw Error("Duplicate path " + path);
-    pages.set(path, { title, description, body, route, crumbs, image });
+    pages.set(path, { title, description, body, route, crumbs, image, ...own });
   };
   const maps = (suffix = "") => [
     a("/br" + suffix, "Brasil"),
@@ -81,6 +83,7 @@ export function buildDirectory() {
       list("Explore the map", [
         a("/power-plants", "Power plants"),
         a("/grid", "Transmission grid"),
+        a(flood.en, floodTitle.en),
       ]) +
       para(
         "Search a municipality or US city to inspect nearby reports. Each source updates on its own schedule. Use the timestamps to check how recent a reading is.",
@@ -230,7 +233,10 @@ export function buildDirectory() {
           base + "/" + part,
           cTitle(label),
           desc,
-          para(extra) + topics + infrastructure,
+          para(extra) +
+            (br && key === "river" ? list("Enchentes passadas", [a(flood.pt, floodTitle.pt)]) : "") +
+            topics +
+            infrastructure,
           { [group]: key },
           root,
           image,
@@ -476,6 +482,9 @@ export function buildDirectory() {
       JSON.stringify({ plantIds, cityIds }),
     ];
   }
+  // A past flood is a document of its own, without the map.
+  for (const { path, title, description, crumbs, lang, layout } of floodPages)
+    add(path, title, description, "", { region: "br" }, crumbs, "river", { lang, layout });
   return { pages, files };
 }
 
@@ -495,9 +504,9 @@ export function searchAssets(template) {
   );
   const bands = voltages.map(([part]) => "/grid/" + part);
   for (const [path, page] of pages) {
-    const { description, title, route, body, crumbs, image } = page;
+    const { description, title, route, body, crumbs, image, layout } = page;
     const c = countries[route.region],
-      lang = c?.lang || "en";
+      lang = page.lang || c?.lang || "en";
     const canonical = origin + path;
     addresses.push(canonical);
     const trail = [...(path === "/" ? [] : [["/", "Geowatch"]]), ...crumbs];
@@ -538,6 +547,10 @@ export function searchAssets(template) {
     <meta data-page name="twitter:card" content="summary" />
     <script data-page type="application/ld+json">${json(entity)}</script>
     <script data-page type="application/json" id="mapRoute">${json({ ...route, topics, bands })}</script>`;
+    if (layout) {
+      files[path] = ["text/html", layout(head)];
+      continue;
+    }
     const guide = `<article id="guideContent" lang="${lang}"><nav>${trail.map(([url, label]) => a(url, label)).join(" / ")}</nav><h1>${escape(title.split(" | ")[0])}</h1>${para(description)}${body}</article>`;
     const html = template
       .replace('lang="pt-BR"', 'lang="' + lang + '"')
