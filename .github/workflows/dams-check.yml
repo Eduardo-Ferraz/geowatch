@@ -1,0 +1,33 @@
+name: Dams check
+on:
+  push:
+    branches: ['ci/dams-check']
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: where this machine is
+        run: curl -s -m 20 https://ipinfo.io/country || true
+      - name: read the dams as the workflow of the pull request does
+        run: |
+          mkdir observations
+          time python scripts/dams_br.py --output observations
+          python - <<'P'
+          import json
+          a, b = (json.load(open(f, encoding='utf-8')) for f in ('observations/dams/br.json', 'src/dams-br.json'))
+          x, y = ({r['id']: r for r in c['rows']} for c in (a, b))
+          print('read', a['at'], len(x), '| bundled', b['at'], len(y))
+          print('new', [x[i] for i in x if i not in y], 'gone', [y[i] for i in y if i not in x])
+          print('changed', [(i, {k: (y[i][k], x[i][k]) for k in x[i] if x[i][k] != y[i][k]}) for i in x if i in y and x[i] != y[i]])
+          P
+      - name: unit tests of the reader
+        run: python -m unittest discover -s scripts -p 'test_dams*.py'
