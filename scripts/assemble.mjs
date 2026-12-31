@@ -16,6 +16,7 @@ for (let file of [
   "water-loss.js",
   "waves.js",
   "style.css",
+  "rain-warnings.css",
   "leaflet.css",
   "leaflet.js",
   "licenses.txt",

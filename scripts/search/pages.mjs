@@ -1,3 +1,4 @@
+import { paths as past, rainWarningPages, title as pastTitle } from "./rain-warnings.mjs";
 import fs from "node:fs";
 import { countries, voltages } from "./topics.mjs";
 
@@ -481,6 +482,11 @@ export function buildDirectory() {
 
 export function searchAssets(template) {
   const { pages, files } = buildDirectory();
+  // The study of past rain warnings has pages of its own, without the map.
+  for (const { path, ...page } of rainWarningPages)
+    pages.set(path, { body: "", route: { region: "br" }, image: "alert", ...page });
+  pages.get("/br/weather-warnings").body += list("Avisos passados", [a(past.pt, pastTitle.pt)]);
+  pages.get("/").body += list("Studies", [a(past.en, pastTitle.en)]);
   const addresses = [];
   const topics = Object.fromEntries(
     Object.entries(countries).map(([key, c]) => [
@@ -495,9 +501,9 @@ export function searchAssets(template) {
   );
   const bands = voltages.map(([part]) => "/grid/" + part);
   for (const [path, page] of pages) {
-    const { description, title, route, body, crumbs, image } = page;
+    const { description, title, route, body, crumbs, image, layout } = page;
     const c = countries[route.region],
-      lang = c?.lang || "en";
+      lang = page.lang || c?.lang || "en";
     const canonical = origin + path;
     addresses.push(canonical);
     const trail = [...(path === "/" ? [] : [["/", "Geowatch"]]), ...crumbs];
@@ -538,6 +544,10 @@ export function searchAssets(template) {
     <meta data-page name="twitter:card" content="summary" />
     <script data-page type="application/ld+json">${json(entity)}</script>
     <script data-page type="application/json" id="mapRoute">${json({ ...route, topics, bands })}</script>`;
+    if (layout) {
+      files[path] = ["text/html", layout(head)];
+      continue;
+    }
     const guide = `<article id="guideContent" lang="${lang}"><nav>${trail.map(([url, label]) => a(url, label)).join(" / ")}</nav><h1>${escape(title.split(" | ")[0])}</h1>${para(description)}${body}</article>`;
     const html = template
       .replace('lang="pt-BR"', 'lang="' + lang + '"')
