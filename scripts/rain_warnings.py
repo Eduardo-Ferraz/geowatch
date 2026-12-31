@@ -165,6 +165,14 @@ def clean(messages, shift=3, updates_end=True):
     return out
 
 
+def starts_near(messages):
+    """Of the rain messages with an hour in each year, the share that starts at most 30 minutes from it, with and without the 3 hours off."""
+    near = lambda shift: [(w["sent"].year, abs(w["start"] - w["sent"]) <= HOUR / 2) for w in clean(messages, shift) if w["exact"]]
+    shares = [near(3), near(0)]
+    years = sorted({year for year, _ in shares[0] if year <= LAST_DAY.year})
+    return {y: (sum(year == y for year, _ in shares[0]), *(sum(hit for year, hit in s if year == y) / sum(year == y for year, _ in s) for s in shares)) for y in years}
+
+
 def over(w):
     """When a warning stops: its planned end, or the message that cancels or replaces it if that comes first."""
     return min(w["end"], w["stopped"] or w["end"])
@@ -287,7 +295,11 @@ def main(path=None):
     kinds = Counter((m["event"], m["type"]) for m in messages if "id" in m)
     print("messages about rain:", {k: v for k, v in kinds.items() if k[0] in RAIN})
     print("other messages:", dict(Counter(m["event"] for m in messages if "id" in m and m["event"] not in RAIN)))
+    print("rain messages of each year with the planned start at most 30 minutes from the time sent:")
+    for year, (n, less, label) in starts_near(messages).items():
+        print(f"  {year}: {n} messages, {less:.0%} if 3 hours come off and {label:.0%} if the label is right")
     source = {r["row"]: r for r in rows}
+    warned = lambda r: towns[int(source[r["row"]]["ibge_code"])]
     compared = [{"event": r["event"], "deaths": int(r["deaths"]), "range": (r["start"], r["end"]), "rain": (source[r["row"]]["rain_start"], source[r["row"]]["rain_end"]),
                  "window": f"{datetime.strptime(r['record_date'], '%Y-%m-%d') - timedelta(days=2):%Y-%m-%d %H:%M}"} for r in documented]
     rain = rain_test(compared)
@@ -304,11 +316,24 @@ def main(path=None):
         for other, warnings in again.items():
             changed = [(r["town"], c) for r in documented if (c := classify(warnings[int(source[r["row"]]["ibge_code"])], at(r["start"]), at(r["end"]), level)["class"]) != r[name]]
             print(f"  {other}: {len(changed)} rows change", changed)
+        # The sources do not agree on the day of the landslide of Roca Sales.
+        rest = [r for r in documented if r["town"] != "Roca Sales"]
+        rest_events = largest_of_each_event([{**r, "deaths": int(r["deaths"])} for r in rest])
+        print("  without Roca Sales:", *(f"{sum(r[name] == 'before' for r in some)} of {len(some)}" for some in (rest, rest_events)))
+        # Discussion 19 counts by day.
+        for some in (table, documented):
+            days = [(warned(r), at(r["record_date"] + " 00:00")) for r in some]
+            print(f"  in force at some hour of the recorded day: {sum(classify(w, d, d + 24 * HOUR - timedelta(minutes=1), level)['class'] in ('before', 'during') for w, d in days)} of {len(some)}")
+    print("with the hours that were refused:")
+    for r in rows:
+        if r["check"] == "refused":
+            a, b = (at(r["reader1_" + end] or r["reader2_" + end]) for end in ("start", "end"))
+            print(f"  {r['town']}, {a:%Y-%m-%d %H:%M} to {b:%H:%M}:", {n: classify(warned(r), a, b, k)["class"] for k, n in SHOWN.items()})
     print("hour from the rain, 6 h wider on each side:")
     for r in table:
         if r["group"] == MAIN and not r["start"] and rain["usable"]:
             a, b = at(source[r["row"]]["rain_start"]) - AGREE * HOUR, at(source[r["row"]]["rain_end"]) + AGREE * HOUR
-            print(f"  {r['town']}, {a:%Y-%m-%d %H:%M} to {b:%Y-%m-%d %H:%M}:", {n: classify(towns[int(source[r["row"]]["ibge_code"])], a, b, k)["class"] for k, n in SHOWN.items()})
+            print(f"  {r['town']}, {a:%Y-%m-%d %H:%M} to {b:%Y-%m-%d %H:%M}:", {n: classify(warned(r), a, b, k)["class"] for k, n in SHOWN.items()})
     with open(ROOT / "docs/rain-warnings.csv", "w", encoding="utf-8", newline="") as f:
         out = csv.DictWriter(f, table[0].keys(), lineterminator="\n")
         out.writeheader()
