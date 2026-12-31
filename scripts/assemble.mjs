@@ -60,6 +60,7 @@ for (let file of [
   "tokens.webp",
   "uscountyindex.json",
   "uscounties.json",
+  "uszones.json",
   "us-dme.json",
 ]) {
   const mime = {

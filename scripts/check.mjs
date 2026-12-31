@@ -6724,6 +6724,100 @@ test("CPFL keeps municipalities it spells differently and drops mismatched codes
   );
   assert.equal(rows.map((r) => r.id).join(), "3504602,3509601,4301701");
 });
+test("winter warnings by zone reach the map and other notices without a polygon stay out", async () => {
+  const parse = vm.runInNewContext(
+    (await fs.readFile("src/feeds.mjs", "utf8")).split("export {")[0] +
+      ";usFeed",
+  );
+  const at = Date.parse("2026-12-30T21:20:00Z");
+  const notice = (event, UGC) => ({
+    geometry: null,
+    properties: {
+      event,
+      status: "Actual",
+      effective: "2026-12-30T21:01:00Z",
+      expires: "2026-12-31T05:15:00Z",
+      geocode: { UGC },
+    },
+  });
+  const read = (...features) =>
+    parse("usalert", JSON.stringify({ features }), at).rows;
+  const warnings = ["Blizzard", "Winter Storm", "Ice Storm", "Lake Effect Snow"];
+  assert.deepEqual(
+    [...read(...warnings.map((name) => notice(name + " Warning", ["CAZ323"])))].map(
+      (r) => [r.event, ...r.zones, r.tornado].join(),
+    ),
+    warnings.map((name) => name + " Warning,CAZ323,false"),
+  );
+  for (const event of [
+    "Winter Storm Watch",
+    "Winter Weather Advisory",
+    "High Wind Warning",
+  ])
+    assert.equal(read(notice(event, ["CAZ323"])).length, 0);
+  assert.equal(read(notice("Blizzard Warning", ["CAC039", "PRZ001"])).length, 0);
+});
+test("zone outlines cover the named places, exclude enclaves and report gaps", async () => {
+  const code = await fs.readFile("src/app.js", "utf8");
+  const zones = JSON.parse(await fs.readFile("src/uszones.json", "utf8"));
+  const cut = (a, b) => code.slice(code.indexOf(a), code.indexOf(b));
+  const box = (path) => {
+    const lat = path.map((p) => p[0]),
+      lng = path.map((p) => p[1]);
+    return {
+      getSouth: () => Math.min(...lat),
+      getNorth: () => Math.max(...lat),
+      getWest: () => Math.min(...lng),
+      getEast: () => Math.max(...lng),
+      getCenter: () => ({ lat: 1, lng: 1 }),
+    };
+  };
+  let failed = false,
+    calls = 0;
+  const load = () =>
+    vm.runInNewContext(
+      "const geometry={};" +
+        cut("  function decodeLine(", "  const geometry = {}") +
+        cut("  function inAlert(", "  function overlap(") +
+        cut("  function mapZones(", "  async function usAlerts(") +
+        ";({mapZones,loadZones,inAlert})",
+      {
+        L: { latLngBounds: box },
+        ringBounds: box,
+        get: async () => {
+          calls++;
+          if (failed) throw Error("offline");
+          return zones;
+        },
+      },
+    );
+  const feed = (...codes) => ({ rows: [{ zones: codes }, { id: "polygon", paths: [] }] });
+  const app = load();
+  const yosemite = feed("CAZ323");
+  assert.equal(await app.loadZones(yosemite), true);
+  assert.equal(yosemite.partial, undefined);
+  // Tuolumne Meadows is in the warned zone. Yosemite Valley is in CAZ324, which the warning left out.
+  assert.equal(app.inAlert(yosemite.rows[0], 37.875, -119.35), true);
+  assert.equal(app.inAlert(yosemite.rows[0], 37.745, -119.593), false);
+  const [enclosing, shapes] = Object.entries(zones.zones).find(([, list]) => list.some((q) => q.length > 1));
+  const around = feed(enclosing);
+  app.mapZones(around);
+  assert.deepEqual([...around.rows[0].holes.map((h) => h.length)], shapes.map((q) => q.length - 1));
+  const later = feed("MEZ030", "CAZ999");
+  app.mapZones(later);
+  assert.equal(later.partial, true);
+  assert.ok(later.rows[0].paths.length);
+  assert.equal(await app.loadZones(later), false);
+  assert.equal(calls, 1);
+  assert.equal(await load().loadZones({ rows: [] }), false);
+  assert.equal(await load().loadZones({ error: true }), false);
+  assert.equal(calls, 1);
+  failed = true;
+  const offline = feed("CAZ323");
+  assert.equal(await load().loadZones(offline), true);
+  assert.equal(offline.partial, true);
+  assert.equal(offline.rows[0].paths, undefined);
+});
 test("public alerts keep megaphones without painting regions, including when selected", async () => {
   const code = await fs.readFile("src/app.js", "utf8");
   const alert = {
