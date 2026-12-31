@@ -3471,6 +3471,7 @@ test("Brazilian warnings name the state when CAP omits the municipality", async 
 async function rainPage({
   country = "BR",
   rain,
+  alert,
   zoom = 5,
   edit = (code) => code,
 } = {}) {
@@ -3601,7 +3602,7 @@ async function rainPage({
               ? rain()
               : rain
             : path.startsWith("/api/")
-              ? { rows: [], at: Date.now() }
+              ? (path.startsWith("/api/alert") && alert) || { rows: [], at: Date.now() }
               : path === "/cities.json"
                 ? { 3550308: ["São Paulo", -23.55, -46.63, 11451999] }
                 : ["sp", "ce", "rj", "copel", "cpfl"].map((key) => [
@@ -4417,6 +4418,49 @@ test("Civil Defense ignores repeated coordinates and rejects incomplete download
   const [row] = alerts(xml, Date.parse("2026-01-01T02:00Z"));
   assert.equal(row.paths[0].length, 4);
   assert.equal(alerts(xml, Date.parse("2026-01-01T04:00Z")).length, 0);
+});
+test("a Brazilian alert shows its official instruction once, as published", async () => {
+  const code = await fs.readFile(
+    new URL("../src/feeds.mjs", import.meta.url),
+    "utf8",
+  );
+  const alerts = vm.runInNewContext(code.split("export {")[0] + ";alerts");
+  const now = Date.now(),
+    time = (hours) => new Date(now + hours * 3600000).toISOString(),
+    advice = "* Evite o sol entre 10h e 16h;\n* Beba água.",
+    usual = "Siga as orientações da defesa civil local. Em caso de emergência, ligue 199 ou 193.",
+    long = "Evite áreas alagadas. ".repeat(300).trim(),
+    tag = (name, text) => `<${name}>${text}</${name}>`,
+    calor = tag("description", "Calor.");
+  const cases = {
+    advice: [calor + tag("instruction", advice), "Calor.", advice],
+    usual: [calor + tag("instruction", usual), "Calor.", usual],
+    long: [calor + tag("instruction", long), "Calor.", long],
+    headline: [tag("headline", "Aviso.") + tag("instruction", advice), "Aviso.", advice],
+    same: [tag("description", advice) + tag("instruction", advice), advice],
+    within: [tag("description", "Calor. " + usual) + tag("instruction", usual), "Calor. " + usual],
+    // A kept warning stored before the instruction was read has none either.
+    missing: [calor, "Calor."],
+    empty: [calor + tag("instruction", " "), "Calor."],
+    closed: [calor + "<instruction/>", "Calor."],
+    markup: [calor + tag("instruction", "&lt;img src=x&gt; 5 &amp; 6"), "Calor.", "&lt;img src=x&gt; 5 &amp; 6"],
+  };
+  const entries = Object.entries(cases).map(
+    ([id, [text]]) =>
+      `<entry><identifier>${id}</identifier><status>Actual</status><scope>Public</scope><msgType>Alert</msgType><sent>${time(-1)}</sent><expires>${time(5)}</expires>${text}<polygon>-20,-40 -21,-41 -21,-40 -20,-40</polygon></entry>`,
+  );
+  const rows = alerts("<feed>" + entries.join("") + "</feed>", now);
+  assert.equal(rows.length, entries.length);
+  const page = await rainPage({ alert: { at: now, rows } });
+  for (const [id, [, ...expected]] of Object.entries(cases)) {
+    page.open("alert" + id);
+    const [body] = page.html("#main").split("<b>Valid until ");
+    assert.deepEqual(
+      [...body.matchAll(/<p(?: [^>]*)?>([^]*?)<\/p>/g)].map(([, text]) => text),
+      expected,
+      id,
+    );
+  }
 });
 test("alert geometry is transmitted without rounding or missing vertices", async () => {
   const code = await fs.readFile(

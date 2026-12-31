@@ -4142,7 +4142,11 @@
       (note ? "<p>" + note + "</p>" : "") +
       "<p>" +
       esc(a.text) +
-      "</p><b>" +
+      "</p>" +
+      (a.instruction
+        ? '<p class="instruction">' + esc(a.instruction) + "</p>"
+        : "") +
+      "<b>" +
       t("Válido até ", "Valid until ") +
       stamp(a.end) +
       "</b><p>" +

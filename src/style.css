@@ -2002,6 +2002,10 @@ main p.explain {
   color: var(--muted);
   font-size: 13px;
 }
+main p.instruction {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
 @media (prefers-reduced-motion: reduce) {
   .sculpt,
   .scene.selected:after,
