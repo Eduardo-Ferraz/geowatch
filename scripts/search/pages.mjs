@@ -1,3 +1,4 @@
+import { paths as past, rainWarningPages, title as pastTitle } from "./rain-warnings.mjs";
 import fs from "node:fs";
 import { countries, voltages } from "./topics.mjs";
 import { floodPages, paths as flood, title as floodTitle } from "./mucum.mjs";
@@ -490,6 +491,11 @@ export function buildDirectory() {
 
 export function searchAssets(template) {
   const { pages, files } = buildDirectory();
+  // The study of past rain warnings has pages of its own, without the map.
+  for (const { path, ...page } of rainWarningPages)
+    pages.set(path, { body: "", route: { region: "br" }, image: "alert", ...page });
+  pages.get("/br/weather-warnings").body += list("Avisos passados", [a(past.pt, pastTitle.pt)]);
+  pages.get("/").body += list("Studies", [a(past.en, pastTitle.en)]);
   const addresses = [];
   const topics = Object.fromEntries(
     Object.entries(countries).map(([key, c]) => [

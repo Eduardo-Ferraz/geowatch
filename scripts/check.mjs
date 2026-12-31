@@ -7640,6 +7640,115 @@ test("INMET warnings keep the official words in Portuguese and are served to the
   assert.match(code, /credentials: "omit"/);
   assert.match(code, /referrerPolicy: "no-referrer"/);
 });
+// Expected values here were worked out by hand from docs/rain-warnings.csv.
+const beforeAfter = { pt: "br/weather-warnings/before-or-after", en: "weather-warnings/before-or-after" };
+const beforeAfterPage = async (lang) => {
+  const response = await request(beforeAfter[lang]);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const rows = Object.fromEntries(
+    [...html.matchAll(/<details id="(r\d\d)">([\s\S]*?)<\/details>/g)].map(([, id, row]) => [id, row]),
+  );
+  return { html, rows };
+};
+const words = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const answers = (row) =>
+  ["any", "orange_or_red", "red"].map((level) => row.match(new RegExp(`<span class="${level}">([^<]*)</span>`))[1]);
+test("the rain warning page puts a warning before, over or after the hours of a disaster as the clock does", async () => {
+  const { rows } = await beforeAfterPage("en"),
+    { rows: pt } = await beforeAfterPage("pt");
+  // Petrópolis: between 17:00 and 20:00 on 15 February 2022. Yellow was sent at 10:25 and orange at 10:19 the next day.
+  assert.deepEqual(answers(rows.r01), ["6.6 to 9.6 h before", "Sent after", "None in force"]);
+  assert.deepEqual(answers(pt.r01), ["6,6 a 9,6 h antes", "Enviado depois", "Nenhum em vigor"]);
+  // The line of time has 84 hours, from 48 before the earliest hour of the disaster to 36 after it.
+  assert.match(rows.r01, /<i class="range" style="left:57.14%;width:3.57%">/);
+  assert.match(rows.r01, /<i class="yellow" style="left:49.35%;width:28.04%">/);
+  assert.match(rows.r01, /<b class="yellow" style="left:49.31%">/);
+  assert.match(rows.r01, /<b class="orange" style="left:77.76%">/);
+  // Mimoso do Sul: from 18:00 on 22 March 2024 to 06:00. Red was sent at 09:43 on 20 March, off the line, for hours that start 18 before.
+  assert.deepEqual(answers(rows.r07), ["56.3 to 68.3 h before", "56.3 to 68.3 h before", "56.3 to 68.3 h before"]);
+  assert.match(rows.r07, /<i class="red" style="left:35.71%;width:40%">/);
+  assert.equal([...rows.r07.matchAll(/<b class="red"/g)].length, 1);
+  for (const row of Object.values(rows))
+    for (const [, left, width] of row.matchAll(/left:([-\d.]+)%;width:([-\d.]+)%/g))
+      assert.ok(+left >= 0 && +width > 0 && +left + +width <= 100.01, row.slice(0, 200));
+});
+test("a rain disaster without a known hour is never shown as before or after a warning", async () => {
+  for (const [lang, unknown] of [["en", "Hour not known"], ["pt", "Hora desconhecida"]]) {
+    const { html, rows } = await beforeAfterPage(lang);
+    assert.equal(Object.keys(rows).length, 34);
+    const quiet = Object.entries(rows).filter(([, row]) => answers(row).includes(unknown));
+    // Seven river floods, three slides and floods without an accepted hour, and two seasonal floods.
+    assert.deepEqual(
+      quiet.map(([id]) => id).sort(),
+      ["r05", "r08", "r10", "r11", "r15", "r19", "r23", "r24", "r30", "r31", "r33", "r34"],
+    );
+    for (const [id, row] of quiet) {
+      assert.deepEqual(answers(row), [unknown, unknown, unknown], id);
+      assert.match(row, /<i class="day" style="left:57.14%;width:28.57%">/, id);
+      assert.doesNotMatch(row, /class="range"/, id);
+    }
+    const [first] = html.matchAll(/<section class="group"[\s\S]*?<\/section>/g);
+    assert.equal([...first[0].matchAll(/<details/g)].length, 21);
+  }
+});
+test("the counts of rain warnings stand beside those of ordinary days", async () => {
+  const { html } = await beforeAfterPage("en"),
+    levels = Object.fromEntries(
+      [...html.matchAll(/<label for="(any|orange_or_red|red)">([\s\S]*?)<\/label>/g)].map(([, id, text]) => [id, words(text)]),
+    );
+  assert.match(levels.any, /21 of 21 .*52% /);
+  assert.match(levels.orange_or_red, /15 of 21 .*20% /);
+  assert.match(levels.red, /13 of 21 .*1\.4% /);
+  // Only the largest disaster of each of the 15 spells of rain, and the 95% intervals.
+  const table = words(html.match(/<table id="counts">[\s\S]*?<\/table>/)[0]);
+  assert.match(table, /21 of 21 85 to 100% 15 of 15 80 to 100% 52%/);
+  assert.match(table, /15 of 21 50 to 86% 9 of 15 36 to 80% 20%/);
+  assert.match(table, /13 of 21 41 to 79% 7 of 15 25 to 70% 1\.4%/);
+});
+test("the text of each rain disaster lists its warnings as they were sent", async () => {
+  const { html, rows } = await beforeAfterPage("en"),
+    { html: pt } = await beforeAfterPage("pt");
+  for (const page of [html, pt]) assert.equal([...page.matchAll(/href="https:\/\/avisos\.inmet\.gov\.br\/\d+"/g)].length, 312);
+  const line = (row, number) => words(row.match(new RegExp(`<tr>(?:(?!</tr>)[\\s\\S])*/${number}"[\\s\\S]*?</tr>`))[0]);
+  assert.equal(line(rows.r01, 37827), "37827 Yellow 15 Feb, 10:25 15 Feb, 10:27 to 16 Feb, 10:00");
+  // Canceled or replaced before its start, and one whose file has no hour.
+  assert.equal(line(rows.r22, 41607), "41607 Orange 28 Dec, 09:48 Never");
+  assert.equal(line(rows.r09, 47241), "47241 Red 30 Apr, by 09:55 30 Apr, 09:55 to 30 Apr, 10:21");
+  assert.match(words(rows.r01), /Between 17:00 and 20:00 on 15 Feb 2022/);
+  assert.match(words(rows.r07), /Between 18:00 on 22 Mar 2024 and 06:00 on 23 Mar 2024/);
+  for (const row of Object.values(rows)) assert.doesNotMatch(row, /undefined|NaN|Invalid/);
+});
+test("the rain warning page says what an hour is, which day is contested and that no person has checked it", async () => {
+  const { html, rows } = await beforeAfterPage("en"),
+    { html: pt, rows: linhas } = await beforeAfterPage("pt");
+  // Seven records with an hour, and two without one, carry another day than the one the sources give. Jaboatão: record of 29 May 2022, landslides on the 28th.
+  const other = (rows, text) => Object.entries(rows).filter(([, row]) => words(row).includes(text)).map(([id]) => id).sort();
+  const moved = ["r02", "r03", "r04", "r08", "r09", "r13", "r19", "r21", "r32"];
+  assert.deepEqual(other(rows, "The official record is dated"), moved);
+  assert.deepEqual(other(linhas, "O registro oficial é de"), moved);
+  assert.match(words(rows.r02), /28 May 2022\. Two readers found this hour\. The official record is dated 29 May\./);
+  assert.match(words(rows.r02), /orange or red on 19% and red on 0%\./);
+  // These deaths were confirmed on the 5th. The official record says the 6th, a day without a warning in force.
+  assert.match(words(rows.r08), /The official record is dated 6 September, but the governor had already confirmed deaths in the town on the 5th/);
+  // The survey and the mayor give different days for Roca Sales.
+  assert.match(words(rows.r09), /geological survey dates the landslide to 2 May\. The mayor and news of 30 April/);
+  assert.match(words(html), /for the event that killed most people in the town/);
+  assert.match(words(html), /No person has checked these hours yet\./);
+  assert.match(words(pt), /Nenhuma pessoa conferiu essas horas ainda\./);
+  // The first sentence, which search results also show, does not leave out how common a warning is.
+  for (const [page, half] of [[html, "about half of ordinary days"], [pt, "cerca de metade dos dias comuns"]])
+    assert.ok(page.match(/<meta data-page name="description" content="([^"]*)"/)[1].includes(half));
+  // The file of 86 MB is not a surprise.
+  assert.match(words(rows.r27), /atlasdigital\.mdr\.gov\.br \(CSV, 86 MB\)/);
+});
+test("a reader of the current weather warnings can reach the past ones", async () => {
+  const code = await fs.readFile("src/inmet.js", "utf8");
+  for (const path of Object.values(beforeAfter)) assert.ok(code.includes(`"/${path}"`), path);
+  for (const [from, to] of [["br/weather-warnings", beforeAfter.pt], ["", beforeAfter.en], [beforeAfter.pt, beforeAfter.en], [beforeAfter.en, beforeAfter.pt]])
+    assert.ok((await (await request(from)).text()).includes(`<a href="/${to}"`), from);
+  assert.equal((await request("rain-warnings.css")).headers.get("content-type"), "text/css; charset=UTF-8");
+});
 const smokeModule = async (extra = {}) => {
   const env = { window: {}, Date, ...extra };
   vm.runInNewContext(await fs.readFile("src/smoke.js", "utf8"), env);
