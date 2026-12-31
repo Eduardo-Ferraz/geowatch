@@ -7404,6 +7404,8 @@ test("the text of each rain disaster lists its warnings as they were sent", asyn
   for (const row of Object.values(rows)) assert.doesNotMatch(row, /undefined|NaN|Invalid/);
 });
 test("a reader of the current weather warnings can reach the past ones", async () => {
+  const code = await fs.readFile("src/inmet.js", "utf8");
+  for (const path of Object.values(beforeAfter)) assert.ok(code.includes(`"/${path}"`), path);
   for (const [from, to] of [["br/weather-warnings", beforeAfter.pt], ["", beforeAfter.en], [beforeAfter.pt, beforeAfter.en], [beforeAfter.en, beforeAfter.pt]])
     assert.ok((await (await request(from)).text()).includes(`<a href="/${to}"`), from);
   assert.equal((await request("rain-warnings.css")).headers.get("content-type"), "text/css; charset=UTF-8");

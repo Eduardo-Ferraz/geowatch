@@ -2143,7 +2143,7 @@
     if (!inmetOn) inmet = inmet?.remove();
     try {
       if (inmetOn && !window.geowatchInmet)
-        await import("/inmet.js?v=2" + (inmetAttempt ? "&retry=" + inmetAttempt : ""));
+        await import("/inmet.js?v=3" + (inmetAttempt ? "&retry=" + inmetAttempt : ""));
       if (inmetOn && !inmet)
         inmet = window.geowatchInmet(map, { t, esc, stamp, dialog });
     } catch {
