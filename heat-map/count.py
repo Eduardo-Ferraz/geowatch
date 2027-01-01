@@ -152,8 +152,8 @@ def write(file, title, counts, groups, p, names, between, belongs):
         table.writerow(("kind", "code", "name", "percent", "low", "high", "deaths", "hot_days", "shown_area", "shown_code", "shown_percent", "shown_low", "shown_high", "words", "words_if_above_1"))
         for kind, v in counts.items():
             for g, a in v.items():
-                # no number of deaths: the small ones could be found by subtracting one area from another
-                line = [kind, g, names.get(g) or between.get(g) or g, *([f"{x:.2f}" for x in a[:3]] if a[3] >= 100 else [""] * 3), "100 or more" if a[3] >= 100 else "under 100", int(p["pairs"][groups[kind][g]].sum())]
+                # no number of deaths, and one decimal: the small ones could be found by subtracting one area from another
+                line = [kind, g, names.get(g) or between.get(g) or g, *([f"{x:.1f}" for x in a[:3]] if a[3] >= 100 else [""] * 3), "100 or more" if a[3] >= 100 else "under 100", int(p["pairs"][groups[kind][g]].sum())]
                 if kind == "region":
                     ways = (("region", g), ("intermediate", belongs[g][0]), ("state", belongs[g][1]))
                     best = next(((k, c) for k, c in ways if precise(counts[k][c])), None)
@@ -162,7 +162,7 @@ def write(file, title, counts, groups, p, names, between, belongs):
                     used[best[0] if best else "none"] += 1
                     said[both[0]] += 1
                     said1[both[1]] += 1
-                    line += [*(best or ("none", "")), *([f"{x:.2f}" for x in a[:3]] if best else [""] * 3), *both]
+                    line += [*(best or ("none", "")), *([f"{x:.1f}" for x in a[:3]] if best else [""] * 3), *both]
                 table.writerow(line)
     counted = lambda c: ", ".join(f"{k} {n}" for k, n in sorted(c.items()))
     print(f"::notice::{title}, areas shown: {counted(used)}; words: {counted(said)}; words if a rise must start above 1%: {counted(said1)}")

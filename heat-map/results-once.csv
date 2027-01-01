@@ -1,671 +1,671 @@
 kind,code,name,percent,low,high,deaths,hot_days,shown_area,shown_code,shown_percent,shown_low,shown_high,words,words_if_above_1
-region,110001,Porto Velho,3.65,-0.78,8.07,100 or more,174,region,110001,3.65,-0.78,8.07,cannot tell,cannot tell
-region,110002,Ariquemes,3.74,-7.02,13.62,100 or more,188,intermediate,1101,3.23,-1.31,8.12,cannot tell,cannot tell
-region,110003,Jaru,0.15,-9.84,10.14,100 or more,180,intermediate,1101,3.23,-1.31,8.12,cannot tell,cannot tell
-region,110004,Ji-Paraná,7.16,0.97,13.34,100 or more,172,intermediate,1102,5.94,1.82,10.85,more deaths,more deaths
-region,110005,Cacoal,2.05,-4.82,9.22,100 or more,163,intermediate,1102,5.94,1.82,10.85,more deaths,more deaths
-region,110006,Vilhena,11.60,0.63,23.99,100 or more,157,intermediate,1102,5.94,1.82,10.85,more deaths,more deaths
-region,120001,Rio Branco,-0.10,-5.09,5.18,100 or more,175,intermediate,1201,-0.18,-4.49,4.52,no clear rise,no clear rise
-region,120002,Brasiléia,1.12,-15.77,20.51,100 or more,159,intermediate,1201,-0.18,-4.49,4.52,no clear rise,no clear rise
-region,120003,Sena Madureira,-2.60,-19.82,17.07,100 or more,167,intermediate,1201,-0.18,-4.49,4.52,no clear rise,no clear rise
-region,120004,Cruzeiro do Sul,-1.29,-11.28,8.70,100 or more,160,state,AC,-0.22,-4.09,3.65,no clear rise,no clear rise
-region,120005,Tarauacá,1.12,-14.29,17.61,100 or more,175,state,AC,-0.22,-4.09,3.65,no clear rise,no clear rise
-region,130001,Manaus,5.45,2.62,8.43,100 or more,194,region,130001,5.45,2.62,8.43,more deaths,more deaths
-region,130002,São Gabriel da Cachoeira,-1.01,-14.28,12.89,100 or more,201,intermediate,1301,5.61,2.67,8.58,more deaths,more deaths
-region,130003,Coari,6.55,-5.64,17.66,100 or more,186,intermediate,1301,5.61,2.67,8.58,more deaths,more deaths
-region,130004,Manacapuru,14.38,4.21,26.14,100 or more,201,intermediate,1301,5.61,2.67,8.58,more deaths,more deaths
-region,130005,Tefé,3.52,-9.03,16.48,100 or more,183,state,AM,4.78,2.45,7.65,more deaths,more deaths
-region,130006,Tabatinga,4.67,-6.12,19.37,100 or more,189,state,AM,4.78,2.45,7.65,more deaths,more deaths
-region,130007,Eirunepé,-15.06,-26.65,-0.78,100 or more,181,state,AM,4.78,2.45,7.65,more deaths,more deaths
-region,130008,Lábrea,13.40,-0.05,25.43,100 or more,174,state,AM,4.78,2.45,7.65,more deaths,more deaths
-region,130009,Manicoré,2.98,-11.39,19.75,100 or more,169,state,AM,4.78,2.45,7.65,more deaths,more deaths
-region,130010,Parintins,2.43,-10.11,14.13,100 or more,201,state,AM,4.78,2.45,7.65,more deaths,more deaths
-region,130011,Itacoatiara,1.67,-8.08,13.89,100 or more,195,state,AM,4.78,2.45,7.65,more deaths,more deaths
-region,140001,Boa Vista,-0.40,-5.19,4.38,100 or more,202,region,140001,-0.40,-5.19,4.38,no clear rise,no clear rise
-region,140002,Pacaraima,-0.54,-17.33,20.78,100 or more,207,intermediate,1401,-0.42,-4.96,4.12,no clear rise,no clear rise
-region,140003,Rorainópolis,1.44,-15.18,18.07,100 or more,197,state,RR,-0.55,-4.93,4.21,no clear rise,no clear rise
-region,140004,Caracaraí,,,,under 100,190,state,RR,-0.55,-4.93,4.21,no clear rise,no clear rise
-region,150001,Belém,0.69,-1.61,2.87,100 or more,185,region,150001,0.69,-1.61,2.87,no clear rise,no clear rise
-region,150002,Cametá,2.90,-5.16,10.97,100 or more,189,intermediate,1501,0.85,-1.35,3.01,no clear rise,no clear rise
-region,150003,Abaetetuba,1.42,-5.61,8.57,100 or more,184,intermediate,1501,0.85,-1.35,3.01,no clear rise,no clear rise
-region,150004,Castanhal,4.66,0.28,9.04,100 or more,202,region,150004,4.66,0.28,9.04,more deaths,cannot tell
-region,150005,Bragança,5.69,-1.54,14.58,100 or more,138,intermediate,1502,3.21,0.37,6.05,more deaths,cannot tell
-region,150006,Capanema,2.74,-5.26,12.15,100 or more,143,intermediate,1502,3.21,0.37,6.05,more deaths,cannot tell
-region,150007,Paragominas,0.51,-6.60,9.09,100 or more,199,intermediate,1502,3.21,0.37,6.05,more deaths,cannot tell
-region,150008,Capitão Poço,-1.54,-11.21,8.14,100 or more,189,intermediate,1502,3.21,0.37,6.05,more deaths,cannot tell
-region,150009,Marabá,0.74,-3.53,5.02,100 or more,192,region,150009,0.74,-3.53,5.02,cannot tell,cannot tell
-region,150010,Parauapebas,4.34,-2.09,10.78,100 or more,178,intermediate,1503,2.57,-0.55,5.75,cannot tell,cannot tell
-region,150011,Tucuruí,4.56,-3.86,12.58,100 or more,194,intermediate,1503,2.57,-0.55,5.75,cannot tell,cannot tell
-region,150012,Redenção,6.15,-0.80,13.09,100 or more,178,state,PA,2.25,0.72,3.86,more deaths,no clear rise
-region,150013,Tucumã - São Félix do Xingu,2.36,-10.39,14.24,100 or more,173,state,PA,2.25,0.72,3.86,more deaths,no clear rise
-region,150014,Xinguara,-2.66,-13.60,8.28,100 or more,169,state,PA,2.25,0.72,3.86,more deaths,no clear rise
-region,150015,Santarém,7.66,2.88,12.44,100 or more,193,region,150015,7.66,2.88,12.44,more deaths,more deaths
-region,150016,Itaituba,1.16,-5.27,7.58,100 or more,198,intermediate,1505,5.80,2.34,9.26,more deaths,more deaths
-region,150017,Oriximiná,7.37,-0.62,15.35,100 or more,208,intermediate,1505,5.80,2.34,9.26,more deaths,more deaths
-region,150018,Altamira,-1.56,-7.07,5.44,100 or more,192,state,PA,2.25,0.72,3.86,more deaths,no clear rise
-region,150019,Almeirim - Porto de Moz,5.28,-16.40,24.50,100 or more,199,state,PA,2.25,0.72,3.86,more deaths,no clear rise
-region,150020,Breves,9.56,0.03,20.12,100 or more,202,state,PA,2.25,0.72,3.86,more deaths,no clear rise
-region,150021,Soure-Salvaterra,-6.31,-16.53,3.03,100 or more,200,state,PA,2.25,0.72,3.86,more deaths,no clear rise
-region,160001,Macapá,1.00,-4.08,6.44,100 or more,182,state,AP,1.58,-3.05,6.45,cannot tell,cannot tell
-region,160002,Laranjal do Jari,5.96,-9.66,25.21,100 or more,191,state,AP,1.58,-3.05,6.45,cannot tell,cannot tell
-region,160003,Oiapoque,5.03,-13.18,21.53,100 or more,197,state,AP,1.58,-3.05,6.45,cannot tell,cannot tell
-region,160004,Porto Grande,2.04,-17.12,21.19,100 or more,192,state,AP,1.58,-3.05,6.45,cannot tell,cannot tell
-region,170001,Palmas,11.41,3.66,19.01,100 or more,186,none,,,,,cannot tell,cannot tell
-region,170002,Porto Nacional,14.31,1.60,26.52,100 or more,177,none,,,,,cannot tell,cannot tell
-region,170003,Paraíso do Tocantins,2.80,-6.40,11.99,100 or more,184,none,,,,,cannot tell,cannot tell
-region,170004,Miracema do Tocantins,-6.47,-20.36,7.36,100 or more,187,none,,,,,cannot tell,cannot tell
-region,170005,Araguaína,2.87,-5.50,10.13,100 or more,190,intermediate,1702,3.62,-0.91,8.22,cannot tell,cannot tell
-region,170006,Guaraí,3.85,-7.88,15.57,100 or more,178,intermediate,1702,3.62,-0.91,8.22,cannot tell,cannot tell
-region,170007,Colinas do Tocantins,10.35,-3.71,24.76,100 or more,191,intermediate,1702,3.62,-0.91,8.22,cannot tell,cannot tell
-region,170008,Tocantinópolis,14.70,-2.82,35.58,100 or more,186,intermediate,1702,3.62,-0.91,8.22,cannot tell,cannot tell
-region,170009,Araguatins,-2.62,-10.85,5.62,100 or more,186,intermediate,1702,3.62,-0.91,8.22,cannot tell,cannot tell
-region,170010,Gurupi,13.09,4.26,22.94,100 or more,180,none,,,,,cannot tell,cannot tell
-region,170011,Dianópolis,2.25,-14.90,19.33,100 or more,167,none,,,,,cannot tell,cannot tell
-region,210001,São Luís,-0.73,-3.26,2.03,100 or more,203,region,210001,-0.73,-3.26,2.03,no clear rise,no clear rise
-region,210002,Pinheiro,-2.77,-9.44,2.86,100 or more,197,intermediate,2101,0.25,-1.63,2.30,no clear rise,no clear rise
-region,210003,Chapadinha,0.87,-5.80,7.55,100 or more,194,intermediate,2101,0.25,-1.63,2.30,no clear rise,no clear rise
-region,210004,Itapecuru Mirim,6.93,0.01,13.86,100 or more,202,intermediate,2101,0.25,-1.63,2.30,no clear rise,no clear rise
-region,210005,Viana,-1.83,-9.09,4.62,100 or more,198,intermediate,2101,0.25,-1.63,2.30,no clear rise,no clear rise
-region,210006,Barreirinhas,10.66,-2.19,23.51,100 or more,179,intermediate,2101,0.25,-1.63,2.30,no clear rise,no clear rise
-region,210007,Tutóia - Araioses,12.36,2.09,21.69,100 or more,196,intermediate,2101,0.25,-1.63,2.30,no clear rise,no clear rise
-region,210008,Cururupu,-5.99,-14.17,2.19,100 or more,202,intermediate,2101,0.25,-1.63,2.30,no clear rise,no clear rise
-region,210009,Santa Inês,-2.22,-6.57,2.13,100 or more,210,region,210009,-2.22,-6.57,2.13,no clear rise,no clear rise
-region,210010,Bacabal,5.59,0.18,10.12,100 or more,204,intermediate,2102,1.28,-1.87,4.26,no clear rise,no clear rise
-region,210011,Governador Nunes Freire,-1.30,-10.33,7.72,100 or more,193,intermediate,2102,1.28,-1.87,4.26,no clear rise,no clear rise
-region,210012,Pedreiras,2.66,-3.84,9.16,100 or more,203,intermediate,2102,1.28,-1.87,4.26,no clear rise,no clear rise
-region,210013,Caxias,4.21,-2.72,11.18,100 or more,196,intermediate,2103,5.03,0.11,9.48,more deaths,cannot tell
-region,210014,Timon,9.03,0.01,17.11,100 or more,197,intermediate,2103,5.03,0.11,9.48,more deaths,cannot tell
-region,210015,Codó,1.67,-5.02,8.92,100 or more,205,intermediate,2103,5.03,0.11,9.48,more deaths,cannot tell
-region,210016,Presidente Dutra,5.58,-1.63,14.05,100 or more,186,state,MA,2.82,1.49,4.10,more deaths,more deaths
-region,210017,São João dos Patos,11.88,2.87,21.38,100 or more,186,state,MA,2.82,1.49,4.10,more deaths,more deaths
-region,210018,Colinas,2.81,-11.46,21.30,100 or more,179,state,MA,2.82,1.49,4.10,more deaths,more deaths
-region,210019,Imperatriz,5.89,1.81,9.96,100 or more,195,region,210019,5.89,1.81,9.96,more deaths,more deaths
-region,210020,Barra do Corda,5.20,-2.80,15.38,100 or more,187,intermediate,2105,7.57,4.08,10.79,more deaths,more deaths
-region,210021,Açailândia,10.24,1.94,18.61,100 or more,188,intermediate,2105,7.57,4.08,10.79,more deaths,more deaths
-region,210022,Balsas,11.93,3.25,20.56,100 or more,187,intermediate,2105,7.57,4.08,10.79,more deaths,more deaths
-region,220001,Teresina,4.47,0.79,7.95,100 or more,197,region,220001,4.47,0.79,7.95,more deaths,cannot tell
-region,220002,Amarante - Água Branca - Regeneração,10.47,3.58,17.37,100 or more,195,intermediate,2201,6.06,2.91,8.96,more deaths,more deaths
-region,220003,Campo Maior,4.38,-4.28,13.11,100 or more,196,intermediate,2201,6.06,2.91,8.96,more deaths,more deaths
-region,220004,Valença do Piauí,16.15,3.42,27.29,100 or more,190,intermediate,2201,6.06,2.91,8.96,more deaths,more deaths
-region,220005,Barras,9.24,-1.74,22.02,100 or more,205,intermediate,2201,6.06,2.91,8.96,more deaths,more deaths
-region,220006,Parnaíba,-0.01,-7.02,6.71,100 or more,192,intermediate,2202,2.62,-1.64,6.81,cannot tell,cannot tell
-region,220007,Piripiri,2.48,-4.23,9.35,100 or more,176,intermediate,2202,2.62,-1.64,6.81,cannot tell,cannot tell
-region,220008,Esperantina,8.44,-0.56,17.90,100 or more,199,intermediate,2202,2.62,-1.64,6.81,cannot tell,cannot tell
-region,220009,Picos,7.26,1.21,12.68,100 or more,181,intermediate,2203,10.04,5.13,14.62,more deaths,more deaths
-region,220010,Paulistana,23.27,10.27,36.93,100 or more,195,intermediate,2203,10.04,5.13,14.62,more deaths,more deaths
-region,220011,Oeiras,4.62,-6.01,17.08,100 or more,186,intermediate,2203,10.04,5.13,14.62,more deaths,more deaths
-region,220012,Simplício Mendes,16.05,1.40,30.70,100 or more,179,intermediate,2203,10.04,5.13,14.62,more deaths,more deaths
-region,220013,São Raimundo Nonato,20.17,7.33,33.01,100 or more,180,state,PI,6.86,4.48,8.98,more deaths,more deaths
-region,220014,São João do Piauí,14.41,-0.38,33.16,100 or more,175,state,PI,6.86,4.48,8.98,more deaths,more deaths
-region,220015,Corrente,9.73,-0.36,19.81,100 or more,177,state,PI,6.86,4.48,8.98,more deaths,more deaths
-region,220016,Bom Jesus,11.26,-0.25,24.92,100 or more,181,state,PI,6.86,4.48,8.98,more deaths,more deaths
-region,220017,Floriano,5.92,-1.53,13.36,100 or more,186,state,PI,6.86,4.48,8.98,more deaths,more deaths
-region,220018,Uruçuí,12.71,-1.16,30.61,100 or more,193,state,PI,6.86,4.48,8.98,more deaths,more deaths
-region,220019,Canto do Buriti,6.27,-6.93,20.14,100 or more,181,state,PI,6.86,4.48,8.98,more deaths,more deaths
-region,230001,Fortaleza,1.68,0.14,3.22,100 or more,170,region,230001,1.68,0.14,3.22,more deaths,no clear rise
-region,230002,Itapipoca,4.59,-1.50,10.95,100 or more,164,intermediate,2301,1.81,0.40,3.25,more deaths,no clear rise
-region,230003,Redenção-Acarape,1.08,-5.03,7.19,100 or more,156,intermediate,2301,1.81,0.40,3.25,more deaths,no clear rise
-region,230004,Canindé,2.77,-4.55,10.75,100 or more,137,intermediate,2301,1.81,0.40,3.25,more deaths,no clear rise
-region,230005,Itapagé,0.38,-7.55,8.32,100 or more,154,intermediate,2301,1.81,0.40,3.25,more deaths,no clear rise
-region,230006,Quixadá,9.81,4.06,16.21,100 or more,160,intermediate,2302,4.73,1.57,8.12,more deaths,more deaths
-region,230007,Russas - Limoeiro do Norte,4.06,-0.79,8.94,100 or more,211,region,230007,4.06,-0.79,8.94,cannot tell,cannot tell
-region,230008,Aracati,-3.50,-11.01,4.91,100 or more,187,intermediate,2302,4.73,1.57,8.12,more deaths,more deaths
-region,230009,Iguatu,5.52,0.99,10.06,100 or more,198,region,230009,5.52,0.99,10.06,more deaths,cannot tell
-region,230010,Icó,9.18,0.01,19.13,100 or more,193,intermediate,2303,6.46,2.60,10.75,more deaths,more deaths
-region,230011,Juazeiro do Norte,5.75,2.71,8.78,100 or more,181,region,230011,5.75,2.71,8.78,more deaths,more deaths
-region,230012,Brejo Santo,5.98,-0.56,12.52,100 or more,188,intermediate,2304,5.79,3.04,8.54,more deaths,more deaths
-region,230013,Crateús,3.46,-1.55,8.47,100 or more,193,intermediate,2305,6.54,2.13,10.95,more deaths,more deaths
-region,230014,Tauá,15.90,6.53,25.57,100 or more,175,intermediate,2305,6.54,2.13,10.95,more deaths,more deaths
-region,230015,Sobral,3.62,-1.45,8.60,100 or more,180,intermediate,2306,3.46,0.35,6.33,more deaths,cannot tell
-region,230016,São Benedito - Ipu - Guaraciaba do Norte - Tianguá,1.03,-3.22,5.28,100 or more,199,region,230016,1.03,-3.22,5.28,cannot tell,cannot tell
-region,230017,Acaraú,5.26,-1.84,12.98,100 or more,178,intermediate,2306,3.46,0.35,6.33,more deaths,cannot tell
-region,230018,Camocim,8.33,0.26,16.39,100 or more,183,intermediate,2306,3.46,0.35,6.33,more deaths,cannot tell
-region,240001,Natal,4.43,1.51,7.07,100 or more,180,region,240001,4.43,1.51,7.07,more deaths,more deaths
-region,240002,Santo Antônio - Passa e Fica - Nova Cruz,-3.37,-11.01,4.27,100 or more,158,intermediate,2401,4.48,1.86,6.68,more deaths,more deaths
-region,240003,Canguaretama,9.99,-2.31,22.13,100 or more,161,intermediate,2401,4.48,1.86,6.68,more deaths,more deaths
-region,240004,Santa Cruz,5.85,-7.94,19.79,100 or more,161,intermediate,2401,4.48,1.86,6.68,more deaths,more deaths
-region,240005,João Câmara,4.93,-6.81,16.67,100 or more,165,intermediate,2401,4.48,1.86,6.68,more deaths,more deaths
-region,240006,São Paulo do Potengi,10.15,-3.36,22.65,100 or more,158,intermediate,2401,4.48,1.86,6.68,more deaths,more deaths
-region,240007,Caicó,4.65,-1.54,10.84,100 or more,188,state,RN,4.92,2.77,6.96,more deaths,more deaths
-region,240008,Currais Novos,4.32,-5.17,13.39,100 or more,175,state,RN,4.92,2.77,6.96,more deaths,more deaths
-region,240009,Mossoró,7.26,2.33,12.54,100 or more,196,intermediate,2403,5.91,2.35,9.63,more deaths,more deaths
-region,240010,Pau dos Ferros,-0.44,-6.73,5.60,100 or more,168,intermediate,2403,5.91,2.35,9.63,more deaths,more deaths
-region,240011,Açu,9.97,3.77,16.17,100 or more,175,intermediate,2403,5.91,2.35,9.63,more deaths,more deaths
-region,250001,João Pessoa,0.50,-4.74,5.36,100 or more,169,intermediate,2501,1.00,-2.68,4.46,no clear rise,no clear rise
-region,250002,Guarabira,1.12,-3.46,6.43,100 or more,185,intermediate,2501,1.00,-2.68,4.46,no clear rise,no clear rise
-region,250003,Mamanguape - Rio Tinto,4.39,-3.33,12.11,100 or more,158,intermediate,2501,1.00,-2.68,4.46,no clear rise,no clear rise
-region,250004,Itabaiana,3.40,-7.43,14.24,100 or more,177,intermediate,2501,1.00,-2.68,4.46,no clear rise,no clear rise
-region,250005,Campina Grande,0.63,-2.39,3.55,100 or more,184,region,250005,0.63,-2.39,3.55,no clear rise,no clear rise
-region,250006,Cuité - Nova Floresta,9.88,-0.85,20.02,100 or more,168,intermediate,2502,1.24,-1.52,3.93,no clear rise,no clear rise
-region,250007,Monteiro,-1.34,-12.09,9.87,100 or more,207,intermediate,2502,1.24,-1.52,3.93,no clear rise,no clear rise
-region,250008,Sumé,1.89,-8.30,12.08,100 or more,209,intermediate,2502,1.24,-1.52,3.93,no clear rise,no clear rise
-region,250009,Patos,5.14,-0.57,11.10,100 or more,177,intermediate,2503,6.14,2.80,9.79,more deaths,more deaths
-region,250010,Itaporanga,5.85,-3.44,15.72,100 or more,194,intermediate,2503,6.14,2.80,9.79,more deaths,more deaths
-region,250011,Catolé do Rocha - São Bento,0.12,-7.24,7.47,100 or more,196,intermediate,2503,6.14,2.80,9.79,more deaths,more deaths
-region,250012,Pombal,17.82,6.80,28.84,100 or more,176,intermediate,2503,6.14,2.80,9.79,more deaths,more deaths
-region,250013,Princesa Isabel,11.70,-0.74,24.13,100 or more,180,intermediate,2503,6.14,2.80,9.79,more deaths,more deaths
-region,250014,Sousa,8.35,1.23,15.46,100 or more,192,intermediate,2504,7.66,2.79,12.53,more deaths,more deaths
-region,250015,Cajazeiras,7.04,-1.27,14.30,100 or more,193,intermediate,2504,7.66,2.79,12.53,more deaths,more deaths
-region,260001,Recife,1.54,-0.12,3.12,100 or more,184,region,260001,1.54,-0.12,3.12,no clear rise,no clear rise
-region,260002,Goiana ¿ Timbaúba,0.83,-4.58,6.95,100 or more,167,intermediate,2601,1.57,0.07,3.12,more deaths,no clear rise
-region,260003,Palmares,-2.80,-9.22,3.08,100 or more,185,intermediate,2601,1.57,0.07,3.12,more deaths,no clear rise
-region,260004,Limoeiro,9.81,3.39,17.00,100 or more,174,intermediate,2601,1.57,0.07,3.12,more deaths,no clear rise
-region,260005,Vitória de Santo Antão,1.61,-4.44,7.66,100 or more,174,intermediate,2601,1.57,0.07,3.12,more deaths,no clear rise
-region,260006,Carpina,-0.13,-6.76,6.93,100 or more,177,intermediate,2601,1.57,0.07,3.12,more deaths,no clear rise
-region,260007,Barreiros - Sirinhaém,-2.65,-9.94,4.65,100 or more,176,intermediate,2601,1.57,0.07,3.12,more deaths,no clear rise
-region,260008,Surubim,2.16,-7.01,11.08,100 or more,178,intermediate,2601,1.57,0.07,3.12,more deaths,no clear rise
-region,260009,Caruaru,5.43,2.66,8.49,100 or more,193,region,260009,5.43,2.66,8.49,more deaths,more deaths
-region,260010,Garanhuns,1.23,-3.43,5.65,100 or more,169,region,260010,1.23,-3.43,5.65,cannot tell,cannot tell
-region,260011,Arcoverde,13.57,5.32,23.48,100 or more,177,intermediate,2602,5.30,2.84,7.56,more deaths,more deaths
-region,260012,Belo Jardim ¿ Pesqueira,3.02,-2.35,8.61,100 or more,191,intermediate,2602,5.30,2.84,7.56,more deaths,more deaths
-region,260013,Serra Talhada,13.33,7.66,18.90,100 or more,186,state,PE,3.67,2.12,5.22,more deaths,more deaths
-region,260014,Afogados da Ingazeira,8.33,0.64,15.68,100 or more,183,state,PE,3.67,2.12,5.22,more deaths,more deaths
-region,260015,Petrolina,8.57,1.62,15.46,100 or more,187,intermediate,2604,8.74,4.11,13.29,more deaths,more deaths
-region,260016,Araripina,4.96,-1.07,11.15,100 or more,190,intermediate,2604,8.74,4.11,13.29,more deaths,more deaths
-region,260017,Salgueiro,15.88,8.66,23.10,100 or more,193,intermediate,2604,8.74,4.11,13.29,more deaths,more deaths
-region,260018,Escada - Ribeirão,3.31,-4.67,12.63,100 or more,176,intermediate,2601,1.57,0.07,3.12,more deaths,no clear rise
-region,270001,Maceió,2.71,-0.62,5.81,100 or more,193,region,270001,2.71,-0.62,5.81,cannot tell,cannot tell
-region,270002,Porto Calvo - São Luís do Quitunde,11.31,3.59,18.60,100 or more,178,intermediate,2701,4.13,1.42,6.73,more deaths,more deaths
-region,270003,Penedo,7.52,-0.08,15.12,100 or more,161,intermediate,2701,4.13,1.42,6.73,more deaths,more deaths
-region,270004,São Miguel dos Campos,1.97,-5.81,9.76,100 or more,173,intermediate,2701,4.13,1.42,6.73,more deaths,more deaths
-region,270005,União dos Palmares,6.47,-1.72,13.65,100 or more,179,intermediate,2701,4.13,1.42,6.73,more deaths,more deaths
-region,270006,Atalaia,3.75,-5.12,12.63,100 or more,177,intermediate,2701,4.13,1.42,6.73,more deaths,more deaths
-region,270007,Arapiraca,7.24,2.84,11.31,100 or more,167,region,270007,7.24,2.84,11.31,more deaths,more deaths
-region,270008,Palmeira dos Índios,4.99,-1.77,11.75,100 or more,170,intermediate,2702,7.73,3.93,11.05,more deaths,more deaths
-region,270009,Delmiro Gouveia,10.54,1.41,19.93,100 or more,168,intermediate,2702,7.73,3.93,11.05,more deaths,more deaths
-region,270010,Santana do Ipanema,6.52,-1.88,15.46,100 or more,171,intermediate,2702,7.73,3.93,11.05,more deaths,more deaths
-region,270011,Pão de Açúcar - Olho d'Água das Flores ¿ Batalha,13.15,3.43,22.88,100 or more,167,intermediate,2702,7.73,3.93,11.05,more deaths,more deaths
-region,280001,Aracaju,5.14,1.62,8.26,100 or more,168,region,280001,5.14,1.62,8.26,more deaths,more deaths
-region,280002,Estância,-0.53,-6.63,6.20,100 or more,175,intermediate,2801,3.97,0.91,6.81,more deaths,cannot tell
-region,280003,Propriá,3.33,-4.39,11.04,100 or more,160,intermediate,2801,3.97,0.91,6.81,more deaths,cannot tell
-region,280004,Itabaiana,5.96,0.13,11.79,100 or more,174,intermediate,2802,5.76,1.55,9.96,more deaths,more deaths
-region,280005,Lagarto,4.89,-1.09,11.20,100 or more,172,intermediate,2802,5.76,1.55,9.96,more deaths,more deaths
-region,280006,Nossa Senhora da Glória,7.06,-1.90,16.55,100 or more,168,intermediate,2802,5.76,1.55,9.96,more deaths,more deaths
-region,290001,Salvador,2.15,0.46,3.75,100 or more,232,region,290001,2.15,0.46,3.75,more deaths,no clear rise
-region,290002,Alagoinhas,3.26,-1.47,8.46,100 or more,188,intermediate,2901,2.26,0.79,3.66,more deaths,no clear rise
-region,290003,Santo Antônio de Jesus,2.28,-2.99,7.54,100 or more,186,intermediate,2902,1.60,-1.54,4.45,no clear rise,no clear rise
-region,290004,Cruz das Almas,1.87,-5.04,8.11,100 or more,183,intermediate,2902,1.60,-1.54,4.45,no clear rise,no clear rise
-region,290005,Valença,1.63,-4.61,7.88,100 or more,184,intermediate,2902,1.60,-1.54,4.45,no clear rise,no clear rise
-region,290006,Nazaré ¿ Maragogipe,0.34,-5.97,6.93,100 or more,232,intermediate,2902,1.60,-1.54,4.45,no clear rise,no clear rise
-region,290007,Ilhéus ¿ Itabuna,3.56,-0.59,7.49,100 or more,177,region,290007,3.56,-0.59,7.49,cannot tell,cannot tell
-region,290008,Teixeira de Freitas,3.84,-0.48,8.16,100 or more,185,region,290008,3.84,-0.48,8.16,cannot tell,cannot tell
-region,290009,Eunápolis - Porto Seguro,1.23,-4.06,7.31,100 or more,183,intermediate,2903,3.78,0.85,6.68,more deaths,cannot tell
-region,290010,Camacan,10.95,0.06,21.36,100 or more,181,intermediate,2903,3.78,0.85,6.68,more deaths,cannot tell
-region,290011,Vitória da Conquista,4.91,1.32,8.37,100 or more,181,region,290011,4.91,1.32,8.37,more deaths,more deaths
-region,290012,Jequié,6.73,1.98,11.48,100 or more,179,region,290012,6.73,1.98,11.48,more deaths,more deaths
-region,290013,Brumado,15.06,7.30,22.05,100 or more,182,intermediate,2904,6.64,3.94,9.08,more deaths,more deaths
-region,290014,Ipiaú,1.00,-5.45,7.66,100 or more,181,intermediate,2904,6.64,3.94,9.08,more deaths,more deaths
-region,290015,Itapetinga,12.38,3.20,21.49,100 or more,174,intermediate,2904,6.64,3.94,9.08,more deaths,more deaths
-region,290016,Guanambi,14.44,9.14,19.71,100 or more,181,intermediate,2905,15.88,11.59,20.29,more deaths,more deaths
-region,290017,Bom Jesus da Lapa,19.27,11.90,26.65,100 or more,172,intermediate,2905,15.88,11.59,20.29,more deaths,more deaths
-region,290018,Barreiras,15.42,7.04,23.40,100 or more,174,state,BA,5.62,4.42,6.86,more deaths,more deaths
-region,290019,Santa Maria da Vitoria,26.66,12.12,40.75,100 or more,177,state,BA,5.62,4.42,6.86,more deaths,more deaths
-region,290020,Irecê,3.83,-0.48,8.81,100 or more,202,region,290020,3.83,-0.48,8.81,cannot tell,cannot tell
-region,290021,Xique-Xique ¿ Barra,18.51,11.43,25.59,100 or more,170,intermediate,2907,8.42,4.41,12.47,more deaths,more deaths
-region,290022,Juazeiro,12.39,6.01,17.28,100 or more,187,intermediate,2908,10.65,6.50,14.85,more deaths,more deaths
-region,290023,Senhor do Bonfim,7.82,0.79,15.95,100 or more,188,intermediate,2908,10.65,6.50,14.85,more deaths,more deaths
-region,290024,Paulo Afonso,11.92,3.38,20.61,100 or more,169,state,BA,5.62,4.42,6.86,more deaths,more deaths
-region,290025,Ribeira do Pombal,4.21,-2.34,10.77,100 or more,184,state,BA,5.62,4.42,6.86,more deaths,more deaths
-region,290026,Euclides da Cunha,9.03,0.22,18.61,100 or more,173,state,BA,5.62,4.42,6.86,more deaths,more deaths
-region,290027,Cícero Dantas,6.96,-4.67,17.99,100 or more,182,state,BA,5.62,4.42,6.86,more deaths,more deaths
-region,290028,Jeremoabo,2.89,-7.95,13.74,100 or more,165,state,BA,5.62,4.42,6.86,more deaths,more deaths
-region,290029,Feira de Santana,6.28,2.57,9.55,100 or more,189,region,290029,6.28,2.57,9.55,more deaths,more deaths
-region,290030,Jacobina,15.14,7.97,21.70,100 or more,191,intermediate,2910,7.35,4.48,9.88,more deaths,more deaths
-region,290031,Itaberaba,10.90,3.75,17.88,100 or more,174,intermediate,2910,7.35,4.48,9.88,more deaths,more deaths
-region,290032,Conceição do Coité,9.63,2.19,17.31,100 or more,178,intermediate,2910,7.35,4.48,9.88,more deaths,more deaths
-region,290033,Serrinha,1.11,-5.92,8.14,100 or more,185,intermediate,2910,7.35,4.48,9.88,more deaths,more deaths
-region,290034,Seabra,-0.18,-8.76,8.44,100 or more,187,intermediate,2910,7.35,4.48,9.88,more deaths,more deaths
-region,310001,Belo Horizonte,10.27,5.71,16.31,100 or more,172,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310002,Sete Lagoas,8.30,2.54,14.94,100 or more,165,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310003,Santa Bárbara - Ouro Preto,3.54,-3.02,9.83,100 or more,173,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310004,Curvelo,19.05,8.00,29.44,100 or more,172,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310005,Itabira,-2.36,-11.70,6.56,100 or more,177,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310006,Montes Claros,17.33,11.81,22.43,100 or more,172,intermediate,3102,18.54,14.26,22.24,more deaths,more deaths
-region,310007,Janaúba,17.14,9.32,25.24,100 or more,176,intermediate,3102,18.54,14.26,22.24,more deaths,more deaths
-region,310008,Salinas,14.57,4.82,24.54,100 or more,181,intermediate,3102,18.54,14.26,22.24,more deaths,more deaths
-region,310009,Januária,29.41,17.48,40.16,100 or more,172,intermediate,3102,18.54,14.26,22.24,more deaths,more deaths
-region,310010,Pirapora,14.13,3.29,24.43,100 or more,180,intermediate,3102,18.54,14.26,22.24,more deaths,more deaths
-region,310011,São Francisco,31.72,17.94,45.39,100 or more,164,intermediate,3102,18.54,14.26,22.24,more deaths,more deaths
-region,310012,Espinosa,16.18,3.05,28.27,100 or more,179,intermediate,3102,18.54,14.26,22.24,more deaths,more deaths
-region,310013,Teófilo Otoni,5.95,1.93,10.06,100 or more,181,region,310013,5.95,1.93,10.06,more deaths,more deaths
-region,310014,Capelinha,1.46,-6.81,9.73,100 or more,168,intermediate,3103,9.27,5.61,12.87,more deaths,more deaths
-region,310015,Almenara,10.82,3.65,17.99,100 or more,181,intermediate,3103,9.27,5.61,12.87,more deaths,more deaths
-region,310016,Diamantina,11.42,-0.24,22.25,100 or more,171,intermediate,3103,9.27,5.61,12.87,more deaths,more deaths
-region,310017,Araçuaí,16.20,5.25,27.48,100 or more,184,intermediate,3103,9.27,5.61,12.87,more deaths,more deaths
-region,310018,Pedra Azul,15.37,4.29,25.94,100 or more,184,intermediate,3103,9.27,5.61,12.87,more deaths,more deaths
-region,310019,Águas Formosas,28.84,15.32,42.35,100 or more,186,intermediate,3103,9.27,5.61,12.87,more deaths,more deaths
-region,310020,Governador Valadares,9.78,4.78,14.57,100 or more,179,intermediate,3104,6.63,2.66,10.47,more deaths,more deaths
-region,310021,Guanhães,1.67,-5.99,9.29,100 or more,175,intermediate,3104,6.63,2.66,10.47,more deaths,more deaths
-region,310022,Mantena,3.86,-7.12,14.85,100 or more,179,intermediate,3104,6.63,2.66,10.47,more deaths,more deaths
-region,310023,Aimorés - Resplendor,1.62,-8.61,11.85,100 or more,191,intermediate,3104,6.63,2.66,10.47,more deaths,more deaths
-region,310024,Ipatinga,4.48,-0.39,8.75,100 or more,188,region,310024,4.48,-0.39,8.75,cannot tell,cannot tell
-region,310025,Caratinga,3.54,-3.57,11.08,100 or more,177,intermediate,3105,4.53,0.71,8.39,more deaths,cannot tell
-region,310026,João Monlevade,6.51,-2.19,15.71,100 or more,172,intermediate,3105,4.53,0.71,8.39,more deaths,cannot tell
-region,310027,Juiz de Fora,4.11,0.54,7.78,100 or more,175,region,310027,4.11,0.54,7.78,more deaths,cannot tell
-region,310028,Manhuaçu,3.74,-1.72,9.37,100 or more,183,intermediate,3106,7.93,4.29,12.25,more deaths,more deaths
-region,310029,Ubá,13.96,6.08,21.61,100 or more,179,intermediate,3106,7.93,4.29,12.25,more deaths,more deaths
-region,310030,Ponte Nova,1.55,-5.16,8.03,100 or more,175,intermediate,3106,7.93,4.29,12.25,more deaths,more deaths
-region,310031,Muriaé,15.55,7.98,23.83,100 or more,184,intermediate,3106,7.93,4.29,12.25,more deaths,more deaths
-region,310032,Cataguases,16.77,6.07,29.09,100 or more,185,intermediate,3106,7.93,4.29,12.25,more deaths,more deaths
-region,310033,Viçosa,7.76,-1.91,17.74,100 or more,174,intermediate,3106,7.93,4.29,12.25,more deaths,more deaths
-region,310034,Carangola,9.73,1.87,17.58,100 or more,187,intermediate,3106,7.93,4.29,12.25,more deaths,more deaths
-region,310035,São João Nepomuceno - Bicas,8.07,-1.40,17.53,100 or more,181,intermediate,3106,7.93,4.29,12.25,more deaths,more deaths
-region,310036,Além Paraíba,14.06,1.89,25.80,100 or more,187,intermediate,3106,7.93,4.29,12.25,more deaths,more deaths
-region,310037,Barbacena,9.24,3.49,14.99,100 or more,178,intermediate,3107,5.20,1.85,8.94,more deaths,more deaths
-region,310038,Conselheiro Lafaiete,2.39,-3.56,8.44,100 or more,167,intermediate,3107,5.20,1.85,8.94,more deaths,more deaths
-region,310039,São João del Rei,4.39,-2.02,11.00,100 or more,169,intermediate,3107,5.20,1.85,8.94,more deaths,more deaths
-region,310040,Varginha,8.88,1.65,16.11,100 or more,160,intermediate,3108,8.42,4.27,12.95,more deaths,more deaths
-region,310041,Passos,7.56,-0.42,15.22,100 or more,154,intermediate,3108,8.42,4.27,12.95,more deaths,more deaths
-region,310042,Alfenas,10.75,3.36,18.24,100 or more,159,intermediate,3108,8.42,4.27,12.95,more deaths,more deaths
-region,310043,Lavras,7.10,0.73,13.47,100 or more,162,intermediate,3108,8.42,4.27,12.95,more deaths,more deaths
-region,310044,Guaxupé,10.86,2.64,19.83,100 or more,151,intermediate,3108,8.42,4.27,12.95,more deaths,more deaths
-region,310045,Três Corações,-1.33,-9.04,7.87,100 or more,167,intermediate,3108,8.42,4.27,12.95,more deaths,more deaths
-region,310046,Três Pontas - Boa Esperança,10.30,-2.82,25.82,100 or more,161,intermediate,3108,8.42,4.27,12.95,more deaths,more deaths
-region,310047,São Sebastião do Paraíso,0.89,-7.96,9.93,100 or more,157,intermediate,3108,8.42,4.27,12.95,more deaths,more deaths
-region,310048,Campo Belo,15.80,4.81,28.17,100 or more,163,intermediate,3108,8.42,4.27,12.95,more deaths,more deaths
-region,310049,Piumhi,22.01,8.08,35.93,100 or more,165,intermediate,3108,8.42,4.27,12.95,more deaths,more deaths
-region,310050,Pouso Alegre,0.93,-4.14,6.44,100 or more,162,intermediate,3109,2.31,-1.35,6.19,cannot tell,cannot tell
-region,310051,Poços de Caldas,2.36,-4.82,10.92,100 or more,155,intermediate,3109,2.31,-1.35,6.19,cannot tell,cannot tell
-region,310052,Itajubá,8.98,-0.50,18.07,100 or more,168,intermediate,3109,2.31,-1.35,6.19,cannot tell,cannot tell
-region,310053,São Lourenço,-2.22,-9.06,4.28,100 or more,169,intermediate,3109,2.31,-1.35,6.19,cannot tell,cannot tell
-region,310054,Caxambu - Baependi,5.68,-4.13,15.49,100 or more,170,intermediate,3109,2.31,-1.35,6.19,cannot tell,cannot tell
-region,310055,Uberaba,22.35,13.43,33.43,100 or more,149,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310056,Araxá,7.59,-2.13,18.17,100 or more,156,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310057,Frutal,18.83,8.13,29.52,100 or more,154,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310058,Iturama,31.46,16.52,46.85,100 or more,153,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310059,Uberlândia,13.50,9.06,17.85,100 or more,159,region,310059,13.50,9.06,17.85,more deaths,more deaths
-region,310060,Ituiutaba,32.27,16.24,49.68,100 or more,149,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310061,Monte Carmelo,6.94,-5.30,19.68,100 or more,158,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310062,Patos de Minas,12.04,5.04,18.85,100 or more,163,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310063,Unaí,23.62,9.71,36.03,100 or more,168,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310064,Patrocínio,6.70,-3.47,16.19,100 or more,162,state,MG,9.87,7.06,13.44,more deaths,more deaths
-region,310065,Divinópolis,15.51,11.05,20.38,100 or more,170,region,310065,15.51,11.05,20.38,more deaths,more deaths
-region,310066,Formiga,8.57,0.22,17.34,100 or more,162,intermediate,3113,14.48,10.30,19.23,more deaths,more deaths
-region,310067,Dores do Indaiá,20.71,12.10,29.32,100 or more,171,intermediate,3113,14.48,10.30,19.23,more deaths,more deaths
-region,310068,Pará de Minas,19.52,7.23,32.64,100 or more,164,intermediate,3113,14.48,10.30,19.23,more deaths,more deaths
-region,310069,Oliveira,6.60,-4.61,17.27,100 or more,166,intermediate,3113,14.48,10.30,19.23,more deaths,more deaths
-region,310070,Abaeté,14.36,-4.79,35.41,100 or more,168,intermediate,3113,14.48,10.30,19.23,more deaths,more deaths
-region,320001,Vitória,1.19,-0.84,3.53,100 or more,197,region,320001,1.19,-0.84,3.53,no clear rise,no clear rise
-region,320002,Afonso Cláudio - Venda Nova do Imigrante - Santa Maria de Jetibá,2.55,-3.08,8.19,100 or more,192,intermediate,3201,1.34,-0.51,3.46,no clear rise,no clear rise
-region,320003,São Mateus,-3.37,-8.99,2.29,100 or more,188,intermediate,3202,4.11,-0.23,8.28,cannot tell,cannot tell
-region,320004,Linhares,11.65,5.87,17.17,100 or more,186,intermediate,3202,4.11,-0.23,8.28,cannot tell,cannot tell
-region,320005,Colatina,7.74,1.92,13.12,100 or more,184,state,ES,3.30,1.84,4.76,more deaths,more deaths
-region,320006,Nova Venécia,15.08,7.34,23.26,100 or more,181,state,ES,3.30,1.84,4.76,more deaths,more deaths
-region,320007,Cachoeiro de Itapemirim,4.11,-0.11,8.32,100 or more,187,region,320007,4.11,-0.11,8.32,cannot tell,cannot tell
-region,320008,Alegre,5.28,-2.67,13.48,100 or more,186,intermediate,3204,4.49,0.72,8.13,more deaths,cannot tell
-region,330001,Rio de Janeiro,10.53,7.86,12.88,100 or more,183,region,330001,10.53,7.86,12.88,more deaths,more deaths
-region,330002,Angra dos Reis,0.25,-6.09,6.42,100 or more,182,intermediate,3301,10.41,7.77,12.70,more deaths,more deaths
-region,330003,Rio Bonito,12.68,5.31,20.06,100 or more,182,intermediate,3301,10.41,7.77,12.70,more deaths,more deaths
-region,330004,Volta Redonda - Barra Mansa,6.15,2.40,9.72,100 or more,177,region,330004,6.15,2.40,9.72,more deaths,more deaths
-region,330005,Resende,5.11,-1.32,11.55,100 or more,177,intermediate,3302,5.83,3.10,8.45,more deaths,more deaths
-region,330006,Valença,5.40,-0.65,11.38,100 or more,187,intermediate,3302,5.83,3.10,8.45,more deaths,more deaths
-region,330007,Petrópolis,0.43,-3.49,4.42,100 or more,179,region,330007,0.43,-3.49,4.42,no clear rise,no clear rise
-region,330008,Nova Friburgo,-1.21,-6.17,3.85,100 or more,172,intermediate,3303,0.22,-2.75,3.14,no clear rise,no clear rise
-region,330009,Três Rios - Paraíba do Sul,2.46,-4.47,10.13,100 or more,191,intermediate,3303,0.22,-2.75,3.14,no clear rise,no clear rise
-region,330010,Campos dos Goytacazes,3.21,-0.41,6.74,100 or more,194,region,330010,3.21,-0.41,6.74,cannot tell,cannot tell
-region,330011,Itaperuna,16.78,8.17,25.70,100 or more,190,intermediate,3304,7.76,3.64,11.92,more deaths,more deaths
-region,330012,Santo Antônio de Pádua,18.33,8.52,29.42,100 or more,181,intermediate,3304,7.76,3.64,11.92,more deaths,more deaths
-region,330013,Cabo Frio,6.66,3.01,10.31,100 or more,195,region,330013,6.66,3.01,10.31,more deaths,more deaths
-region,330014,Macaé - Rio das Ostras,2.05,-2.68,7.40,100 or more,187,intermediate,3305,4.78,1.86,7.58,more deaths,more deaths
-region,350001,São Paulo,7.68,5.40,10.20,100 or more,176,region,350001,7.68,5.40,10.20,more deaths,more deaths
-region,350002,Santos,9.86,6.17,14.01,100 or more,200,region,350002,9.86,6.17,14.01,more deaths,more deaths
-region,350003,Sorocaba,12.09,5.66,19.27,100 or more,170,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350004,Itapeva,12.79,3.76,21.88,100 or more,167,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350005,Registro,14.62,6.76,22.11,100 or more,190,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350006,Itapetininga,16.57,10.12,23.03,100 or more,170,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350007,Avaré,9.15,2.84,15.46,100 or more,167,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350008,Tatuí,21.05,10.41,31.60,100 or more,164,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350009,Bauru,17.39,10.72,24.42,100 or more,162,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350010,Jaú,20.65,12.57,28.68,100 or more,160,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350011,Botucatu,15.53,4.95,25.32,100 or more,161,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350012,Lins,15.23,5.29,26.31,100 or more,160,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350013,Marília,16.77,7.06,28.28,100 or more,147,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350014,Assis,22.06,9.64,34.84,100 or more,143,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350015,Ourinhos,16.09,8.63,23.36,100 or more,150,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350016,Tupã,22.26,9.96,34.75,100 or more,144,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350017,Piraju,18.91,4.92,33.40,100 or more,166,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350018,Presidente Prudente,12.25,6.53,18.25,100 or more,143,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350019,Adamantina - Lucélia,26.64,13.37,40.35,100 or more,151,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350020,Dracena,10.71,-0.76,22.53,100 or more,146,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350021,Presidente Epitácio-Presidente Venceslau,14.22,1.46,28.69,100 or more,149,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350022,Araçatuba,13.29,4.31,23.95,100 or more,152,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350023,Birigui - Penápolis,19.36,10.22,28.36,100 or more,156,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350024,Andradina,21.47,10.56,34.67,100 or more,153,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350025,São José do Rio Preto,19.74,13.35,27.42,100 or more,155,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350026,Catanduva,12.47,5.13,21.47,100 or more,152,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350027,Votuporanga,16.11,5.02,29.92,100 or more,158,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350028,Jales,30.36,17.61,42.36,100 or more,157,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350029,Fernandópolis,19.89,8.89,32.37,100 or more,163,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350030,Santa Fé do Sul,9.48,-7.34,25.47,100 or more,157,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350031,Ribeirão Preto,15.35,9.60,21.68,100 or more,156,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350032,Barretos,22.92,16.00,30.90,100 or more,152,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350033,Franca,14.37,6.75,23.17,100 or more,151,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350034,São Joaquim da Barra ¿ Orlândia,22.70,13.56,31.83,100 or more,151,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350035,Ituverava,23.00,10.22,36.24,100 or more,151,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350036,Araraquara,18.09,10.75,26.24,100 or more,153,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350037,São Carlos,15.88,8.50,22.81,100 or more,161,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350038,Campinas,15.20,7.65,23.57,100 or more,163,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350039,Jundiaí,8.42,3.16,14.29,100 or more,169,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350040,Piracicaba,18.15,9.62,27.92,100 or more,166,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350041,Bragança Paulista,11.08,6.21,15.92,100 or more,169,region,350041,11.08,6.21,15.92,more deaths,more deaths
-region,350042,Limeira,15.60,6.51,25.39,100 or more,165,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350043,Mogi Guaçu,16.20,7.06,25.61,100 or more,170,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350044,São João da Boa Vista,15.66,8.79,23.58,100 or more,155,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350045,Araras,9.95,-0.55,22.36,100 or more,162,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350046,Rio Claro,14.71,7.38,22.90,100 or more,158,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350047,São José do Rio Pardo - Mococa,13.24,3.68,23.27,100 or more,156,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350048,Amparo,11.99,1.88,23.26,100 or more,169,state,SP,11.17,8.14,14.54,more deaths,more deaths
-region,350049,São José dos Campos,8.42,4.04,12.70,100 or more,167,region,350049,8.42,4.04,12.70,more deaths,more deaths
-region,350050,Taubaté - Pindamonhangaba,9.54,2.78,16.47,100 or more,168,intermediate,3511,10.26,6.15,14.49,more deaths,more deaths
-region,350051,Caraguatatuba - Ubatuba - São Sebastião,8.76,3.55,13.96,100 or more,175,intermediate,3511,10.26,6.15,14.49,more deaths,more deaths
-region,350052,Guaratinguetá,16.42,9.64,24.00,100 or more,167,intermediate,3511,10.26,6.15,14.49,more deaths,more deaths
-region,350053,Cruzeiro,12.72,4.25,21.26,100 or more,178,intermediate,3511,10.26,6.15,14.49,more deaths,more deaths
-region,410001,Curitiba,6.56,4.56,8.38,100 or more,180,region,410001,6.56,4.56,8.38,more deaths,more deaths
-region,410002,Paranaguá,7.70,1.41,14.16,100 or more,186,intermediate,4101,6.22,4.38,7.91,more deaths,more deaths
-region,410003,União da Vitória,-4.10,-11.07,2.87,100 or more,159,intermediate,4101,6.22,4.38,7.91,more deaths,more deaths
-region,410004,Guarapuava,8.88,2.82,15.16,100 or more,150,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410005,Pitanga,9.66,-2.29,23.23,100 or more,138,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410006,Cascavel,7.99,2.75,13.20,100 or more,145,intermediate,4103,9.42,5.64,13.26,more deaths,more deaths
-region,410007,Foz do Iguaçu,14.19,7.16,21.36,100 or more,134,intermediate,4103,9.42,5.64,13.26,more deaths,more deaths
-region,410008,Toledo,12.93,4.80,21.15,100 or more,147,intermediate,4103,9.42,5.64,13.26,more deaths,more deaths
-region,410009,Francisco Beltrão,9.75,2.70,16.37,100 or more,133,intermediate,4103,9.42,5.64,13.26,more deaths,more deaths
-region,410010,Pato Branco,5.02,-2.69,12.72,100 or more,138,intermediate,4103,9.42,5.64,13.26,more deaths,more deaths
-region,410011,Laranjeiras do Sul - Quedas do Iguaçu,5.68,-4.25,15.61,100 or more,146,intermediate,4103,9.42,5.64,13.26,more deaths,more deaths
-region,410012,Dois Vizinhos,13.11,0.27,25.95,100 or more,135,intermediate,4103,9.42,5.64,13.26,more deaths,more deaths
-region,410013,Marechal Cândido Rondon,-2.63,-15.53,11.75,100 or more,140,intermediate,4103,9.42,5.64,13.26,more deaths,more deaths
-region,410014,Maringá,11.87,5.59,19.01,100 or more,142,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410015,Campo Mourão,17.79,12.27,23.31,100 or more,151,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410016,Umuarama,15.13,7.01,23.15,100 or more,152,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410017,Paranavaí,15.01,7.72,23.43,100 or more,154,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410018,Cianorte,17.62,8.08,28.62,100 or more,153,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410019,Paranacity - Colorado,5.55,-6.89,20.49,100 or more,146,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410020,Loanda,35.12,21.35,48.88,100 or more,148,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410021,Londrina,12.29,7.30,18.31,100 or more,142,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410022,Santo Antônio da Platina,18.64,12.14,25.87,100 or more,158,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410023,Apucarana,17.98,9.36,27.62,100 or more,153,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410024,Cornélio Procópio ¿ Bandeirantes,20.57,10.59,32.05,100 or more,146,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410025,Ivaiporã,7.41,-0.73,16.98,100 or more,142,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410026,Ibaiti,10.40,-1.54,22.35,100 or more,162,state,PR,9.69,7.71,11.97,more deaths,more deaths
-region,410027,Ponta Grossa,5.11,1.16,9.05,100 or more,163,region,410027,5.11,1.16,9.05,more deaths,more deaths
-region,410028,Telêmaco Borba,5.23,-3.83,14.35,100 or more,164,intermediate,4106,5.09,1.66,8.56,more deaths,more deaths
-region,410029,Irati,4.86,-3.24,13.01,100 or more,156,intermediate,4106,5.09,1.66,8.56,more deaths,more deaths
-region,420001,Florianópolis,3.63,-0.02,6.70,100 or more,185,region,420001,3.63,-0.02,6.70,cannot tell,cannot tell
-region,420002,Criciúma,9.73,4.83,14.79,100 or more,179,intermediate,4202,8.08,3.82,12.55,more deaths,more deaths
-region,420003,Tubarão,9.69,3.97,15.30,100 or more,180,intermediate,4202,8.08,3.82,12.55,more deaths,more deaths
-region,420004,Araranguá,2.32,-5.48,9.65,100 or more,188,intermediate,4202,8.08,3.82,12.55,more deaths,more deaths
-region,420005,Lages,7.50,2.24,13.45,100 or more,171,intermediate,4203,7.98,3.10,12.86,more deaths,more deaths
-region,420006,Curitibanos,10.09,-1.33,21.50,100 or more,162,intermediate,4203,7.98,3.10,12.86,more deaths,more deaths
-region,420007,Chapecó,8.99,2.58,15.18,100 or more,133,intermediate,4204,8.32,4.39,12.38,more deaths,more deaths
-region,420008,Joaçaba - Herval d'Oeste,7.90,-0.75,16.19,100 or more,148,intermediate,4204,8.32,4.39,12.38,more deaths,more deaths
-region,420009,São Miguel do Oeste,9.26,0.68,17.84,100 or more,134,intermediate,4204,8.32,4.39,12.38,more deaths,more deaths
-region,420010,Concórdia,12.92,3.22,23.08,100 or more,148,intermediate,4204,8.32,4.39,12.38,more deaths,more deaths
-region,420011,Xanxerê,4.93,-6.57,17.81,100 or more,137,intermediate,4204,8.32,4.39,12.38,more deaths,more deaths
-region,420012,Maravilha,-0.45,-15.46,17.36,100 or more,141,intermediate,4204,8.32,4.39,12.38,more deaths,more deaths
-region,420013,São Lourenço do Oeste,5.97,-12.59,24.45,100 or more,142,intermediate,4204,8.32,4.39,12.38,more deaths,more deaths
-region,420014,Caçador,-1.62,-11.92,9.92,100 or more,166,state,SC,7.30,4.96,9.82,more deaths,more deaths
-region,420015,Videira,1.82,-7.23,10.87,100 or more,159,state,SC,7.30,4.96,9.82,more deaths,more deaths
-region,420016,Joinville,8.61,4.16,12.91,100 or more,189,region,420016,8.61,4.16,12.91,more deaths,more deaths
-region,420017,Mafra,3.34,-4.06,9.53,100 or more,182,intermediate,4206,6.89,3.19,10.54,more deaths,more deaths
-region,420018,São Bento do Sul - Rio Negrinho,1.32,-6.58,10.24,100 or more,182,intermediate,4206,6.89,3.19,10.54,more deaths,more deaths
-region,420019,Blumenau,10.91,6.19,16.05,100 or more,184,intermediate,4207,9.46,5.97,13.34,more deaths,more deaths
-region,420020,Itajaí,7.87,3.39,12.32,100 or more,191,region,420020,7.87,3.39,12.32,more deaths,more deaths
-region,420021,Brusque,9.16,0.77,17.82,100 or more,188,intermediate,4207,9.46,5.97,13.34,more deaths,more deaths
-region,420022,Rio do Sul,12.38,4.39,20.04,100 or more,180,intermediate,4207,9.46,5.97,13.34,more deaths,more deaths
-region,420023,Ibirama - Presidente Getúlio,11.29,-7.87,31.09,100 or more,174,intermediate,4207,9.46,5.97,13.34,more deaths,more deaths
-region,420024,Ituporanga,0.74,-13.26,14.54,100 or more,173,intermediate,4207,9.46,5.97,13.34,more deaths,more deaths
-region,430001,Porto Alegre,13.74,8.18,19.66,100 or more,163,state,RS,11.44,8.49,14.70,more deaths,more deaths
-region,430002,Novo Hamburgo - São Leopoldo,9.50,4.31,15.12,100 or more,167,state,RS,11.44,8.49,14.70,more deaths,more deaths
-region,430003,Tramandaí - Osório,4.67,-0.82,10.08,100 or more,184,state,RS,11.44,8.49,14.70,more deaths,more deaths
-region,430004,Taquara - Parobé - Igrejinha,6.59,-0.52,13.82,100 or more,165,state,RS,11.44,8.49,14.70,more deaths,more deaths
-region,430005,Camaquã,8.63,-1.47,19.38,100 or more,171,state,RS,11.44,8.49,14.70,more deaths,more deaths
-region,430006,Charqueadas - Triunfo - São Jerônimo,17.54,8.42,27.04,100 or more,161,state,RS,11.44,8.49,14.70,more deaths,more deaths
-region,430007,Montenegro,12.17,2.14,22.64,100 or more,161,state,RS,11.44,8.49,14.70,more deaths,more deaths
-region,430008,Torres,10.64,0.80,20.47,100 or more,181,state,RS,11.44,8.49,14.70,more deaths,more deaths
-region,430009,Pelotas,8.28,4.70,11.92,100 or more,174,region,430009,8.28,4.70,11.92,more deaths,more deaths
-region,430010,Bagé,8.12,1.83,14.41,100 or more,159,intermediate,4302,8.25,4.93,11.66,more deaths,more deaths
-region,430011,Santa Maria,17.32,12.59,22.79,100 or more,158,intermediate,4303,15.38,11.39,19.69,more deaths,more deaths
-region,430012,São Gabriel - Caçapava do Sul,5.81,-1.88,13.50,100 or more,167,intermediate,4303,15.38,11.39,19.69,more deaths,more deaths
-region,430013,Cachoeira do Sul,22.23,13.27,32.23,100 or more,157,intermediate,4303,15.38,11.39,19.69,more deaths,more deaths
-region,430014,Santiago,8.38,-3.90,20.67,100 or more,145,intermediate,4303,15.38,11.39,19.69,more deaths,more deaths
-region,430015,Uruguaiana,18.54,11.17,25.83,100 or more,153,state,RS,11.44,8.49,14.70,more deaths,more deaths
-region,430016,Santana do Livramento,11.76,4.35,19.17,100 or more,159,state,RS,11.44,8.49,14.70,more deaths,more deaths
-region,430017,São Borja,11.75,-1.21,23.95,100 or more,140,state,RS,11.44,8.49,14.70,more deaths,more deaths
-region,430018,Ijuí,4.91,-2.47,12.29,100 or more,131,intermediate,4305,8.76,4.17,13.60,more deaths,more deaths
-region,430019,Santa Rosa,5.05,-5.35,17.35,100 or more,132,intermediate,4305,8.76,4.17,13.60,more deaths,more deaths
-region,430020,Santo Ângelo,4.99,-5.59,14.77,100 or more,131,intermediate,4305,8.76,4.17,13.60,more deaths,more deaths
-region,430021,Três Passos,17.67,8.60,28.01,100 or more,144,intermediate,4305,8.76,4.17,13.60,more deaths,more deaths
-region,430022,São Luiz Gonzaga,8.89,-5.23,22.08,100 or more,134,intermediate,4305,8.76,4.17,13.60,more deaths,more deaths
-region,430023,Três de Maio,4.53,-8.49,18.86,100 or more,135,intermediate,4305,8.76,4.17,13.60,more deaths,more deaths
-region,430024,Cerro Largo,26.22,10.73,41.71,100 or more,137,intermediate,4305,8.76,4.17,13.60,more deaths,more deaths
-region,430025,Passo Fundo,13.37,7.19,19.46,100 or more,147,intermediate,4306,11.10,8.10,14.10,more deaths,more deaths
-region,430026,Erechim,10.10,2.74,17.58,100 or more,145,intermediate,4306,11.10,8.10,14.10,more deaths,more deaths
-region,430027,Cruz Alta,14.05,5.23,22.50,100 or more,132,intermediate,4306,11.10,8.10,14.10,more deaths,more deaths
-region,430028,Carazinho,12.18,3.99,20.38,100 or more,140,intermediate,4306,11.10,8.10,14.10,more deaths,more deaths
-region,430029,Frederico Westphalen,12.67,3.02,22.31,100 or more,144,intermediate,4306,11.10,8.10,14.10,more deaths,more deaths
-region,430030,Marau,5.59,-8.90,18.84,100 or more,151,intermediate,4306,11.10,8.10,14.10,more deaths,more deaths
-region,430031,Soledade,5.23,-6.87,16.58,100 or more,149,intermediate,4306,11.10,8.10,14.10,more deaths,more deaths
-region,430032,Tapejara - Sananduva,13.55,1.07,26.03,100 or more,148,intermediate,4306,11.10,8.10,14.10,more deaths,more deaths
-region,430033,Lagoa Vermelha,2.36,-8.88,13.59,100 or more,153,intermediate,4306,11.10,8.10,14.10,more deaths,more deaths
-region,430034,Palmeira das Missões,11.83,-2.78,28.67,100 or more,142,intermediate,4306,11.10,8.10,14.10,more deaths,more deaths
-region,430035,Nonoai,14.84,-1.04,30.72,100 or more,137,intermediate,4306,11.10,8.10,14.10,more deaths,more deaths
-region,430036,Caxias do Sul,6.56,2.94,10.17,100 or more,165,region,430036,6.56,2.94,10.17,more deaths,more deaths
-region,430037,Bento Gonçalves,13.22,5.87,21.33,100 or more,165,intermediate,4307,8.21,5.12,11.16,more deaths,more deaths
-region,430038,Nova Prata - Guaporé,8.56,-1.42,18.54,100 or more,156,intermediate,4307,8.21,5.12,11.16,more deaths,more deaths
-region,430039,Vacaria,8.88,-2.33,19.57,100 or more,160,intermediate,4307,8.21,5.12,11.16,more deaths,more deaths
-region,430040,Santa Cruz do Sul,17.44,11.04,24.67,100 or more,160,intermediate,4308,14.00,9.24,18.97,more deaths,more deaths
-region,430041,Lajeado,10.89,4.51,16.72,100 or more,162,intermediate,4308,14.00,9.24,18.97,more deaths,more deaths
-region,430042,Sobradinho,2.49,-8.87,15.49,100 or more,153,intermediate,4308,14.00,9.24,18.97,more deaths,more deaths
-region,430043,Encantado,17.09,3.94,29.77,100 or more,159,intermediate,4308,14.00,9.24,18.97,more deaths,more deaths
-region,500001,Campo Grande,13.35,6.74,21.74,100 or more,141,none,,,,,cannot tell,cannot tell
-region,500002,Três Lagoas,13.04,2.99,24.89,100 or more,154,none,,,,,cannot tell,cannot tell
-region,500003,Paranaíba - Chapadão do Sul - Cassilândia,11.96,1.72,20.89,100 or more,158,none,,,,,cannot tell,cannot tell
-region,500004,Coxim,12.18,-4.38,27.47,100 or more,149,none,,,,,cannot tell,cannot tell
-region,500005,Dourados,12.08,4.07,20.39,100 or more,149,none,,,,,cannot tell,cannot tell
-region,500006,Naviraí - Mundo Novo,6.14,-3.87,17.63,100 or more,147,none,,,,,cannot tell,cannot tell
-region,500007,Nova Andradina,17.14,5.64,28.85,100 or more,154,none,,,,,cannot tell,cannot tell
-region,500008,Ponta Porã,16.54,2.36,30.23,100 or more,157,none,,,,,cannot tell,cannot tell
-region,500009,Amambai,9.37,-1.33,20.08,100 or more,158,none,,,,,cannot tell,cannot tell
-region,500010,Corumbá,23.39,11.48,36.04,100 or more,146,none,,,,,cannot tell,cannot tell
-region,500011,Jardim,4.37,-7.82,15.22,100 or more,151,none,,,,,cannot tell,cannot tell
-region,500012,Aquidauana - Anastácio,22.79,11.58,33.98,100 or more,153,none,,,,,cannot tell,cannot tell
-region,510001,Cuiabá,8.92,4.93,12.28,100 or more,152,region,510001,8.92,4.93,12.28,more deaths,more deaths
-region,510002,Tangará da Serra,-0.13,-7.89,8.24,100 or more,151,intermediate,5101,6.88,3.11,10.37,more deaths,more deaths
-region,510003,Diamantino,-3.86,-15.70,7.99,100 or more,151,intermediate,5101,6.88,3.11,10.37,more deaths,more deaths
-region,510004,Cáceres,6.70,-8.76,24.32,100 or more,139,state,MT,5.48,2.15,8.72,more deaths,more deaths
-region,510005,Pontes e Lacerda - Comodoro,3.81,-9.75,14.22,100 or more,151,state,MT,5.48,2.15,8.72,more deaths,more deaths
-region,510006,Mirassol D'oeste,15.75,-0.70,32.15,100 or more,133,state,MT,5.48,2.15,8.72,more deaths,more deaths
-region,510007,Sinop,3.21,-3.96,10.08,100 or more,175,intermediate,5103,3.49,-1.10,7.59,cannot tell,cannot tell
-region,510008,Sorriso,2.73,-7.77,11.90,100 or more,165,intermediate,5103,3.49,-1.10,7.59,cannot tell,cannot tell
-region,510009,Juína,6.73,-3.59,17.05,100 or more,173,intermediate,5103,3.49,-1.10,7.59,cannot tell,cannot tell
-region,510010,Alta Floresta,1.59,-7.94,11.11,100 or more,185,intermediate,5103,3.49,-1.10,7.59,cannot tell,cannot tell
-region,510011,Peixoto de Azevedo - Guarantã do Norte,5.55,-8.18,17.95,100 or more,186,intermediate,5103,3.49,-1.10,7.59,cannot tell,cannot tell
-region,510012,Juara,1.50,-13.37,17.20,100 or more,175,intermediate,5103,3.49,-1.10,7.59,cannot tell,cannot tell
-region,510013,Barra do Garças,3.98,-7.72,16.38,100 or more,166,state,MT,5.48,2.15,8.72,more deaths,more deaths
-region,510014,Confresa - Vila Rica,0.82,-10.11,14.09,100 or more,180,state,MT,5.48,2.15,8.72,more deaths,more deaths
-region,510015,Água Boa,11.50,-0.07,23.06,100 or more,172,state,MT,5.48,2.15,8.72,more deaths,more deaths
-region,510016,Rondonópolis,3.64,-5.35,12.57,100 or more,154,state,MT,5.48,2.15,8.72,more deaths,more deaths
-region,510017,Primavera do Leste,2.02,-9.75,15.61,100 or more,155,state,MT,5.48,2.15,8.72,more deaths,more deaths
-region,510018,Jaciara,3.44,-11.32,19.40,100 or more,147,state,MT,5.48,2.15,8.72,more deaths,more deaths
-region,520001,Goiânia,9.00,4.75,13.00,100 or more,169,region,520001,9.00,4.75,13.00,more deaths,more deaths
-region,520002,Anápolis,7.49,3.26,11.58,100 or more,167,region,520002,7.49,3.26,11.58,more deaths,more deaths
-region,520003,Inhumas - Itaberaí - Anicuns,10.12,0.93,19.34,100 or more,165,intermediate,5201,9.65,6.21,12.52,more deaths,more deaths
-region,520004,Catalão,13.16,4.54,21.77,100 or more,161,intermediate,5201,9.65,6.21,12.52,more deaths,more deaths
-region,520005,Goiás - Itapuranga,21.41,13.09,29.73,100 or more,172,intermediate,5201,9.65,6.21,12.52,more deaths,more deaths
-region,520006,Pires do Rio,12.25,-3.11,27.32,100 or more,168,intermediate,5201,9.65,6.21,12.52,more deaths,more deaths
-region,520007,Itumbiara,18.42,9.17,27.32,100 or more,158,state,GO,10.27,7.33,13.04,more deaths,more deaths
-region,520008,Caldas Novas-Morrinhos,4.27,-7.17,17.86,100 or more,165,state,GO,10.27,7.33,13.04,more deaths,more deaths
-region,520009,Piracanjuba,11.48,-1.92,25.56,100 or more,169,state,GO,10.27,7.33,13.04,more deaths,more deaths
-region,520010,Rio Verde,9.81,2.39,17.70,100 or more,158,state,GO,10.27,7.33,13.04,more deaths,more deaths
-region,520011,Jataí-Mineiros,17.18,7.23,26.61,100 or more,160,state,GO,10.27,7.33,13.04,more deaths,more deaths
-region,520012,Quirinópolis,17.68,5.83,29.53,100 or more,150,state,GO,10.27,7.33,13.04,more deaths,more deaths
-region,520013,São Luís de Montes Belos,26.24,9.52,43.48,100 or more,173,state,GO,10.27,7.33,13.04,more deaths,more deaths
-region,520014,Iporá,16.81,5.83,28.42,100 or more,165,state,GO,10.27,7.33,13.04,more deaths,more deaths
-region,520015,Palmeiras de Goiás,4.66,-3.60,12.93,100 or more,172,state,GO,10.27,7.33,13.04,more deaths,more deaths
-region,520016,Porangatu,13.04,3.80,22.15,100 or more,173,state,GO,10.27,7.33,13.04,more deaths,more deaths
-region,520017,Uruaçu - Niquelândia,10.75,1.02,19.86,100 or more,178,state,GO,10.27,7.33,13.04,more deaths,more deaths
-region,520018,Ceres - Rialma - Goianésia,6.93,-2.43,16.10,100 or more,167,state,GO,10.27,7.33,13.04,more deaths,more deaths
-region,520019,Luziânia,11.06,5.47,17.41,100 or more,169,intermediate,5206,8.90,4.55,12.72,more deaths,more deaths
-region,520020,Águas Lindas de Goiás,4.21,-2.59,10.77,100 or more,166,intermediate,5206,8.90,4.55,12.72,more deaths,more deaths
-region,520021,Posse-Campos Belos,14.65,3.29,26.81,100 or more,164,intermediate,5206,8.90,4.55,12.72,more deaths,more deaths
-region,520022,Flores de Goiás,5.67,-13.16,24.62,100 or more,164,intermediate,5206,8.90,4.55,12.72,more deaths,more deaths
-region,530001,Distrito Federal,6.25,3.97,8.97,100 or more,169,region,530001,6.25,3.97,8.97,more deaths,more deaths
-intermediate,1101,Porto Velho,3.23,-1.31,8.12,100 or more,542
-intermediate,1102,Ji-Paraná,5.94,1.82,10.85,100 or more,492
-intermediate,1201,Rio Branco,-0.18,-4.49,4.52,100 or more,501
-intermediate,1202,Cruzeiro do Sul,-0.34,-8.13,7.58,100 or more,335
-intermediate,1301,Manaus,5.61,2.67,8.58,100 or more,782
-intermediate,1302,Tefé,-0.01,-7.60,9.59,100 or more,553
-intermediate,1303,Lábrea,7.72,-3.93,19.91,100 or more,343
-intermediate,1304,Parintins,2.13,-4.66,9.61,100 or more,396
-intermediate,1401,Boa Vista,-0.42,-4.96,4.12,100 or more,409
-intermediate,1402,Rorainópolis - Caracaraí,-1.56,-14.53,15.04,100 or more,387
-intermediate,1501,Belém,0.85,-1.35,3.01,100 or more,558
-intermediate,1502,Castanhal,3.21,0.37,6.05,100 or more,871
-intermediate,1503,Marabá,2.57,-0.55,5.75,100 or more,564
-intermediate,1504,Redenção,3.38,-2.90,9.10,100 or more,520
-intermediate,1505,Santarém,5.80,2.34,9.26,100 or more,599
-intermediate,1506,Altamira,-0.66,-6.63,5.99,100 or more,391
-intermediate,1507,Breves,4.15,-3.27,11.64,100 or more,402
-intermediate,1601,Macapá,1.34,-3.81,6.94,100 or more,373
-intermediate,1602,Oiapoque - Porto Grande,3.75,-9.91,15.98,100 or more,389
-intermediate,1701,Palmas,8.10,2.07,13.76,100 or more,734
-intermediate,1702,Araguaína,3.62,-0.91,8.22,100 or more,931
-intermediate,1703,Gurupi,9.84,0.15,19.24,100 or more,347
-intermediate,2101,São Luís,0.25,-1.63,2.30,100 or more,1571
-intermediate,2102,Santa Inês - Bacabal,1.28,-1.87,4.26,100 or more,810
-intermediate,2103,Caxias,5.03,0.11,9.48,100 or more,598
-intermediate,2104,Presidente Dutra,7.35,1.87,13.87,100 or more,551
-intermediate,2105,Imperatriz,7.57,4.08,10.79,100 or more,757
-intermediate,2201,Teresina,6.06,2.91,8.96,100 or more,983
-intermediate,2202,Parnaíba,2.62,-1.64,6.81,100 or more,567
-intermediate,2203,Picos,10.04,5.13,14.62,100 or more,741
-intermediate,2204,São Raimundo Nonato,18.25,8.86,28.38,100 or more,355
-intermediate,2205,Corrente - Bom Jesus,10.34,1.91,18.68,100 or more,358
-intermediate,2206,Floriano,7.46,1.44,13.89,100 or more,560
-intermediate,2301,Fortaleza,1.81,0.40,3.25,100 or more,781
-intermediate,2302,Quixadá,4.73,1.57,8.12,100 or more,558
-intermediate,2303,Iguatu,6.46,2.60,10.75,100 or more,391
-intermediate,2304,Juazeiro do Norte,5.79,3.04,8.54,100 or more,369
-intermediate,2305,Crateús,6.54,2.13,10.95,100 or more,368
-intermediate,2306,Sobral,3.46,0.35,6.33,100 or more,740
-intermediate,2401,Natal,4.48,1.86,6.68,100 or more,983
-intermediate,2402,Caicó,4.53,-0.85,9.85,100 or more,363
-intermediate,2403,Mossoró,5.91,2.35,9.63,100 or more,539
-intermediate,2501,João Pessoa,1.00,-2.68,4.46,100 or more,689
-intermediate,2502,Campina Grande,1.24,-1.52,3.93,100 or more,768
-intermediate,2503,Patos,6.14,2.80,9.79,100 or more,923
-intermediate,2504,Sousa - Cajazeiras,7.66,2.79,12.53,100 or more,385
-intermediate,2601,Recife,1.57,0.07,3.12,100 or more,1591
-intermediate,2602,Caruaru,5.30,2.84,7.56,100 or more,730
-intermediate,2603,Serra Talhada,11.29,6.03,16.35,100 or more,369
-intermediate,2604,Petrolina,8.74,4.11,13.29,100 or more,570
-intermediate,2701,Maceió,4.13,1.42,6.73,100 or more,1061
-intermediate,2702,Arapiraca,7.73,3.93,11.05,100 or more,843
-intermediate,2801,Aracaju,3.97,0.91,6.81,100 or more,503
-intermediate,2802,Itabaiana,5.76,1.55,9.96,100 or more,514
-intermediate,2901,Salvador,2.26,0.79,3.66,100 or more,420
-intermediate,2902,Santo Antônio de Jesus,1.60,-1.54,4.45,100 or more,785
-intermediate,2903,Ilhéus ¿ Itabuna,3.78,0.85,6.68,100 or more,726
-intermediate,2904,Vitória da Conquista,6.64,3.94,9.08,100 or more,897
-intermediate,2905,Guanambi,15.88,11.59,20.29,100 or more,353
-intermediate,2906,Barreiras,18.15,10.29,26.20,100 or more,351
-intermediate,2907,Irecê,8.42,4.41,12.47,100 or more,372
-intermediate,2908,Juazeiro,10.65,6.50,14.85,100 or more,375
-intermediate,2909,Paulo Afonso,7.47,2.43,12.55,100 or more,873
-intermediate,2910,Feira de Santana,7.35,4.48,9.88,100 or more,1104
-intermediate,3101,Belo Horizonte,9.79,5.69,15.30,100 or more,859
-intermediate,3102,Montes Claros,18.54,14.26,22.24,100 or more,1224
-intermediate,3103,Teófilo Otoni,9.27,5.61,12.87,100 or more,1255
-intermediate,3104,Governador Valadares,6.63,2.66,10.47,100 or more,724
-intermediate,3105,Ipatinga,4.53,0.71,8.39,100 or more,537
-intermediate,3106,Juíz de Fora,7.93,4.29,12.25,100 or more,1810
-intermediate,3107,Barbacena,5.20,1.85,8.94,100 or more,514
-intermediate,3108,Varginha,8.42,4.27,12.95,100 or more,1599
-intermediate,3109,Pouso Alegre,2.31,-1.35,6.19,100 or more,824
-intermediate,3110,Uberaba,19.19,11.45,28.15,100 or more,612
-intermediate,3111,Uberlândia,15.88,10.46,21.03,100 or more,466
-intermediate,3112,Patos de Minas,13.36,7.55,18.87,100 or more,493
-intermediate,3113,Divinópolis,14.48,10.30,19.23,100 or more,1001
-intermediate,3201,Vitória,1.34,-0.51,3.46,100 or more,389
-intermediate,3202,São Mateus,4.11,-0.23,8.28,100 or more,374
-intermediate,3203,Colatina,9.97,4.38,14.75,100 or more,365
-intermediate,3204,Cachoeiro do Itapemirim,4.49,0.72,8.13,100 or more,373
-intermediate,3301,Rio de Janeiro,10.41,7.77,12.70,100 or more,547
-intermediate,3302,Volta Redonda - Barra Mansa,5.83,3.10,8.45,100 or more,541
-intermediate,3303,Petrópolis,0.22,-2.75,3.14,100 or more,542
-intermediate,3304,Campos dos Goytacazes,7.76,3.64,11.92,100 or more,565
-intermediate,3305,Macaé - Rio das Ostras - Cabo Frio,4.78,1.86,7.58,100 or more,382
-intermediate,3501,São Paulo,7.96,5.92,10.25,100 or more,376
-intermediate,3502,Sorocaba,13.07,8.02,18.80,100 or more,1028
-intermediate,3503,Bauru,17.61,11.60,23.93,100 or more,643
-intermediate,3504,Marília,18.67,11.08,27.11,100 or more,750
-intermediate,3505,Presidente Prudente,14.58,8.79,20.75,100 or more,589
-intermediate,3506,Araçatuba,17.44,10.12,25.62,100 or more,461
-intermediate,3507,São José do Rio Preto,18.61,12.36,25.97,100 or more,942
-intermediate,3508,Ribeirão Preto,17.42,12.11,23.62,100 or more,761
-intermediate,3509,Araraquara,17.07,10.59,24.09,100 or more,314
-intermediate,3510,Campinas,13.98,8.07,20.88,100 or more,1802
-intermediate,3511,São José dos Campos,10.26,6.15,14.49,100 or more,855
-intermediate,4101,Curitiba,6.22,4.38,7.91,100 or more,525
-intermediate,4102,Guarapuava,9.02,2.67,15.08,100 or more,288
-intermediate,4103,Cascavel,9.42,5.64,13.26,100 or more,1118
-intermediate,4104,Maringá,15.03,10.63,20.19,100 or more,1046
-intermediate,4105,Londrina,14.43,9.68,20.24,100 or more,903
-intermediate,4106,Ponta Grossa,5.09,1.66,8.56,100 or more,483
-intermediate,4201,Florianópolis,3.63,-0.02,6.70,100 or more,185
-intermediate,4202,Criciúma,8.08,3.82,12.55,100 or more,547
-intermediate,4203,Lages,7.98,3.10,12.86,100 or more,333
-intermediate,4204,Chapecó,8.32,4.39,12.38,100 or more,983
-intermediate,4205,Caçador,0.24,-6.60,6.65,100 or more,325
-intermediate,4206,Joinville,6.89,3.19,10.54,100 or more,553
-intermediate,4207,Blumenau,9.46,5.97,13.34,100 or more,1090
-intermediate,4301,Porto Alegre,12.06,7.31,17.20,100 or more,1353
-intermediate,4302,Pelotas,8.25,4.93,11.66,100 or more,333
-intermediate,4303,Santa Maria,15.38,11.39,19.69,100 or more,627
-intermediate,4304,Uruguaiana,14.76,9.07,20.08,100 or more,452
-intermediate,4305,Ijuí,8.76,4.17,13.60,100 or more,944
-intermediate,4306,Passo Fundo,11.10,8.10,14.10,100 or more,1588
-intermediate,4307,Caxias do Sul,8.21,5.12,11.16,100 or more,646
-intermediate,4308,Santa Cruz do Sul - Lajeado,14.00,9.24,18.97,100 or more,634
-intermediate,5001,Campo Grande,13.08,6.67,20.77,100 or more,602
-intermediate,5002,Dourados,12.17,7.06,18.00,100 or more,765
-intermediate,5003,Corumbá,16.82,9.10,25.47,100 or more,450
-intermediate,5101,Cuiabá,6.88,3.11,10.37,100 or more,454
-intermediate,5102,Cáceres,8.49,-1.31,18.85,100 or more,423
-intermediate,5103,Sinop,3.49,-1.10,7.59,100 or more,1059
-intermediate,5104,Barra do Garças,5.10,-0.78,11.34,100 or more,518
-intermediate,5105,Rondonópolis,3.27,-3.82,10.65,100 or more,456
-intermediate,5201,Goiânia,9.65,6.21,12.52,100 or more,1002
-intermediate,5202,Itumbiara,12.24,4.42,20.90,100 or more,492
-intermediate,5203,Rio Verde,13.62,7.24,19.83,100 or more,468
-intermediate,5204,São Luís de Montes Belos - Iporá,13.47,5.29,21.08,100 or more,510
-intermediate,5205,Porangatu - Uruaçu,9.53,2.20,16.31,100 or more,518
-intermediate,5206,Luziânia - Águas Lindas de Goiás,8.90,4.55,12.72,100 or more,663
-intermediate,5301,Distrito Federal,6.25,3.97,8.97,100 or more,169
-state,AC,AC,-0.22,-4.09,3.65,100 or more,836
-state,AL,AL,5.36,3.49,7.06,100 or more,1904
-state,AM,AM,4.78,2.45,7.65,100 or more,2074
-state,AP,AP,1.58,-3.05,6.45,100 or more,762
-state,BA,BA,5.62,4.42,6.86,100 or more,6256
-state,CE,CE,3.38,2.28,4.45,100 or more,3207
-state,DF,DF,6.25,3.97,8.97,100 or more,169
-state,ES,ES,3.30,1.84,4.76,100 or more,1501
-state,GO,GO,10.27,7.33,13.04,100 or more,3653
-state,MA,MA,2.82,1.49,4.10,100 or more,4287
-state,MG,MG,9.87,7.06,13.44,100 or more,11918
-state,MS,MS,13.29,8.37,19.23,100 or more,1817
-state,MT,MT,5.48,2.15,8.72,100 or more,2910
-state,PA,PA,2.25,0.72,3.86,100 or more,3905
-state,PB,PB,2.49,0.43,4.42,100 or more,2765
-state,PE,PE,3.67,2.12,5.22,100 or more,3260
-state,PI,PI,6.86,4.48,8.98,100 or more,3564
-state,PR,PR,9.69,7.71,11.97,100 or more,4363
-state,RJ,RJ,9.04,6.80,11.07,100 or more,2577
-state,RN,RN,4.92,2.77,6.96,100 or more,1885
-state,RO,RO,4.46,1.47,7.98,100 or more,1034
-state,RR,RR,-0.55,-4.93,4.21,100 or more,796
-state,RS,RS,11.44,8.49,14.70,100 or more,6577
-state,SC,SC,7.30,4.96,9.82,100 or more,4016
-state,SE,SE,4.58,1.89,7.01,100 or more,1017
-state,SP,SP,11.17,8.14,14.54,100 or more,8521
-state,TO,TO,6.37,1.33,11.03,100 or more,2012
+region,110001,Porto Velho,3.6,-0.8,8.1,100 or more,174,region,110001,3.6,-0.8,8.1,cannot tell,cannot tell
+region,110002,Ariquemes,3.7,-7.0,13.6,100 or more,188,intermediate,1101,3.2,-1.3,8.1,cannot tell,cannot tell
+region,110003,Jaru,0.2,-9.8,10.1,100 or more,180,intermediate,1101,3.2,-1.3,8.1,cannot tell,cannot tell
+region,110004,Ji-Paraná,7.2,1.0,13.3,100 or more,172,intermediate,1102,5.9,1.8,10.8,more deaths,more deaths
+region,110005,Cacoal,2.0,-4.8,9.2,100 or more,163,intermediate,1102,5.9,1.8,10.8,more deaths,more deaths
+region,110006,Vilhena,11.6,0.6,24.0,100 or more,157,intermediate,1102,5.9,1.8,10.8,more deaths,more deaths
+region,120001,Rio Branco,-0.1,-5.1,5.2,100 or more,175,intermediate,1201,-0.2,-4.5,4.5,no clear rise,no clear rise
+region,120002,Brasiléia,1.1,-15.8,20.5,100 or more,159,intermediate,1201,-0.2,-4.5,4.5,no clear rise,no clear rise
+region,120003,Sena Madureira,-2.6,-19.8,17.1,100 or more,167,intermediate,1201,-0.2,-4.5,4.5,no clear rise,no clear rise
+region,120004,Cruzeiro do Sul,-1.3,-11.3,8.7,100 or more,160,state,AC,-0.2,-4.1,3.6,no clear rise,no clear rise
+region,120005,Tarauacá,1.1,-14.3,17.6,100 or more,175,state,AC,-0.2,-4.1,3.6,no clear rise,no clear rise
+region,130001,Manaus,5.4,2.6,8.4,100 or more,194,region,130001,5.4,2.6,8.4,more deaths,more deaths
+region,130002,São Gabriel da Cachoeira,-1.0,-14.3,12.9,100 or more,201,intermediate,1301,5.6,2.7,8.6,more deaths,more deaths
+region,130003,Coari,6.6,-5.6,17.7,100 or more,186,intermediate,1301,5.6,2.7,8.6,more deaths,more deaths
+region,130004,Manacapuru,14.4,4.2,26.1,100 or more,201,intermediate,1301,5.6,2.7,8.6,more deaths,more deaths
+region,130005,Tefé,3.5,-9.0,16.5,100 or more,183,state,AM,4.8,2.4,7.6,more deaths,more deaths
+region,130006,Tabatinga,4.7,-6.1,19.4,100 or more,189,state,AM,4.8,2.4,7.6,more deaths,more deaths
+region,130007,Eirunepé,-15.1,-26.6,-0.8,100 or more,181,state,AM,4.8,2.4,7.6,more deaths,more deaths
+region,130008,Lábrea,13.4,0.0,25.4,100 or more,174,state,AM,4.8,2.4,7.6,more deaths,more deaths
+region,130009,Manicoré,3.0,-11.4,19.8,100 or more,169,state,AM,4.8,2.4,7.6,more deaths,more deaths
+region,130010,Parintins,2.4,-10.1,14.1,100 or more,201,state,AM,4.8,2.4,7.6,more deaths,more deaths
+region,130011,Itacoatiara,1.7,-8.1,13.9,100 or more,195,state,AM,4.8,2.4,7.6,more deaths,more deaths
+region,140001,Boa Vista,-0.4,-5.2,4.4,100 or more,202,region,140001,-0.4,-5.2,4.4,no clear rise,no clear rise
+region,140002,Pacaraima,-0.5,-17.3,20.8,100 or more,207,intermediate,1401,-0.4,-5.0,4.1,no clear rise,no clear rise
+region,140003,Rorainópolis,1.4,-15.2,18.1,100 or more,197,state,RR,-0.6,-4.9,4.2,no clear rise,no clear rise
+region,140004,Caracaraí,,,,under 100,190,state,RR,-0.6,-4.9,4.2,no clear rise,no clear rise
+region,150001,Belém,0.7,-1.6,2.9,100 or more,185,region,150001,0.7,-1.6,2.9,no clear rise,no clear rise
+region,150002,Cametá,2.9,-5.2,11.0,100 or more,189,intermediate,1501,0.8,-1.4,3.0,no clear rise,no clear rise
+region,150003,Abaetetuba,1.4,-5.6,8.6,100 or more,184,intermediate,1501,0.8,-1.4,3.0,no clear rise,no clear rise
+region,150004,Castanhal,4.7,0.3,9.0,100 or more,202,region,150004,4.7,0.3,9.0,more deaths,cannot tell
+region,150005,Bragança,5.7,-1.5,14.6,100 or more,138,intermediate,1502,3.2,0.4,6.0,more deaths,cannot tell
+region,150006,Capanema,2.7,-5.3,12.2,100 or more,143,intermediate,1502,3.2,0.4,6.0,more deaths,cannot tell
+region,150007,Paragominas,0.5,-6.6,9.1,100 or more,199,intermediate,1502,3.2,0.4,6.0,more deaths,cannot tell
+region,150008,Capitão Poço,-1.5,-11.2,8.1,100 or more,189,intermediate,1502,3.2,0.4,6.0,more deaths,cannot tell
+region,150009,Marabá,0.7,-3.5,5.0,100 or more,192,region,150009,0.7,-3.5,5.0,cannot tell,cannot tell
+region,150010,Parauapebas,4.3,-2.1,10.8,100 or more,178,intermediate,1503,2.6,-0.6,5.8,cannot tell,cannot tell
+region,150011,Tucuruí,4.6,-3.9,12.6,100 or more,194,intermediate,1503,2.6,-0.6,5.8,cannot tell,cannot tell
+region,150012,Redenção,6.2,-0.8,13.1,100 or more,178,state,PA,2.2,0.7,3.9,more deaths,no clear rise
+region,150013,Tucumã - São Félix do Xingu,2.4,-10.4,14.2,100 or more,173,state,PA,2.2,0.7,3.9,more deaths,no clear rise
+region,150014,Xinguara,-2.7,-13.6,8.3,100 or more,169,state,PA,2.2,0.7,3.9,more deaths,no clear rise
+region,150015,Santarém,7.7,2.9,12.4,100 or more,193,region,150015,7.7,2.9,12.4,more deaths,more deaths
+region,150016,Itaituba,1.2,-5.3,7.6,100 or more,198,intermediate,1505,5.8,2.3,9.3,more deaths,more deaths
+region,150017,Oriximiná,7.4,-0.6,15.4,100 or more,208,intermediate,1505,5.8,2.3,9.3,more deaths,more deaths
+region,150018,Altamira,-1.6,-7.1,5.4,100 or more,192,state,PA,2.2,0.7,3.9,more deaths,no clear rise
+region,150019,Almeirim - Porto de Moz,5.3,-16.4,24.5,100 or more,199,state,PA,2.2,0.7,3.9,more deaths,no clear rise
+region,150020,Breves,9.6,0.0,20.1,100 or more,202,state,PA,2.2,0.7,3.9,more deaths,no clear rise
+region,150021,Soure-Salvaterra,-6.3,-16.5,3.0,100 or more,200,state,PA,2.2,0.7,3.9,more deaths,no clear rise
+region,160001,Macapá,1.0,-4.1,6.4,100 or more,182,state,AP,1.6,-3.0,6.4,cannot tell,cannot tell
+region,160002,Laranjal do Jari,6.0,-9.7,25.2,100 or more,191,state,AP,1.6,-3.0,6.4,cannot tell,cannot tell
+region,160003,Oiapoque,5.0,-13.2,21.5,100 or more,197,state,AP,1.6,-3.0,6.4,cannot tell,cannot tell
+region,160004,Porto Grande,2.0,-17.1,21.2,100 or more,192,state,AP,1.6,-3.0,6.4,cannot tell,cannot tell
+region,170001,Palmas,11.4,3.7,19.0,100 or more,186,none,,,,,cannot tell,cannot tell
+region,170002,Porto Nacional,14.3,1.6,26.5,100 or more,177,none,,,,,cannot tell,cannot tell
+region,170003,Paraíso do Tocantins,2.8,-6.4,12.0,100 or more,184,none,,,,,cannot tell,cannot tell
+region,170004,Miracema do Tocantins,-6.5,-20.4,7.4,100 or more,187,none,,,,,cannot tell,cannot tell
+region,170005,Araguaína,2.9,-5.5,10.1,100 or more,190,intermediate,1702,3.6,-0.9,8.2,cannot tell,cannot tell
+region,170006,Guaraí,3.8,-7.9,15.6,100 or more,178,intermediate,1702,3.6,-0.9,8.2,cannot tell,cannot tell
+region,170007,Colinas do Tocantins,10.4,-3.7,24.8,100 or more,191,intermediate,1702,3.6,-0.9,8.2,cannot tell,cannot tell
+region,170008,Tocantinópolis,14.7,-2.8,35.6,100 or more,186,intermediate,1702,3.6,-0.9,8.2,cannot tell,cannot tell
+region,170009,Araguatins,-2.6,-10.8,5.6,100 or more,186,intermediate,1702,3.6,-0.9,8.2,cannot tell,cannot tell
+region,170010,Gurupi,13.1,4.3,22.9,100 or more,180,none,,,,,cannot tell,cannot tell
+region,170011,Dianópolis,2.2,-14.9,19.3,100 or more,167,none,,,,,cannot tell,cannot tell
+region,210001,São Luís,-0.7,-3.3,2.0,100 or more,203,region,210001,-0.7,-3.3,2.0,no clear rise,no clear rise
+region,210002,Pinheiro,-2.8,-9.4,2.9,100 or more,197,intermediate,2101,0.2,-1.6,2.3,no clear rise,no clear rise
+region,210003,Chapadinha,0.9,-5.8,7.6,100 or more,194,intermediate,2101,0.2,-1.6,2.3,no clear rise,no clear rise
+region,210004,Itapecuru Mirim,6.9,0.0,13.9,100 or more,202,intermediate,2101,0.2,-1.6,2.3,no clear rise,no clear rise
+region,210005,Viana,-1.8,-9.1,4.6,100 or more,198,intermediate,2101,0.2,-1.6,2.3,no clear rise,no clear rise
+region,210006,Barreirinhas,10.7,-2.2,23.5,100 or more,179,intermediate,2101,0.2,-1.6,2.3,no clear rise,no clear rise
+region,210007,Tutóia - Araioses,12.4,2.1,21.7,100 or more,196,intermediate,2101,0.2,-1.6,2.3,no clear rise,no clear rise
+region,210008,Cururupu,-6.0,-14.2,2.2,100 or more,202,intermediate,2101,0.2,-1.6,2.3,no clear rise,no clear rise
+region,210009,Santa Inês,-2.2,-6.6,2.1,100 or more,210,region,210009,-2.2,-6.6,2.1,no clear rise,no clear rise
+region,210010,Bacabal,5.6,0.2,10.1,100 or more,204,intermediate,2102,1.3,-1.9,4.3,no clear rise,no clear rise
+region,210011,Governador Nunes Freire,-1.3,-10.3,7.7,100 or more,193,intermediate,2102,1.3,-1.9,4.3,no clear rise,no clear rise
+region,210012,Pedreiras,2.7,-3.8,9.2,100 or more,203,intermediate,2102,1.3,-1.9,4.3,no clear rise,no clear rise
+region,210013,Caxias,4.2,-2.7,11.2,100 or more,196,intermediate,2103,5.0,0.1,9.5,more deaths,cannot tell
+region,210014,Timon,9.0,0.0,17.1,100 or more,197,intermediate,2103,5.0,0.1,9.5,more deaths,cannot tell
+region,210015,Codó,1.7,-5.0,8.9,100 or more,205,intermediate,2103,5.0,0.1,9.5,more deaths,cannot tell
+region,210016,Presidente Dutra,5.6,-1.6,14.0,100 or more,186,state,MA,2.8,1.5,4.1,more deaths,more deaths
+region,210017,São João dos Patos,11.9,2.9,21.4,100 or more,186,state,MA,2.8,1.5,4.1,more deaths,more deaths
+region,210018,Colinas,2.8,-11.5,21.3,100 or more,179,state,MA,2.8,1.5,4.1,more deaths,more deaths
+region,210019,Imperatriz,5.9,1.8,10.0,100 or more,195,region,210019,5.9,1.8,10.0,more deaths,more deaths
+region,210020,Barra do Corda,5.2,-2.8,15.4,100 or more,187,intermediate,2105,7.6,4.1,10.8,more deaths,more deaths
+region,210021,Açailândia,10.2,1.9,18.6,100 or more,188,intermediate,2105,7.6,4.1,10.8,more deaths,more deaths
+region,210022,Balsas,11.9,3.2,20.6,100 or more,187,intermediate,2105,7.6,4.1,10.8,more deaths,more deaths
+region,220001,Teresina,4.5,0.8,8.0,100 or more,197,region,220001,4.5,0.8,8.0,more deaths,cannot tell
+region,220002,Amarante - Água Branca - Regeneração,10.5,3.6,17.4,100 or more,195,intermediate,2201,6.1,2.9,9.0,more deaths,more deaths
+region,220003,Campo Maior,4.4,-4.3,13.1,100 or more,196,intermediate,2201,6.1,2.9,9.0,more deaths,more deaths
+region,220004,Valença do Piauí,16.2,3.4,27.3,100 or more,190,intermediate,2201,6.1,2.9,9.0,more deaths,more deaths
+region,220005,Barras,9.2,-1.7,22.0,100 or more,205,intermediate,2201,6.1,2.9,9.0,more deaths,more deaths
+region,220006,Parnaíba,0.0,-7.0,6.7,100 or more,192,intermediate,2202,2.6,-1.6,6.8,cannot tell,cannot tell
+region,220007,Piripiri,2.5,-4.2,9.4,100 or more,176,intermediate,2202,2.6,-1.6,6.8,cannot tell,cannot tell
+region,220008,Esperantina,8.4,-0.6,17.9,100 or more,199,intermediate,2202,2.6,-1.6,6.8,cannot tell,cannot tell
+region,220009,Picos,7.3,1.2,12.7,100 or more,181,intermediate,2203,10.0,5.1,14.6,more deaths,more deaths
+region,220010,Paulistana,23.3,10.3,36.9,100 or more,195,intermediate,2203,10.0,5.1,14.6,more deaths,more deaths
+region,220011,Oeiras,4.6,-6.0,17.1,100 or more,186,intermediate,2203,10.0,5.1,14.6,more deaths,more deaths
+region,220012,Simplício Mendes,16.0,1.4,30.7,100 or more,179,intermediate,2203,10.0,5.1,14.6,more deaths,more deaths
+region,220013,São Raimundo Nonato,20.2,7.3,33.0,100 or more,180,state,PI,6.9,4.5,9.0,more deaths,more deaths
+region,220014,São João do Piauí,14.4,-0.4,33.2,100 or more,175,state,PI,6.9,4.5,9.0,more deaths,more deaths
+region,220015,Corrente,9.7,-0.4,19.8,100 or more,177,state,PI,6.9,4.5,9.0,more deaths,more deaths
+region,220016,Bom Jesus,11.3,-0.2,24.9,100 or more,181,state,PI,6.9,4.5,9.0,more deaths,more deaths
+region,220017,Floriano,5.9,-1.5,13.4,100 or more,186,state,PI,6.9,4.5,9.0,more deaths,more deaths
+region,220018,Uruçuí,12.7,-1.2,30.6,100 or more,193,state,PI,6.9,4.5,9.0,more deaths,more deaths
+region,220019,Canto do Buriti,6.3,-6.9,20.1,100 or more,181,state,PI,6.9,4.5,9.0,more deaths,more deaths
+region,230001,Fortaleza,1.7,0.1,3.2,100 or more,170,region,230001,1.7,0.1,3.2,more deaths,no clear rise
+region,230002,Itapipoca,4.6,-1.5,11.0,100 or more,164,intermediate,2301,1.8,0.4,3.2,more deaths,no clear rise
+region,230003,Redenção-Acarape,1.1,-5.0,7.2,100 or more,156,intermediate,2301,1.8,0.4,3.2,more deaths,no clear rise
+region,230004,Canindé,2.8,-4.6,10.8,100 or more,137,intermediate,2301,1.8,0.4,3.2,more deaths,no clear rise
+region,230005,Itapagé,0.4,-7.6,8.3,100 or more,154,intermediate,2301,1.8,0.4,3.2,more deaths,no clear rise
+region,230006,Quixadá,9.8,4.1,16.2,100 or more,160,intermediate,2302,4.7,1.6,8.1,more deaths,more deaths
+region,230007,Russas - Limoeiro do Norte,4.1,-0.8,8.9,100 or more,211,region,230007,4.1,-0.8,8.9,cannot tell,cannot tell
+region,230008,Aracati,-3.5,-11.0,4.9,100 or more,187,intermediate,2302,4.7,1.6,8.1,more deaths,more deaths
+region,230009,Iguatu,5.5,1.0,10.1,100 or more,198,region,230009,5.5,1.0,10.1,more deaths,cannot tell
+region,230010,Icó,9.2,0.0,19.1,100 or more,193,intermediate,2303,6.5,2.6,10.8,more deaths,more deaths
+region,230011,Juazeiro do Norte,5.8,2.7,8.8,100 or more,181,region,230011,5.8,2.7,8.8,more deaths,more deaths
+region,230012,Brejo Santo,6.0,-0.6,12.5,100 or more,188,intermediate,2304,5.8,3.0,8.5,more deaths,more deaths
+region,230013,Crateús,3.5,-1.6,8.5,100 or more,193,intermediate,2305,6.5,2.1,11.0,more deaths,more deaths
+region,230014,Tauá,15.9,6.5,25.6,100 or more,175,intermediate,2305,6.5,2.1,11.0,more deaths,more deaths
+region,230015,Sobral,3.6,-1.4,8.6,100 or more,180,intermediate,2306,3.5,0.4,6.3,more deaths,cannot tell
+region,230016,São Benedito - Ipu - Guaraciaba do Norte - Tianguá,1.0,-3.2,5.3,100 or more,199,region,230016,1.0,-3.2,5.3,cannot tell,cannot tell
+region,230017,Acaraú,5.3,-1.8,13.0,100 or more,178,intermediate,2306,3.5,0.4,6.3,more deaths,cannot tell
+region,230018,Camocim,8.3,0.3,16.4,100 or more,183,intermediate,2306,3.5,0.4,6.3,more deaths,cannot tell
+region,240001,Natal,4.4,1.5,7.1,100 or more,180,region,240001,4.4,1.5,7.1,more deaths,more deaths
+region,240002,Santo Antônio - Passa e Fica - Nova Cruz,-3.4,-11.0,4.3,100 or more,158,intermediate,2401,4.5,1.9,6.7,more deaths,more deaths
+region,240003,Canguaretama,10.0,-2.3,22.1,100 or more,161,intermediate,2401,4.5,1.9,6.7,more deaths,more deaths
+region,240004,Santa Cruz,5.8,-7.9,19.8,100 or more,161,intermediate,2401,4.5,1.9,6.7,more deaths,more deaths
+region,240005,João Câmara,4.9,-6.8,16.7,100 or more,165,intermediate,2401,4.5,1.9,6.7,more deaths,more deaths
+region,240006,São Paulo do Potengi,10.2,-3.4,22.6,100 or more,158,intermediate,2401,4.5,1.9,6.7,more deaths,more deaths
+region,240007,Caicó,4.6,-1.5,10.8,100 or more,188,state,RN,4.9,2.8,7.0,more deaths,more deaths
+region,240008,Currais Novos,4.3,-5.2,13.4,100 or more,175,state,RN,4.9,2.8,7.0,more deaths,more deaths
+region,240009,Mossoró,7.3,2.3,12.5,100 or more,196,intermediate,2403,5.9,2.4,9.6,more deaths,more deaths
+region,240010,Pau dos Ferros,-0.4,-6.7,5.6,100 or more,168,intermediate,2403,5.9,2.4,9.6,more deaths,more deaths
+region,240011,Açu,10.0,3.8,16.2,100 or more,175,intermediate,2403,5.9,2.4,9.6,more deaths,more deaths
+region,250001,João Pessoa,0.5,-4.7,5.4,100 or more,169,intermediate,2501,1.0,-2.7,4.5,no clear rise,no clear rise
+region,250002,Guarabira,1.1,-3.5,6.4,100 or more,185,intermediate,2501,1.0,-2.7,4.5,no clear rise,no clear rise
+region,250003,Mamanguape - Rio Tinto,4.4,-3.3,12.1,100 or more,158,intermediate,2501,1.0,-2.7,4.5,no clear rise,no clear rise
+region,250004,Itabaiana,3.4,-7.4,14.2,100 or more,177,intermediate,2501,1.0,-2.7,4.5,no clear rise,no clear rise
+region,250005,Campina Grande,0.6,-2.4,3.6,100 or more,184,region,250005,0.6,-2.4,3.6,no clear rise,no clear rise
+region,250006,Cuité - Nova Floresta,9.9,-0.8,20.0,100 or more,168,intermediate,2502,1.2,-1.5,3.9,no clear rise,no clear rise
+region,250007,Monteiro,-1.3,-12.1,9.9,100 or more,207,intermediate,2502,1.2,-1.5,3.9,no clear rise,no clear rise
+region,250008,Sumé,1.9,-8.3,12.1,100 or more,209,intermediate,2502,1.2,-1.5,3.9,no clear rise,no clear rise
+region,250009,Patos,5.1,-0.6,11.1,100 or more,177,intermediate,2503,6.1,2.8,9.8,more deaths,more deaths
+region,250010,Itaporanga,5.8,-3.4,15.7,100 or more,194,intermediate,2503,6.1,2.8,9.8,more deaths,more deaths
+region,250011,Catolé do Rocha - São Bento,0.1,-7.2,7.5,100 or more,196,intermediate,2503,6.1,2.8,9.8,more deaths,more deaths
+region,250012,Pombal,17.8,6.8,28.8,100 or more,176,intermediate,2503,6.1,2.8,9.8,more deaths,more deaths
+region,250013,Princesa Isabel,11.7,-0.7,24.1,100 or more,180,intermediate,2503,6.1,2.8,9.8,more deaths,more deaths
+region,250014,Sousa,8.4,1.2,15.5,100 or more,192,intermediate,2504,7.7,2.8,12.5,more deaths,more deaths
+region,250015,Cajazeiras,7.0,-1.3,14.3,100 or more,193,intermediate,2504,7.7,2.8,12.5,more deaths,more deaths
+region,260001,Recife,1.5,-0.1,3.1,100 or more,184,region,260001,1.5,-0.1,3.1,no clear rise,no clear rise
+region,260002,Goiana ¿ Timbaúba,0.8,-4.6,7.0,100 or more,167,intermediate,2601,1.6,0.1,3.1,more deaths,no clear rise
+region,260003,Palmares,-2.8,-9.2,3.1,100 or more,185,intermediate,2601,1.6,0.1,3.1,more deaths,no clear rise
+region,260004,Limoeiro,9.8,3.4,17.0,100 or more,174,intermediate,2601,1.6,0.1,3.1,more deaths,no clear rise
+region,260005,Vitória de Santo Antão,1.6,-4.4,7.7,100 or more,174,intermediate,2601,1.6,0.1,3.1,more deaths,no clear rise
+region,260006,Carpina,-0.1,-6.8,6.9,100 or more,177,intermediate,2601,1.6,0.1,3.1,more deaths,no clear rise
+region,260007,Barreiros - Sirinhaém,-2.6,-9.9,4.6,100 or more,176,intermediate,2601,1.6,0.1,3.1,more deaths,no clear rise
+region,260008,Surubim,2.2,-7.0,11.1,100 or more,178,intermediate,2601,1.6,0.1,3.1,more deaths,no clear rise
+region,260009,Caruaru,5.4,2.7,8.5,100 or more,193,region,260009,5.4,2.7,8.5,more deaths,more deaths
+region,260010,Garanhuns,1.2,-3.4,5.6,100 or more,169,region,260010,1.2,-3.4,5.6,cannot tell,cannot tell
+region,260011,Arcoverde,13.6,5.3,23.5,100 or more,177,intermediate,2602,5.3,2.8,7.6,more deaths,more deaths
+region,260012,Belo Jardim ¿ Pesqueira,3.0,-2.4,8.6,100 or more,191,intermediate,2602,5.3,2.8,7.6,more deaths,more deaths
+region,260013,Serra Talhada,13.3,7.7,18.9,100 or more,186,state,PE,3.7,2.1,5.2,more deaths,more deaths
+region,260014,Afogados da Ingazeira,8.3,0.6,15.7,100 or more,183,state,PE,3.7,2.1,5.2,more deaths,more deaths
+region,260015,Petrolina,8.6,1.6,15.5,100 or more,187,intermediate,2604,8.7,4.1,13.3,more deaths,more deaths
+region,260016,Araripina,5.0,-1.1,11.2,100 or more,190,intermediate,2604,8.7,4.1,13.3,more deaths,more deaths
+region,260017,Salgueiro,15.9,8.7,23.1,100 or more,193,intermediate,2604,8.7,4.1,13.3,more deaths,more deaths
+region,260018,Escada - Ribeirão,3.3,-4.7,12.6,100 or more,176,intermediate,2601,1.6,0.1,3.1,more deaths,no clear rise
+region,270001,Maceió,2.7,-0.6,5.8,100 or more,193,region,270001,2.7,-0.6,5.8,cannot tell,cannot tell
+region,270002,Porto Calvo - São Luís do Quitunde,11.3,3.6,18.6,100 or more,178,intermediate,2701,4.1,1.4,6.7,more deaths,more deaths
+region,270003,Penedo,7.5,-0.1,15.1,100 or more,161,intermediate,2701,4.1,1.4,6.7,more deaths,more deaths
+region,270004,São Miguel dos Campos,2.0,-5.8,9.8,100 or more,173,intermediate,2701,4.1,1.4,6.7,more deaths,more deaths
+region,270005,União dos Palmares,6.5,-1.7,13.6,100 or more,179,intermediate,2701,4.1,1.4,6.7,more deaths,more deaths
+region,270006,Atalaia,3.8,-5.1,12.6,100 or more,177,intermediate,2701,4.1,1.4,6.7,more deaths,more deaths
+region,270007,Arapiraca,7.2,2.8,11.3,100 or more,167,region,270007,7.2,2.8,11.3,more deaths,more deaths
+region,270008,Palmeira dos Índios,5.0,-1.8,11.8,100 or more,170,intermediate,2702,7.7,3.9,11.0,more deaths,more deaths
+region,270009,Delmiro Gouveia,10.5,1.4,19.9,100 or more,168,intermediate,2702,7.7,3.9,11.0,more deaths,more deaths
+region,270010,Santana do Ipanema,6.5,-1.9,15.5,100 or more,171,intermediate,2702,7.7,3.9,11.0,more deaths,more deaths
+region,270011,Pão de Açúcar - Olho d'Água das Flores ¿ Batalha,13.2,3.4,22.9,100 or more,167,intermediate,2702,7.7,3.9,11.0,more deaths,more deaths
+region,280001,Aracaju,5.1,1.6,8.3,100 or more,168,region,280001,5.1,1.6,8.3,more deaths,more deaths
+region,280002,Estância,-0.5,-6.6,6.2,100 or more,175,intermediate,2801,4.0,0.9,6.8,more deaths,cannot tell
+region,280003,Propriá,3.3,-4.4,11.0,100 or more,160,intermediate,2801,4.0,0.9,6.8,more deaths,cannot tell
+region,280004,Itabaiana,6.0,0.1,11.8,100 or more,174,intermediate,2802,5.8,1.6,10.0,more deaths,more deaths
+region,280005,Lagarto,4.9,-1.1,11.2,100 or more,172,intermediate,2802,5.8,1.6,10.0,more deaths,more deaths
+region,280006,Nossa Senhora da Glória,7.1,-1.9,16.6,100 or more,168,intermediate,2802,5.8,1.6,10.0,more deaths,more deaths
+region,290001,Salvador,2.2,0.5,3.8,100 or more,232,region,290001,2.2,0.5,3.8,more deaths,no clear rise
+region,290002,Alagoinhas,3.3,-1.5,8.5,100 or more,188,intermediate,2901,2.3,0.8,3.7,more deaths,no clear rise
+region,290003,Santo Antônio de Jesus,2.3,-3.0,7.5,100 or more,186,intermediate,2902,1.6,-1.5,4.4,no clear rise,no clear rise
+region,290004,Cruz das Almas,1.9,-5.0,8.1,100 or more,183,intermediate,2902,1.6,-1.5,4.4,no clear rise,no clear rise
+region,290005,Valença,1.6,-4.6,7.9,100 or more,184,intermediate,2902,1.6,-1.5,4.4,no clear rise,no clear rise
+region,290006,Nazaré ¿ Maragogipe,0.3,-6.0,6.9,100 or more,232,intermediate,2902,1.6,-1.5,4.4,no clear rise,no clear rise
+region,290007,Ilhéus ¿ Itabuna,3.6,-0.6,7.5,100 or more,177,region,290007,3.6,-0.6,7.5,cannot tell,cannot tell
+region,290008,Teixeira de Freitas,3.8,-0.5,8.2,100 or more,185,region,290008,3.8,-0.5,8.2,cannot tell,cannot tell
+region,290009,Eunápolis - Porto Seguro,1.2,-4.1,7.3,100 or more,183,intermediate,2903,3.8,0.8,6.7,more deaths,cannot tell
+region,290010,Camacan,11.0,0.1,21.4,100 or more,181,intermediate,2903,3.8,0.8,6.7,more deaths,cannot tell
+region,290011,Vitória da Conquista,4.9,1.3,8.4,100 or more,181,region,290011,4.9,1.3,8.4,more deaths,more deaths
+region,290012,Jequié,6.7,2.0,11.5,100 or more,179,region,290012,6.7,2.0,11.5,more deaths,more deaths
+region,290013,Brumado,15.1,7.3,22.0,100 or more,182,intermediate,2904,6.6,3.9,9.1,more deaths,more deaths
+region,290014,Ipiaú,1.0,-5.4,7.7,100 or more,181,intermediate,2904,6.6,3.9,9.1,more deaths,more deaths
+region,290015,Itapetinga,12.4,3.2,21.5,100 or more,174,intermediate,2904,6.6,3.9,9.1,more deaths,more deaths
+region,290016,Guanambi,14.4,9.1,19.7,100 or more,181,intermediate,2905,15.9,11.6,20.3,more deaths,more deaths
+region,290017,Bom Jesus da Lapa,19.3,11.9,26.6,100 or more,172,intermediate,2905,15.9,11.6,20.3,more deaths,more deaths
+region,290018,Barreiras,15.4,7.0,23.4,100 or more,174,state,BA,5.6,4.4,6.9,more deaths,more deaths
+region,290019,Santa Maria da Vitoria,26.7,12.1,40.8,100 or more,177,state,BA,5.6,4.4,6.9,more deaths,more deaths
+region,290020,Irecê,3.8,-0.5,8.8,100 or more,202,region,290020,3.8,-0.5,8.8,cannot tell,cannot tell
+region,290021,Xique-Xique ¿ Barra,18.5,11.4,25.6,100 or more,170,intermediate,2907,8.4,4.4,12.5,more deaths,more deaths
+region,290022,Juazeiro,12.4,6.0,17.3,100 or more,187,intermediate,2908,10.6,6.5,14.8,more deaths,more deaths
+region,290023,Senhor do Bonfim,7.8,0.8,16.0,100 or more,188,intermediate,2908,10.6,6.5,14.8,more deaths,more deaths
+region,290024,Paulo Afonso,11.9,3.4,20.6,100 or more,169,state,BA,5.6,4.4,6.9,more deaths,more deaths
+region,290025,Ribeira do Pombal,4.2,-2.3,10.8,100 or more,184,state,BA,5.6,4.4,6.9,more deaths,more deaths
+region,290026,Euclides da Cunha,9.0,0.2,18.6,100 or more,173,state,BA,5.6,4.4,6.9,more deaths,more deaths
+region,290027,Cícero Dantas,7.0,-4.7,18.0,100 or more,182,state,BA,5.6,4.4,6.9,more deaths,more deaths
+region,290028,Jeremoabo,2.9,-8.0,13.7,100 or more,165,state,BA,5.6,4.4,6.9,more deaths,more deaths
+region,290029,Feira de Santana,6.3,2.6,9.6,100 or more,189,region,290029,6.3,2.6,9.6,more deaths,more deaths
+region,290030,Jacobina,15.1,8.0,21.7,100 or more,191,intermediate,2910,7.4,4.5,9.9,more deaths,more deaths
+region,290031,Itaberaba,10.9,3.8,17.9,100 or more,174,intermediate,2910,7.4,4.5,9.9,more deaths,more deaths
+region,290032,Conceição do Coité,9.6,2.2,17.3,100 or more,178,intermediate,2910,7.4,4.5,9.9,more deaths,more deaths
+region,290033,Serrinha,1.1,-5.9,8.1,100 or more,185,intermediate,2910,7.4,4.5,9.9,more deaths,more deaths
+region,290034,Seabra,-0.2,-8.8,8.4,100 or more,187,intermediate,2910,7.4,4.5,9.9,more deaths,more deaths
+region,310001,Belo Horizonte,10.3,5.7,16.3,100 or more,172,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310002,Sete Lagoas,8.3,2.5,14.9,100 or more,165,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310003,Santa Bárbara - Ouro Preto,3.5,-3.0,9.8,100 or more,173,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310004,Curvelo,19.0,8.0,29.4,100 or more,172,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310005,Itabira,-2.4,-11.7,6.6,100 or more,177,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310006,Montes Claros,17.3,11.8,22.4,100 or more,172,intermediate,3102,18.5,14.3,22.2,more deaths,more deaths
+region,310007,Janaúba,17.1,9.3,25.2,100 or more,176,intermediate,3102,18.5,14.3,22.2,more deaths,more deaths
+region,310008,Salinas,14.6,4.8,24.5,100 or more,181,intermediate,3102,18.5,14.3,22.2,more deaths,more deaths
+region,310009,Januária,29.4,17.5,40.2,100 or more,172,intermediate,3102,18.5,14.3,22.2,more deaths,more deaths
+region,310010,Pirapora,14.1,3.3,24.4,100 or more,180,intermediate,3102,18.5,14.3,22.2,more deaths,more deaths
+region,310011,São Francisco,31.7,17.9,45.4,100 or more,164,intermediate,3102,18.5,14.3,22.2,more deaths,more deaths
+region,310012,Espinosa,16.2,3.0,28.3,100 or more,179,intermediate,3102,18.5,14.3,22.2,more deaths,more deaths
+region,310013,Teófilo Otoni,6.0,1.9,10.1,100 or more,181,region,310013,6.0,1.9,10.1,more deaths,more deaths
+region,310014,Capelinha,1.5,-6.8,9.7,100 or more,168,intermediate,3103,9.3,5.6,12.9,more deaths,more deaths
+region,310015,Almenara,10.8,3.6,18.0,100 or more,181,intermediate,3103,9.3,5.6,12.9,more deaths,more deaths
+region,310016,Diamantina,11.4,-0.2,22.2,100 or more,171,intermediate,3103,9.3,5.6,12.9,more deaths,more deaths
+region,310017,Araçuaí,16.2,5.2,27.5,100 or more,184,intermediate,3103,9.3,5.6,12.9,more deaths,more deaths
+region,310018,Pedra Azul,15.4,4.3,25.9,100 or more,184,intermediate,3103,9.3,5.6,12.9,more deaths,more deaths
+region,310019,Águas Formosas,28.8,15.3,42.4,100 or more,186,intermediate,3103,9.3,5.6,12.9,more deaths,more deaths
+region,310020,Governador Valadares,9.8,4.8,14.6,100 or more,179,intermediate,3104,6.6,2.7,10.5,more deaths,more deaths
+region,310021,Guanhães,1.7,-6.0,9.3,100 or more,175,intermediate,3104,6.6,2.7,10.5,more deaths,more deaths
+region,310022,Mantena,3.9,-7.1,14.8,100 or more,179,intermediate,3104,6.6,2.7,10.5,more deaths,more deaths
+region,310023,Aimorés - Resplendor,1.6,-8.6,11.8,100 or more,191,intermediate,3104,6.6,2.7,10.5,more deaths,more deaths
+region,310024,Ipatinga,4.5,-0.4,8.8,100 or more,188,region,310024,4.5,-0.4,8.8,cannot tell,cannot tell
+region,310025,Caratinga,3.5,-3.6,11.1,100 or more,177,intermediate,3105,4.5,0.7,8.4,more deaths,cannot tell
+region,310026,João Monlevade,6.5,-2.2,15.7,100 or more,172,intermediate,3105,4.5,0.7,8.4,more deaths,cannot tell
+region,310027,Juiz de Fora,4.1,0.5,7.8,100 or more,175,region,310027,4.1,0.5,7.8,more deaths,cannot tell
+region,310028,Manhuaçu,3.7,-1.7,9.4,100 or more,183,intermediate,3106,7.9,4.3,12.2,more deaths,more deaths
+region,310029,Ubá,14.0,6.1,21.6,100 or more,179,intermediate,3106,7.9,4.3,12.2,more deaths,more deaths
+region,310030,Ponte Nova,1.6,-5.2,8.0,100 or more,175,intermediate,3106,7.9,4.3,12.2,more deaths,more deaths
+region,310031,Muriaé,15.6,8.0,23.8,100 or more,184,intermediate,3106,7.9,4.3,12.2,more deaths,more deaths
+region,310032,Cataguases,16.8,6.1,29.1,100 or more,185,intermediate,3106,7.9,4.3,12.2,more deaths,more deaths
+region,310033,Viçosa,7.8,-1.9,17.7,100 or more,174,intermediate,3106,7.9,4.3,12.2,more deaths,more deaths
+region,310034,Carangola,9.7,1.9,17.6,100 or more,187,intermediate,3106,7.9,4.3,12.2,more deaths,more deaths
+region,310035,São João Nepomuceno - Bicas,8.1,-1.4,17.5,100 or more,181,intermediate,3106,7.9,4.3,12.2,more deaths,more deaths
+region,310036,Além Paraíba,14.1,1.9,25.8,100 or more,187,intermediate,3106,7.9,4.3,12.2,more deaths,more deaths
+region,310037,Barbacena,9.2,3.5,15.0,100 or more,178,intermediate,3107,5.2,1.8,8.9,more deaths,more deaths
+region,310038,Conselheiro Lafaiete,2.4,-3.6,8.4,100 or more,167,intermediate,3107,5.2,1.8,8.9,more deaths,more deaths
+region,310039,São João del Rei,4.4,-2.0,11.0,100 or more,169,intermediate,3107,5.2,1.8,8.9,more deaths,more deaths
+region,310040,Varginha,8.9,1.6,16.1,100 or more,160,intermediate,3108,8.4,4.3,13.0,more deaths,more deaths
+region,310041,Passos,7.6,-0.4,15.2,100 or more,154,intermediate,3108,8.4,4.3,13.0,more deaths,more deaths
+region,310042,Alfenas,10.8,3.4,18.2,100 or more,159,intermediate,3108,8.4,4.3,13.0,more deaths,more deaths
+region,310043,Lavras,7.1,0.7,13.5,100 or more,162,intermediate,3108,8.4,4.3,13.0,more deaths,more deaths
+region,310044,Guaxupé,10.9,2.6,19.8,100 or more,151,intermediate,3108,8.4,4.3,13.0,more deaths,more deaths
+region,310045,Três Corações,-1.3,-9.0,7.9,100 or more,167,intermediate,3108,8.4,4.3,13.0,more deaths,more deaths
+region,310046,Três Pontas - Boa Esperança,10.3,-2.8,25.8,100 or more,161,intermediate,3108,8.4,4.3,13.0,more deaths,more deaths
+region,310047,São Sebastião do Paraíso,0.9,-8.0,9.9,100 or more,157,intermediate,3108,8.4,4.3,13.0,more deaths,more deaths
+region,310048,Campo Belo,15.8,4.8,28.2,100 or more,163,intermediate,3108,8.4,4.3,13.0,more deaths,more deaths
+region,310049,Piumhi,22.0,8.1,35.9,100 or more,165,intermediate,3108,8.4,4.3,13.0,more deaths,more deaths
+region,310050,Pouso Alegre,0.9,-4.1,6.4,100 or more,162,intermediate,3109,2.3,-1.4,6.2,cannot tell,cannot tell
+region,310051,Poços de Caldas,2.4,-4.8,10.9,100 or more,155,intermediate,3109,2.3,-1.4,6.2,cannot tell,cannot tell
+region,310052,Itajubá,9.0,-0.5,18.1,100 or more,168,intermediate,3109,2.3,-1.4,6.2,cannot tell,cannot tell
+region,310053,São Lourenço,-2.2,-9.1,4.3,100 or more,169,intermediate,3109,2.3,-1.4,6.2,cannot tell,cannot tell
+region,310054,Caxambu - Baependi,5.7,-4.1,15.5,100 or more,170,intermediate,3109,2.3,-1.4,6.2,cannot tell,cannot tell
+region,310055,Uberaba,22.4,13.4,33.4,100 or more,149,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310056,Araxá,7.6,-2.1,18.2,100 or more,156,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310057,Frutal,18.8,8.1,29.5,100 or more,154,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310058,Iturama,31.5,16.5,46.8,100 or more,153,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310059,Uberlândia,13.5,9.1,17.8,100 or more,159,region,310059,13.5,9.1,17.8,more deaths,more deaths
+region,310060,Ituiutaba,32.3,16.2,49.7,100 or more,149,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310061,Monte Carmelo,6.9,-5.3,19.7,100 or more,158,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310062,Patos de Minas,12.0,5.0,18.8,100 or more,163,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310063,Unaí,23.6,9.7,36.0,100 or more,168,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310064,Patrocínio,6.7,-3.5,16.2,100 or more,162,state,MG,9.9,7.1,13.4,more deaths,more deaths
+region,310065,Divinópolis,15.5,11.0,20.4,100 or more,170,region,310065,15.5,11.0,20.4,more deaths,more deaths
+region,310066,Formiga,8.6,0.2,17.3,100 or more,162,intermediate,3113,14.5,10.3,19.2,more deaths,more deaths
+region,310067,Dores do Indaiá,20.7,12.1,29.3,100 or more,171,intermediate,3113,14.5,10.3,19.2,more deaths,more deaths
+region,310068,Pará de Minas,19.5,7.2,32.6,100 or more,164,intermediate,3113,14.5,10.3,19.2,more deaths,more deaths
+region,310069,Oliveira,6.6,-4.6,17.3,100 or more,166,intermediate,3113,14.5,10.3,19.2,more deaths,more deaths
+region,310070,Abaeté,14.4,-4.8,35.4,100 or more,168,intermediate,3113,14.5,10.3,19.2,more deaths,more deaths
+region,320001,Vitória,1.2,-0.8,3.5,100 or more,197,region,320001,1.2,-0.8,3.5,no clear rise,no clear rise
+region,320002,Afonso Cláudio - Venda Nova do Imigrante - Santa Maria de Jetibá,2.6,-3.1,8.2,100 or more,192,intermediate,3201,1.3,-0.5,3.5,no clear rise,no clear rise
+region,320003,São Mateus,-3.4,-9.0,2.3,100 or more,188,intermediate,3202,4.1,-0.2,8.3,cannot tell,cannot tell
+region,320004,Linhares,11.6,5.9,17.2,100 or more,186,intermediate,3202,4.1,-0.2,8.3,cannot tell,cannot tell
+region,320005,Colatina,7.7,1.9,13.1,100 or more,184,state,ES,3.3,1.8,4.8,more deaths,more deaths
+region,320006,Nova Venécia,15.1,7.3,23.3,100 or more,181,state,ES,3.3,1.8,4.8,more deaths,more deaths
+region,320007,Cachoeiro de Itapemirim,4.1,-0.1,8.3,100 or more,187,region,320007,4.1,-0.1,8.3,cannot tell,cannot tell
+region,320008,Alegre,5.3,-2.7,13.5,100 or more,186,intermediate,3204,4.5,0.7,8.1,more deaths,cannot tell
+region,330001,Rio de Janeiro,10.5,7.9,12.9,100 or more,183,region,330001,10.5,7.9,12.9,more deaths,more deaths
+region,330002,Angra dos Reis,0.2,-6.1,6.4,100 or more,182,intermediate,3301,10.4,7.8,12.7,more deaths,more deaths
+region,330003,Rio Bonito,12.7,5.3,20.1,100 or more,182,intermediate,3301,10.4,7.8,12.7,more deaths,more deaths
+region,330004,Volta Redonda - Barra Mansa,6.2,2.4,9.7,100 or more,177,region,330004,6.2,2.4,9.7,more deaths,more deaths
+region,330005,Resende,5.1,-1.3,11.6,100 or more,177,intermediate,3302,5.8,3.1,8.4,more deaths,more deaths
+region,330006,Valença,5.4,-0.6,11.4,100 or more,187,intermediate,3302,5.8,3.1,8.4,more deaths,more deaths
+region,330007,Petrópolis,0.4,-3.5,4.4,100 or more,179,region,330007,0.4,-3.5,4.4,no clear rise,no clear rise
+region,330008,Nova Friburgo,-1.2,-6.2,3.8,100 or more,172,intermediate,3303,0.2,-2.8,3.1,no clear rise,no clear rise
+region,330009,Três Rios - Paraíba do Sul,2.5,-4.5,10.1,100 or more,191,intermediate,3303,0.2,-2.8,3.1,no clear rise,no clear rise
+region,330010,Campos dos Goytacazes,3.2,-0.4,6.7,100 or more,194,region,330010,3.2,-0.4,6.7,cannot tell,cannot tell
+region,330011,Itaperuna,16.8,8.2,25.7,100 or more,190,intermediate,3304,7.8,3.6,11.9,more deaths,more deaths
+region,330012,Santo Antônio de Pádua,18.3,8.5,29.4,100 or more,181,intermediate,3304,7.8,3.6,11.9,more deaths,more deaths
+region,330013,Cabo Frio,6.7,3.0,10.3,100 or more,195,region,330013,6.7,3.0,10.3,more deaths,more deaths
+region,330014,Macaé - Rio das Ostras,2.0,-2.7,7.4,100 or more,187,intermediate,3305,4.8,1.9,7.6,more deaths,more deaths
+region,350001,São Paulo,7.7,5.4,10.2,100 or more,176,region,350001,7.7,5.4,10.2,more deaths,more deaths
+region,350002,Santos,9.9,6.2,14.0,100 or more,200,region,350002,9.9,6.2,14.0,more deaths,more deaths
+region,350003,Sorocaba,12.1,5.7,19.3,100 or more,170,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350004,Itapeva,12.8,3.8,21.9,100 or more,167,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350005,Registro,14.6,6.8,22.1,100 or more,190,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350006,Itapetininga,16.6,10.1,23.0,100 or more,170,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350007,Avaré,9.2,2.8,15.5,100 or more,167,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350008,Tatuí,21.0,10.4,31.6,100 or more,164,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350009,Bauru,17.4,10.7,24.4,100 or more,162,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350010,Jaú,20.6,12.6,28.7,100 or more,160,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350011,Botucatu,15.5,5.0,25.3,100 or more,161,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350012,Lins,15.2,5.3,26.3,100 or more,160,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350013,Marília,16.8,7.1,28.3,100 or more,147,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350014,Assis,22.1,9.6,34.8,100 or more,143,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350015,Ourinhos,16.1,8.6,23.4,100 or more,150,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350016,Tupã,22.3,10.0,34.8,100 or more,144,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350017,Piraju,18.9,4.9,33.4,100 or more,166,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350018,Presidente Prudente,12.2,6.5,18.2,100 or more,143,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350019,Adamantina - Lucélia,26.6,13.4,40.4,100 or more,151,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350020,Dracena,10.7,-0.8,22.5,100 or more,146,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350021,Presidente Epitácio-Presidente Venceslau,14.2,1.5,28.7,100 or more,149,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350022,Araçatuba,13.3,4.3,24.0,100 or more,152,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350023,Birigui - Penápolis,19.4,10.2,28.4,100 or more,156,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350024,Andradina,21.5,10.6,34.7,100 or more,153,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350025,São José do Rio Preto,19.7,13.4,27.4,100 or more,155,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350026,Catanduva,12.5,5.1,21.5,100 or more,152,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350027,Votuporanga,16.1,5.0,29.9,100 or more,158,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350028,Jales,30.4,17.6,42.4,100 or more,157,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350029,Fernandópolis,19.9,8.9,32.4,100 or more,163,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350030,Santa Fé do Sul,9.5,-7.3,25.5,100 or more,157,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350031,Ribeirão Preto,15.4,9.6,21.7,100 or more,156,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350032,Barretos,22.9,16.0,30.9,100 or more,152,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350033,Franca,14.4,6.8,23.2,100 or more,151,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350034,São Joaquim da Barra ¿ Orlândia,22.7,13.6,31.8,100 or more,151,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350035,Ituverava,23.0,10.2,36.2,100 or more,151,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350036,Araraquara,18.1,10.8,26.2,100 or more,153,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350037,São Carlos,15.9,8.5,22.8,100 or more,161,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350038,Campinas,15.2,7.6,23.6,100 or more,163,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350039,Jundiaí,8.4,3.2,14.3,100 or more,169,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350040,Piracicaba,18.2,9.6,27.9,100 or more,166,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350041,Bragança Paulista,11.1,6.2,15.9,100 or more,169,region,350041,11.1,6.2,15.9,more deaths,more deaths
+region,350042,Limeira,15.6,6.5,25.4,100 or more,165,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350043,Mogi Guaçu,16.2,7.1,25.6,100 or more,170,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350044,São João da Boa Vista,15.7,8.8,23.6,100 or more,155,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350045,Araras,10.0,-0.6,22.4,100 or more,162,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350046,Rio Claro,14.7,7.4,22.9,100 or more,158,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350047,São José do Rio Pardo - Mococa,13.2,3.7,23.3,100 or more,156,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350048,Amparo,12.0,1.9,23.3,100 or more,169,state,SP,11.2,8.1,14.5,more deaths,more deaths
+region,350049,São José dos Campos,8.4,4.0,12.7,100 or more,167,region,350049,8.4,4.0,12.7,more deaths,more deaths
+region,350050,Taubaté - Pindamonhangaba,9.5,2.8,16.5,100 or more,168,intermediate,3511,10.3,6.2,14.5,more deaths,more deaths
+region,350051,Caraguatatuba - Ubatuba - São Sebastião,8.8,3.6,14.0,100 or more,175,intermediate,3511,10.3,6.2,14.5,more deaths,more deaths
+region,350052,Guaratinguetá,16.4,9.6,24.0,100 or more,167,intermediate,3511,10.3,6.2,14.5,more deaths,more deaths
+region,350053,Cruzeiro,12.7,4.2,21.3,100 or more,178,intermediate,3511,10.3,6.2,14.5,more deaths,more deaths
+region,410001,Curitiba,6.6,4.6,8.4,100 or more,180,region,410001,6.6,4.6,8.4,more deaths,more deaths
+region,410002,Paranaguá,7.7,1.4,14.2,100 or more,186,intermediate,4101,6.2,4.4,7.9,more deaths,more deaths
+region,410003,União da Vitória,-4.1,-11.1,2.9,100 or more,159,intermediate,4101,6.2,4.4,7.9,more deaths,more deaths
+region,410004,Guarapuava,8.9,2.8,15.2,100 or more,150,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410005,Pitanga,9.7,-2.3,23.2,100 or more,138,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410006,Cascavel,8.0,2.8,13.2,100 or more,145,intermediate,4103,9.4,5.6,13.3,more deaths,more deaths
+region,410007,Foz do Iguaçu,14.2,7.2,21.4,100 or more,134,intermediate,4103,9.4,5.6,13.3,more deaths,more deaths
+region,410008,Toledo,12.9,4.8,21.2,100 or more,147,intermediate,4103,9.4,5.6,13.3,more deaths,more deaths
+region,410009,Francisco Beltrão,9.8,2.7,16.4,100 or more,133,intermediate,4103,9.4,5.6,13.3,more deaths,more deaths
+region,410010,Pato Branco,5.0,-2.7,12.7,100 or more,138,intermediate,4103,9.4,5.6,13.3,more deaths,more deaths
+region,410011,Laranjeiras do Sul - Quedas do Iguaçu,5.7,-4.2,15.6,100 or more,146,intermediate,4103,9.4,5.6,13.3,more deaths,more deaths
+region,410012,Dois Vizinhos,13.1,0.3,26.0,100 or more,135,intermediate,4103,9.4,5.6,13.3,more deaths,more deaths
+region,410013,Marechal Cândido Rondon,-2.6,-15.5,11.8,100 or more,140,intermediate,4103,9.4,5.6,13.3,more deaths,more deaths
+region,410014,Maringá,11.9,5.6,19.0,100 or more,142,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410015,Campo Mourão,17.8,12.3,23.3,100 or more,151,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410016,Umuarama,15.1,7.0,23.2,100 or more,152,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410017,Paranavaí,15.0,7.7,23.4,100 or more,154,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410018,Cianorte,17.6,8.1,28.6,100 or more,153,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410019,Paranacity - Colorado,5.6,-6.9,20.5,100 or more,146,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410020,Loanda,35.1,21.4,48.9,100 or more,148,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410021,Londrina,12.3,7.3,18.3,100 or more,142,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410022,Santo Antônio da Platina,18.6,12.1,25.9,100 or more,158,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410023,Apucarana,18.0,9.4,27.6,100 or more,153,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410024,Cornélio Procópio ¿ Bandeirantes,20.6,10.6,32.0,100 or more,146,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410025,Ivaiporã,7.4,-0.7,17.0,100 or more,142,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410026,Ibaiti,10.4,-1.5,22.4,100 or more,162,state,PR,9.7,7.7,12.0,more deaths,more deaths
+region,410027,Ponta Grossa,5.1,1.2,9.0,100 or more,163,region,410027,5.1,1.2,9.0,more deaths,more deaths
+region,410028,Telêmaco Borba,5.2,-3.8,14.4,100 or more,164,intermediate,4106,5.1,1.7,8.6,more deaths,more deaths
+region,410029,Irati,4.9,-3.2,13.0,100 or more,156,intermediate,4106,5.1,1.7,8.6,more deaths,more deaths
+region,420001,Florianópolis,3.6,0.0,6.7,100 or more,185,region,420001,3.6,0.0,6.7,cannot tell,cannot tell
+region,420002,Criciúma,9.7,4.8,14.8,100 or more,179,intermediate,4202,8.1,3.8,12.6,more deaths,more deaths
+region,420003,Tubarão,9.7,4.0,15.3,100 or more,180,intermediate,4202,8.1,3.8,12.6,more deaths,more deaths
+region,420004,Araranguá,2.3,-5.5,9.6,100 or more,188,intermediate,4202,8.1,3.8,12.6,more deaths,more deaths
+region,420005,Lages,7.5,2.2,13.4,100 or more,171,intermediate,4203,8.0,3.1,12.9,more deaths,more deaths
+region,420006,Curitibanos,10.1,-1.3,21.5,100 or more,162,intermediate,4203,8.0,3.1,12.9,more deaths,more deaths
+region,420007,Chapecó,9.0,2.6,15.2,100 or more,133,intermediate,4204,8.3,4.4,12.4,more deaths,more deaths
+region,420008,Joaçaba - Herval d'Oeste,7.9,-0.8,16.2,100 or more,148,intermediate,4204,8.3,4.4,12.4,more deaths,more deaths
+region,420009,São Miguel do Oeste,9.3,0.7,17.8,100 or more,134,intermediate,4204,8.3,4.4,12.4,more deaths,more deaths
+region,420010,Concórdia,12.9,3.2,23.1,100 or more,148,intermediate,4204,8.3,4.4,12.4,more deaths,more deaths
+region,420011,Xanxerê,4.9,-6.6,17.8,100 or more,137,intermediate,4204,8.3,4.4,12.4,more deaths,more deaths
+region,420012,Maravilha,-0.4,-15.5,17.4,100 or more,141,intermediate,4204,8.3,4.4,12.4,more deaths,more deaths
+region,420013,São Lourenço do Oeste,6.0,-12.6,24.4,100 or more,142,intermediate,4204,8.3,4.4,12.4,more deaths,more deaths
+region,420014,Caçador,-1.6,-11.9,9.9,100 or more,166,state,SC,7.3,5.0,9.8,more deaths,more deaths
+region,420015,Videira,1.8,-7.2,10.9,100 or more,159,state,SC,7.3,5.0,9.8,more deaths,more deaths
+region,420016,Joinville,8.6,4.2,12.9,100 or more,189,region,420016,8.6,4.2,12.9,more deaths,more deaths
+region,420017,Mafra,3.3,-4.1,9.5,100 or more,182,intermediate,4206,6.9,3.2,10.5,more deaths,more deaths
+region,420018,São Bento do Sul - Rio Negrinho,1.3,-6.6,10.2,100 or more,182,intermediate,4206,6.9,3.2,10.5,more deaths,more deaths
+region,420019,Blumenau,10.9,6.2,16.0,100 or more,184,intermediate,4207,9.5,6.0,13.3,more deaths,more deaths
+region,420020,Itajaí,7.9,3.4,12.3,100 or more,191,region,420020,7.9,3.4,12.3,more deaths,more deaths
+region,420021,Brusque,9.2,0.8,17.8,100 or more,188,intermediate,4207,9.5,6.0,13.3,more deaths,more deaths
+region,420022,Rio do Sul,12.4,4.4,20.0,100 or more,180,intermediate,4207,9.5,6.0,13.3,more deaths,more deaths
+region,420023,Ibirama - Presidente Getúlio,11.3,-7.9,31.1,100 or more,174,intermediate,4207,9.5,6.0,13.3,more deaths,more deaths
+region,420024,Ituporanga,0.7,-13.3,14.5,100 or more,173,intermediate,4207,9.5,6.0,13.3,more deaths,more deaths
+region,430001,Porto Alegre,13.7,8.2,19.7,100 or more,163,state,RS,11.4,8.5,14.7,more deaths,more deaths
+region,430002,Novo Hamburgo - São Leopoldo,9.5,4.3,15.1,100 or more,167,state,RS,11.4,8.5,14.7,more deaths,more deaths
+region,430003,Tramandaí - Osório,4.7,-0.8,10.1,100 or more,184,state,RS,11.4,8.5,14.7,more deaths,more deaths
+region,430004,Taquara - Parobé - Igrejinha,6.6,-0.5,13.8,100 or more,165,state,RS,11.4,8.5,14.7,more deaths,more deaths
+region,430005,Camaquã,8.6,-1.5,19.4,100 or more,171,state,RS,11.4,8.5,14.7,more deaths,more deaths
+region,430006,Charqueadas - Triunfo - São Jerônimo,17.5,8.4,27.0,100 or more,161,state,RS,11.4,8.5,14.7,more deaths,more deaths
+region,430007,Montenegro,12.2,2.1,22.6,100 or more,161,state,RS,11.4,8.5,14.7,more deaths,more deaths
+region,430008,Torres,10.6,0.8,20.5,100 or more,181,state,RS,11.4,8.5,14.7,more deaths,more deaths
+region,430009,Pelotas,8.3,4.7,11.9,100 or more,174,region,430009,8.3,4.7,11.9,more deaths,more deaths
+region,430010,Bagé,8.1,1.8,14.4,100 or more,159,intermediate,4302,8.2,4.9,11.7,more deaths,more deaths
+region,430011,Santa Maria,17.3,12.6,22.8,100 or more,158,intermediate,4303,15.4,11.4,19.7,more deaths,more deaths
+region,430012,São Gabriel - Caçapava do Sul,5.8,-1.9,13.5,100 or more,167,intermediate,4303,15.4,11.4,19.7,more deaths,more deaths
+region,430013,Cachoeira do Sul,22.2,13.3,32.2,100 or more,157,intermediate,4303,15.4,11.4,19.7,more deaths,more deaths
+region,430014,Santiago,8.4,-3.9,20.7,100 or more,145,intermediate,4303,15.4,11.4,19.7,more deaths,more deaths
+region,430015,Uruguaiana,18.5,11.2,25.8,100 or more,153,state,RS,11.4,8.5,14.7,more deaths,more deaths
+region,430016,Santana do Livramento,11.8,4.4,19.2,100 or more,159,state,RS,11.4,8.5,14.7,more deaths,more deaths
+region,430017,São Borja,11.8,-1.2,24.0,100 or more,140,state,RS,11.4,8.5,14.7,more deaths,more deaths
+region,430018,Ijuí,4.9,-2.5,12.3,100 or more,131,intermediate,4305,8.8,4.2,13.6,more deaths,more deaths
+region,430019,Santa Rosa,5.0,-5.4,17.4,100 or more,132,intermediate,4305,8.8,4.2,13.6,more deaths,more deaths
+region,430020,Santo Ângelo,5.0,-5.6,14.8,100 or more,131,intermediate,4305,8.8,4.2,13.6,more deaths,more deaths
+region,430021,Três Passos,17.7,8.6,28.0,100 or more,144,intermediate,4305,8.8,4.2,13.6,more deaths,more deaths
+region,430022,São Luiz Gonzaga,8.9,-5.2,22.1,100 or more,134,intermediate,4305,8.8,4.2,13.6,more deaths,more deaths
+region,430023,Três de Maio,4.5,-8.5,18.9,100 or more,135,intermediate,4305,8.8,4.2,13.6,more deaths,more deaths
+region,430024,Cerro Largo,26.2,10.7,41.7,100 or more,137,intermediate,4305,8.8,4.2,13.6,more deaths,more deaths
+region,430025,Passo Fundo,13.4,7.2,19.5,100 or more,147,intermediate,4306,11.1,8.1,14.1,more deaths,more deaths
+region,430026,Erechim,10.1,2.7,17.6,100 or more,145,intermediate,4306,11.1,8.1,14.1,more deaths,more deaths
+region,430027,Cruz Alta,14.0,5.2,22.5,100 or more,132,intermediate,4306,11.1,8.1,14.1,more deaths,more deaths
+region,430028,Carazinho,12.2,4.0,20.4,100 or more,140,intermediate,4306,11.1,8.1,14.1,more deaths,more deaths
+region,430029,Frederico Westphalen,12.7,3.0,22.3,100 or more,144,intermediate,4306,11.1,8.1,14.1,more deaths,more deaths
+region,430030,Marau,5.6,-8.9,18.8,100 or more,151,intermediate,4306,11.1,8.1,14.1,more deaths,more deaths
+region,430031,Soledade,5.2,-6.9,16.6,100 or more,149,intermediate,4306,11.1,8.1,14.1,more deaths,more deaths
+region,430032,Tapejara - Sananduva,13.6,1.1,26.0,100 or more,148,intermediate,4306,11.1,8.1,14.1,more deaths,more deaths
+region,430033,Lagoa Vermelha,2.4,-8.9,13.6,100 or more,153,intermediate,4306,11.1,8.1,14.1,more deaths,more deaths
+region,430034,Palmeira das Missões,11.8,-2.8,28.7,100 or more,142,intermediate,4306,11.1,8.1,14.1,more deaths,more deaths
+region,430035,Nonoai,14.8,-1.0,30.7,100 or more,137,intermediate,4306,11.1,8.1,14.1,more deaths,more deaths
+region,430036,Caxias do Sul,6.6,2.9,10.2,100 or more,165,region,430036,6.6,2.9,10.2,more deaths,more deaths
+region,430037,Bento Gonçalves,13.2,5.9,21.3,100 or more,165,intermediate,4307,8.2,5.1,11.2,more deaths,more deaths
+region,430038,Nova Prata - Guaporé,8.6,-1.4,18.5,100 or more,156,intermediate,4307,8.2,5.1,11.2,more deaths,more deaths
+region,430039,Vacaria,8.9,-2.3,19.6,100 or more,160,intermediate,4307,8.2,5.1,11.2,more deaths,more deaths
+region,430040,Santa Cruz do Sul,17.4,11.0,24.7,100 or more,160,intermediate,4308,14.0,9.2,19.0,more deaths,more deaths
+region,430041,Lajeado,10.9,4.5,16.7,100 or more,162,intermediate,4308,14.0,9.2,19.0,more deaths,more deaths
+region,430042,Sobradinho,2.5,-8.9,15.5,100 or more,153,intermediate,4308,14.0,9.2,19.0,more deaths,more deaths
+region,430043,Encantado,17.1,3.9,29.8,100 or more,159,intermediate,4308,14.0,9.2,19.0,more deaths,more deaths
+region,500001,Campo Grande,13.4,6.7,21.7,100 or more,141,none,,,,,cannot tell,cannot tell
+region,500002,Três Lagoas,13.0,3.0,24.9,100 or more,154,none,,,,,cannot tell,cannot tell
+region,500003,Paranaíba - Chapadão do Sul - Cassilândia,12.0,1.7,20.9,100 or more,158,none,,,,,cannot tell,cannot tell
+region,500004,Coxim,12.2,-4.4,27.5,100 or more,149,none,,,,,cannot tell,cannot tell
+region,500005,Dourados,12.1,4.1,20.4,100 or more,149,none,,,,,cannot tell,cannot tell
+region,500006,Naviraí - Mundo Novo,6.1,-3.9,17.6,100 or more,147,none,,,,,cannot tell,cannot tell
+region,500007,Nova Andradina,17.1,5.6,28.8,100 or more,154,none,,,,,cannot tell,cannot tell
+region,500008,Ponta Porã,16.5,2.4,30.2,100 or more,157,none,,,,,cannot tell,cannot tell
+region,500009,Amambai,9.4,-1.3,20.1,100 or more,158,none,,,,,cannot tell,cannot tell
+region,500010,Corumbá,23.4,11.5,36.0,100 or more,146,none,,,,,cannot tell,cannot tell
+region,500011,Jardim,4.4,-7.8,15.2,100 or more,151,none,,,,,cannot tell,cannot tell
+region,500012,Aquidauana - Anastácio,22.8,11.6,34.0,100 or more,153,none,,,,,cannot tell,cannot tell
+region,510001,Cuiabá,8.9,4.9,12.3,100 or more,152,region,510001,8.9,4.9,12.3,more deaths,more deaths
+region,510002,Tangará da Serra,-0.1,-7.9,8.2,100 or more,151,intermediate,5101,6.9,3.1,10.4,more deaths,more deaths
+region,510003,Diamantino,-3.9,-15.7,8.0,100 or more,151,intermediate,5101,6.9,3.1,10.4,more deaths,more deaths
+region,510004,Cáceres,6.7,-8.8,24.3,100 or more,139,state,MT,5.5,2.2,8.7,more deaths,more deaths
+region,510005,Pontes e Lacerda - Comodoro,3.8,-9.8,14.2,100 or more,151,state,MT,5.5,2.2,8.7,more deaths,more deaths
+region,510006,Mirassol D'oeste,15.8,-0.7,32.2,100 or more,133,state,MT,5.5,2.2,8.7,more deaths,more deaths
+region,510007,Sinop,3.2,-4.0,10.1,100 or more,175,intermediate,5103,3.5,-1.1,7.6,cannot tell,cannot tell
+region,510008,Sorriso,2.7,-7.8,11.9,100 or more,165,intermediate,5103,3.5,-1.1,7.6,cannot tell,cannot tell
+region,510009,Juína,6.7,-3.6,17.0,100 or more,173,intermediate,5103,3.5,-1.1,7.6,cannot tell,cannot tell
+region,510010,Alta Floresta,1.6,-7.9,11.1,100 or more,185,intermediate,5103,3.5,-1.1,7.6,cannot tell,cannot tell
+region,510011,Peixoto de Azevedo - Guarantã do Norte,5.6,-8.2,18.0,100 or more,186,intermediate,5103,3.5,-1.1,7.6,cannot tell,cannot tell
+region,510012,Juara,1.5,-13.4,17.2,100 or more,175,intermediate,5103,3.5,-1.1,7.6,cannot tell,cannot tell
+region,510013,Barra do Garças,4.0,-7.7,16.4,100 or more,166,state,MT,5.5,2.2,8.7,more deaths,more deaths
+region,510014,Confresa - Vila Rica,0.8,-10.1,14.1,100 or more,180,state,MT,5.5,2.2,8.7,more deaths,more deaths
+region,510015,Água Boa,11.5,-0.1,23.1,100 or more,172,state,MT,5.5,2.2,8.7,more deaths,more deaths
+region,510016,Rondonópolis,3.6,-5.4,12.6,100 or more,154,state,MT,5.5,2.2,8.7,more deaths,more deaths
+region,510017,Primavera do Leste,2.0,-9.8,15.6,100 or more,155,state,MT,5.5,2.2,8.7,more deaths,more deaths
+region,510018,Jaciara,3.4,-11.3,19.4,100 or more,147,state,MT,5.5,2.2,8.7,more deaths,more deaths
+region,520001,Goiânia,9.0,4.8,13.0,100 or more,169,region,520001,9.0,4.8,13.0,more deaths,more deaths
+region,520002,Anápolis,7.5,3.3,11.6,100 or more,167,region,520002,7.5,3.3,11.6,more deaths,more deaths
+region,520003,Inhumas - Itaberaí - Anicuns,10.1,0.9,19.3,100 or more,165,intermediate,5201,9.6,6.2,12.5,more deaths,more deaths
+region,520004,Catalão,13.2,4.5,21.8,100 or more,161,intermediate,5201,9.6,6.2,12.5,more deaths,more deaths
+region,520005,Goiás - Itapuranga,21.4,13.1,29.7,100 or more,172,intermediate,5201,9.6,6.2,12.5,more deaths,more deaths
+region,520006,Pires do Rio,12.2,-3.1,27.3,100 or more,168,intermediate,5201,9.6,6.2,12.5,more deaths,more deaths
+region,520007,Itumbiara,18.4,9.2,27.3,100 or more,158,state,GO,10.3,7.3,13.0,more deaths,more deaths
+region,520008,Caldas Novas-Morrinhos,4.3,-7.2,17.9,100 or more,165,state,GO,10.3,7.3,13.0,more deaths,more deaths
+region,520009,Piracanjuba,11.5,-1.9,25.6,100 or more,169,state,GO,10.3,7.3,13.0,more deaths,more deaths
+region,520010,Rio Verde,9.8,2.4,17.7,100 or more,158,state,GO,10.3,7.3,13.0,more deaths,more deaths
+region,520011,Jataí-Mineiros,17.2,7.2,26.6,100 or more,160,state,GO,10.3,7.3,13.0,more deaths,more deaths
+region,520012,Quirinópolis,17.7,5.8,29.5,100 or more,150,state,GO,10.3,7.3,13.0,more deaths,more deaths
+region,520013,São Luís de Montes Belos,26.2,9.5,43.5,100 or more,173,state,GO,10.3,7.3,13.0,more deaths,more deaths
+region,520014,Iporá,16.8,5.8,28.4,100 or more,165,state,GO,10.3,7.3,13.0,more deaths,more deaths
+region,520015,Palmeiras de Goiás,4.7,-3.6,12.9,100 or more,172,state,GO,10.3,7.3,13.0,more deaths,more deaths
+region,520016,Porangatu,13.0,3.8,22.2,100 or more,173,state,GO,10.3,7.3,13.0,more deaths,more deaths
+region,520017,Uruaçu - Niquelândia,10.8,1.0,19.9,100 or more,178,state,GO,10.3,7.3,13.0,more deaths,more deaths
+region,520018,Ceres - Rialma - Goianésia,6.9,-2.4,16.1,100 or more,167,state,GO,10.3,7.3,13.0,more deaths,more deaths
+region,520019,Luziânia,11.1,5.5,17.4,100 or more,169,intermediate,5206,8.9,4.6,12.7,more deaths,more deaths
+region,520020,Águas Lindas de Goiás,4.2,-2.6,10.8,100 or more,166,intermediate,5206,8.9,4.6,12.7,more deaths,more deaths
+region,520021,Posse-Campos Belos,14.6,3.3,26.8,100 or more,164,intermediate,5206,8.9,4.6,12.7,more deaths,more deaths
+region,520022,Flores de Goiás,5.7,-13.2,24.6,100 or more,164,intermediate,5206,8.9,4.6,12.7,more deaths,more deaths
+region,530001,Distrito Federal,6.2,4.0,9.0,100 or more,169,region,530001,6.2,4.0,9.0,more deaths,more deaths
+intermediate,1101,Porto Velho,3.2,-1.3,8.1,100 or more,542,,,,,,,
+intermediate,1102,Ji-Paraná,5.9,1.8,10.8,100 or more,492,,,,,,,
+intermediate,1201,Rio Branco,-0.2,-4.5,4.5,100 or more,501,,,,,,,
+intermediate,1202,Cruzeiro do Sul,-0.3,-8.1,7.6,100 or more,335,,,,,,,
+intermediate,1301,Manaus,5.6,2.7,8.6,100 or more,782,,,,,,,
+intermediate,1302,Tefé,0.0,-7.6,9.6,100 or more,553,,,,,,,
+intermediate,1303,Lábrea,7.7,-3.9,19.9,100 or more,343,,,,,,,
+intermediate,1304,Parintins,2.1,-4.7,9.6,100 or more,396,,,,,,,
+intermediate,1401,Boa Vista,-0.4,-5.0,4.1,100 or more,409,,,,,,,
+intermediate,1402,Rorainópolis - Caracaraí,-1.6,-14.5,15.0,100 or more,387,,,,,,,
+intermediate,1501,Belém,0.8,-1.4,3.0,100 or more,558,,,,,,,
+intermediate,1502,Castanhal,3.2,0.4,6.0,100 or more,871,,,,,,,
+intermediate,1503,Marabá,2.6,-0.6,5.8,100 or more,564,,,,,,,
+intermediate,1504,Redenção,3.4,-2.9,9.1,100 or more,520,,,,,,,
+intermediate,1505,Santarém,5.8,2.3,9.3,100 or more,599,,,,,,,
+intermediate,1506,Altamira,-0.7,-6.6,6.0,100 or more,391,,,,,,,
+intermediate,1507,Breves,4.2,-3.3,11.6,100 or more,402,,,,,,,
+intermediate,1601,Macapá,1.3,-3.8,6.9,100 or more,373,,,,,,,
+intermediate,1602,Oiapoque - Porto Grande,3.8,-9.9,16.0,100 or more,389,,,,,,,
+intermediate,1701,Palmas,8.1,2.1,13.8,100 or more,734,,,,,,,
+intermediate,1702,Araguaína,3.6,-0.9,8.2,100 or more,931,,,,,,,
+intermediate,1703,Gurupi,9.8,0.2,19.2,100 or more,347,,,,,,,
+intermediate,2101,São Luís,0.2,-1.6,2.3,100 or more,1571,,,,,,,
+intermediate,2102,Santa Inês - Bacabal,1.3,-1.9,4.3,100 or more,810,,,,,,,
+intermediate,2103,Caxias,5.0,0.1,9.5,100 or more,598,,,,,,,
+intermediate,2104,Presidente Dutra,7.4,1.9,13.9,100 or more,551,,,,,,,
+intermediate,2105,Imperatriz,7.6,4.1,10.8,100 or more,757,,,,,,,
+intermediate,2201,Teresina,6.1,2.9,9.0,100 or more,983,,,,,,,
+intermediate,2202,Parnaíba,2.6,-1.6,6.8,100 or more,567,,,,,,,
+intermediate,2203,Picos,10.0,5.1,14.6,100 or more,741,,,,,,,
+intermediate,2204,São Raimundo Nonato,18.2,8.9,28.4,100 or more,355,,,,,,,
+intermediate,2205,Corrente - Bom Jesus,10.3,1.9,18.7,100 or more,358,,,,,,,
+intermediate,2206,Floriano,7.5,1.4,13.9,100 or more,560,,,,,,,
+intermediate,2301,Fortaleza,1.8,0.4,3.2,100 or more,781,,,,,,,
+intermediate,2302,Quixadá,4.7,1.6,8.1,100 or more,558,,,,,,,
+intermediate,2303,Iguatu,6.5,2.6,10.8,100 or more,391,,,,,,,
+intermediate,2304,Juazeiro do Norte,5.8,3.0,8.5,100 or more,369,,,,,,,
+intermediate,2305,Crateús,6.5,2.1,11.0,100 or more,368,,,,,,,
+intermediate,2306,Sobral,3.5,0.4,6.3,100 or more,740,,,,,,,
+intermediate,2401,Natal,4.5,1.9,6.7,100 or more,983,,,,,,,
+intermediate,2402,Caicó,4.5,-0.8,9.8,100 or more,363,,,,,,,
+intermediate,2403,Mossoró,5.9,2.4,9.6,100 or more,539,,,,,,,
+intermediate,2501,João Pessoa,1.0,-2.7,4.5,100 or more,689,,,,,,,
+intermediate,2502,Campina Grande,1.2,-1.5,3.9,100 or more,768,,,,,,,
+intermediate,2503,Patos,6.1,2.8,9.8,100 or more,923,,,,,,,
+intermediate,2504,Sousa - Cajazeiras,7.7,2.8,12.5,100 or more,385,,,,,,,
+intermediate,2601,Recife,1.6,0.1,3.1,100 or more,1591,,,,,,,
+intermediate,2602,Caruaru,5.3,2.8,7.6,100 or more,730,,,,,,,
+intermediate,2603,Serra Talhada,11.3,6.0,16.4,100 or more,369,,,,,,,
+intermediate,2604,Petrolina,8.7,4.1,13.3,100 or more,570,,,,,,,
+intermediate,2701,Maceió,4.1,1.4,6.7,100 or more,1061,,,,,,,
+intermediate,2702,Arapiraca,7.7,3.9,11.0,100 or more,843,,,,,,,
+intermediate,2801,Aracaju,4.0,0.9,6.8,100 or more,503,,,,,,,
+intermediate,2802,Itabaiana,5.8,1.6,10.0,100 or more,514,,,,,,,
+intermediate,2901,Salvador,2.3,0.8,3.7,100 or more,420,,,,,,,
+intermediate,2902,Santo Antônio de Jesus,1.6,-1.5,4.4,100 or more,785,,,,,,,
+intermediate,2903,Ilhéus ¿ Itabuna,3.8,0.8,6.7,100 or more,726,,,,,,,
+intermediate,2904,Vitória da Conquista,6.6,3.9,9.1,100 or more,897,,,,,,,
+intermediate,2905,Guanambi,15.9,11.6,20.3,100 or more,353,,,,,,,
+intermediate,2906,Barreiras,18.2,10.3,26.2,100 or more,351,,,,,,,
+intermediate,2907,Irecê,8.4,4.4,12.5,100 or more,372,,,,,,,
+intermediate,2908,Juazeiro,10.6,6.5,14.8,100 or more,375,,,,,,,
+intermediate,2909,Paulo Afonso,7.5,2.4,12.6,100 or more,873,,,,,,,
+intermediate,2910,Feira de Santana,7.4,4.5,9.9,100 or more,1104,,,,,,,
+intermediate,3101,Belo Horizonte,9.8,5.7,15.3,100 or more,859,,,,,,,
+intermediate,3102,Montes Claros,18.5,14.3,22.2,100 or more,1224,,,,,,,
+intermediate,3103,Teófilo Otoni,9.3,5.6,12.9,100 or more,1255,,,,,,,
+intermediate,3104,Governador Valadares,6.6,2.7,10.5,100 or more,724,,,,,,,
+intermediate,3105,Ipatinga,4.5,0.7,8.4,100 or more,537,,,,,,,
+intermediate,3106,Juíz de Fora,7.9,4.3,12.2,100 or more,1810,,,,,,,
+intermediate,3107,Barbacena,5.2,1.8,8.9,100 or more,514,,,,,,,
+intermediate,3108,Varginha,8.4,4.3,13.0,100 or more,1599,,,,,,,
+intermediate,3109,Pouso Alegre,2.3,-1.4,6.2,100 or more,824,,,,,,,
+intermediate,3110,Uberaba,19.2,11.4,28.2,100 or more,612,,,,,,,
+intermediate,3111,Uberlândia,15.9,10.5,21.0,100 or more,466,,,,,,,
+intermediate,3112,Patos de Minas,13.4,7.6,18.9,100 or more,493,,,,,,,
+intermediate,3113,Divinópolis,14.5,10.3,19.2,100 or more,1001,,,,,,,
+intermediate,3201,Vitória,1.3,-0.5,3.5,100 or more,389,,,,,,,
+intermediate,3202,São Mateus,4.1,-0.2,8.3,100 or more,374,,,,,,,
+intermediate,3203,Colatina,10.0,4.4,14.8,100 or more,365,,,,,,,
+intermediate,3204,Cachoeiro do Itapemirim,4.5,0.7,8.1,100 or more,373,,,,,,,
+intermediate,3301,Rio de Janeiro,10.4,7.8,12.7,100 or more,547,,,,,,,
+intermediate,3302,Volta Redonda - Barra Mansa,5.8,3.1,8.4,100 or more,541,,,,,,,
+intermediate,3303,Petrópolis,0.2,-2.8,3.1,100 or more,542,,,,,,,
+intermediate,3304,Campos dos Goytacazes,7.8,3.6,11.9,100 or more,565,,,,,,,
+intermediate,3305,Macaé - Rio das Ostras - Cabo Frio,4.8,1.9,7.6,100 or more,382,,,,,,,
+intermediate,3501,São Paulo,8.0,5.9,10.2,100 or more,376,,,,,,,
+intermediate,3502,Sorocaba,13.1,8.0,18.8,100 or more,1028,,,,,,,
+intermediate,3503,Bauru,17.6,11.6,23.9,100 or more,643,,,,,,,
+intermediate,3504,Marília,18.7,11.1,27.1,100 or more,750,,,,,,,
+intermediate,3505,Presidente Prudente,14.6,8.8,20.8,100 or more,589,,,,,,,
+intermediate,3506,Araçatuba,17.4,10.1,25.6,100 or more,461,,,,,,,
+intermediate,3507,São José do Rio Preto,18.6,12.4,26.0,100 or more,942,,,,,,,
+intermediate,3508,Ribeirão Preto,17.4,12.1,23.6,100 or more,761,,,,,,,
+intermediate,3509,Araraquara,17.1,10.6,24.1,100 or more,314,,,,,,,
+intermediate,3510,Campinas,14.0,8.1,20.9,100 or more,1802,,,,,,,
+intermediate,3511,São José dos Campos,10.3,6.2,14.5,100 or more,855,,,,,,,
+intermediate,4101,Curitiba,6.2,4.4,7.9,100 or more,525,,,,,,,
+intermediate,4102,Guarapuava,9.0,2.7,15.1,100 or more,288,,,,,,,
+intermediate,4103,Cascavel,9.4,5.6,13.3,100 or more,1118,,,,,,,
+intermediate,4104,Maringá,15.0,10.6,20.2,100 or more,1046,,,,,,,
+intermediate,4105,Londrina,14.4,9.7,20.2,100 or more,903,,,,,,,
+intermediate,4106,Ponta Grossa,5.1,1.7,8.6,100 or more,483,,,,,,,
+intermediate,4201,Florianópolis,3.6,0.0,6.7,100 or more,185,,,,,,,
+intermediate,4202,Criciúma,8.1,3.8,12.6,100 or more,547,,,,,,,
+intermediate,4203,Lages,8.0,3.1,12.9,100 or more,333,,,,,,,
+intermediate,4204,Chapecó,8.3,4.4,12.4,100 or more,983,,,,,,,
+intermediate,4205,Caçador,0.2,-6.6,6.6,100 or more,325,,,,,,,
+intermediate,4206,Joinville,6.9,3.2,10.5,100 or more,553,,,,,,,
+intermediate,4207,Blumenau,9.5,6.0,13.3,100 or more,1090,,,,,,,
+intermediate,4301,Porto Alegre,12.1,7.3,17.2,100 or more,1353,,,,,,,
+intermediate,4302,Pelotas,8.2,4.9,11.7,100 or more,333,,,,,,,
+intermediate,4303,Santa Maria,15.4,11.4,19.7,100 or more,627,,,,,,,
+intermediate,4304,Uruguaiana,14.8,9.1,20.1,100 or more,452,,,,,,,
+intermediate,4305,Ijuí,8.8,4.2,13.6,100 or more,944,,,,,,,
+intermediate,4306,Passo Fundo,11.1,8.1,14.1,100 or more,1588,,,,,,,
+intermediate,4307,Caxias do Sul,8.2,5.1,11.2,100 or more,646,,,,,,,
+intermediate,4308,Santa Cruz do Sul - Lajeado,14.0,9.2,19.0,100 or more,634,,,,,,,
+intermediate,5001,Campo Grande,13.1,6.7,20.8,100 or more,602,,,,,,,
+intermediate,5002,Dourados,12.2,7.1,18.0,100 or more,765,,,,,,,
+intermediate,5003,Corumbá,16.8,9.1,25.5,100 or more,450,,,,,,,
+intermediate,5101,Cuiabá,6.9,3.1,10.4,100 or more,454,,,,,,,
+intermediate,5102,Cáceres,8.5,-1.3,18.8,100 or more,423,,,,,,,
+intermediate,5103,Sinop,3.5,-1.1,7.6,100 or more,1059,,,,,,,
+intermediate,5104,Barra do Garças,5.1,-0.8,11.3,100 or more,518,,,,,,,
+intermediate,5105,Rondonópolis,3.3,-3.8,10.6,100 or more,456,,,,,,,
+intermediate,5201,Goiânia,9.6,6.2,12.5,100 or more,1002,,,,,,,
+intermediate,5202,Itumbiara,12.2,4.4,20.9,100 or more,492,,,,,,,
+intermediate,5203,Rio Verde,13.6,7.2,19.8,100 or more,468,,,,,,,
+intermediate,5204,São Luís de Montes Belos - Iporá,13.5,5.3,21.1,100 or more,510,,,,,,,
+intermediate,5205,Porangatu - Uruaçu,9.5,2.2,16.3,100 or more,518,,,,,,,
+intermediate,5206,Luziânia - Águas Lindas de Goiás,8.9,4.6,12.7,100 or more,663,,,,,,,
+intermediate,5301,Distrito Federal,6.2,4.0,9.0,100 or more,169,,,,,,,
+state,AC,AC,-0.2,-4.1,3.6,100 or more,836,,,,,,,
+state,AL,AL,5.4,3.5,7.1,100 or more,1904,,,,,,,
+state,AM,AM,4.8,2.4,7.6,100 or more,2074,,,,,,,
+state,AP,AP,1.6,-3.0,6.4,100 or more,762,,,,,,,
+state,BA,BA,5.6,4.4,6.9,100 or more,6256,,,,,,,
+state,CE,CE,3.4,2.3,4.4,100 or more,3207,,,,,,,
+state,DF,DF,6.2,4.0,9.0,100 or more,169,,,,,,,
+state,ES,ES,3.3,1.8,4.8,100 or more,1501,,,,,,,
+state,GO,GO,10.3,7.3,13.0,100 or more,3653,,,,,,,
+state,MA,MA,2.8,1.5,4.1,100 or more,4287,,,,,,,
+state,MG,MG,9.9,7.1,13.4,100 or more,11918,,,,,,,
+state,MS,MS,13.3,8.4,19.2,100 or more,1817,,,,,,,
+state,MT,MT,5.5,2.2,8.7,100 or more,2910,,,,,,,
+state,PA,PA,2.2,0.7,3.9,100 or more,3905,,,,,,,
+state,PB,PB,2.5,0.4,4.4,100 or more,2765,,,,,,,
+state,PE,PE,3.7,2.1,5.2,100 or more,3260,,,,,,,
+state,PI,PI,6.9,4.5,9.0,100 or more,3564,,,,,,,
+state,PR,PR,9.7,7.7,12.0,100 or more,4363,,,,,,,
+state,RJ,RJ,9.0,6.8,11.1,100 or more,2577,,,,,,,
+state,RN,RN,4.9,2.8,7.0,100 or more,1885,,,,,,,
+state,RO,RO,4.5,1.5,8.0,100 or more,1034,,,,,,,
+state,RR,RR,-0.6,-4.9,4.2,100 or more,796,,,,,,,
+state,RS,RS,11.4,8.5,14.7,100 or more,6577,,,,,,,
+state,SC,SC,7.3,5.0,9.8,100 or more,4016,,,,,,,
+state,SE,SE,4.6,1.9,7.0,100 or more,1017,,,,,,,
+state,SP,SP,11.2,8.1,14.5,100 or more,8521,,,,,,,
+state,TO,TO,6.4,1.3,11.0,100 or more,2012,,,,,,,
