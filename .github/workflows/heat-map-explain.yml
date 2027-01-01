@@ -1,0 +1,28 @@
+name: Heat map count, why the two counts differ
+on:
+  push:
+    branches: [heat-map-count]
+    paths: [.github/workflows/heat-map-explain.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  explain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: heat-map
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {name: temperature, path: grid, run-id: 53196856977, github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: heat, path: heat-map, run-id: 53209121914, github-token: "${{ github.token }}"}
+      - run: pip install -q numpy duckdb
+      - run: |
+          cp $(find ../grid -name grid.csv.gz) .
+          for f in heat-deaths-own heat-deaths; do curl -sSf -o theirs-$f.csv https://raw.githubusercontent.com/tupizz/geowatch/a2e1dd795a55e137c9c629f8ec75f5d9c78d1c59/docs/$f.csv; done
+          python explain.py theirs-heat-deaths-own.csv theirs-heat-deaths.csv
