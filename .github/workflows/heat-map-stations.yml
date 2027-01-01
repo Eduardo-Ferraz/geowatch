@@ -1,0 +1,39 @@
+name: Heat map count, stations
+on:
+  push:
+    branches: [heat-map-count]
+    paths: [heat-map/stations.py, heat-map/choose.py, .github/workflows/heat-map-stations.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with:
+          name: temperature
+          path: heat-map
+          run-id: 53196856977
+          github-token: ${{ github.token }}
+      - run: pip install -q numpy
+      - run: python stations.py
+        working-directory: heat-map
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stations
+          path: |
+            heat-map/stations.csv.gz
+            heat-map/near.csv
+      - run: python choose.py
+        working-directory: heat-map
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heat
+          path: |
+            heat-map/heat.csv.gz
+            heat-map/sources.csv

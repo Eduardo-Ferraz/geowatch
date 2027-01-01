@@ -1,0 +1,92 @@
+"""Highest temperature of each local day at the INMET stations within 50 km of a main city, 2008 to 2025. No deaths here.
+
+python stations.py [year ...]   needs points.csv, writes near.csv and stations.csv.gz (station, day, readings, °C)
+"""
+import csv, gzip, io, math, os, re, sys, time, unicodedata, urllib.request, zipfile
+from collections import defaultdict
+from datetime import date, timedelta
+
+INMET = "https://portal.inmet.gov.br/uploads/dadoshistoricos/{}.zip"
+NAME = re.compile(r"INMET_\w+?_([A-Z]{2})_([A-Z]\d{3})_")
+plain = lambda s: unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().upper()
+
+
+def far(lat1, lon1, lat2, lon2):
+    a, b = math.radians(lat1), math.radians(lat2)
+    h = math.sin((b - a) / 2) ** 2 + math.cos(a) * math.cos(b) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+    return 2 * 6371 * math.asin(math.sqrt(h))
+
+
+def number(text):
+    return float(text.strip().replace(",", ".")) if text.strip() else math.nan
+
+
+def head(lines):
+    """Latitude and longitude, from the lines before the table."""
+    found = {plain(x.split(";")[0]).strip(" :"): x.split(";")[1] for x in lines[:12] if ";" in x}
+    return number(found["LATITUDE"]), number(found["LONGITUDE"])
+
+
+def days(lines, clock):
+    """Readings and highest value of each local day. The maximum at hour H covers the hour before H."""
+    top = next(i for i, x in enumerate(lines) if plain(x).startswith("DATA") and "HORA" in plain(x))
+    at = next(i for i, x in enumerate(plain(lines[top]).split(";")) if x.startswith("TEMPERATURA MAXIMA NA HORA"))
+    found = defaultdict(list)
+    for line in lines[top + 1:]:
+        part = line.split(";")
+        if len(part) > at and part[at].strip():
+            value = number(part[at])
+            if -15 < value < 50:
+                day = date(*map(int, re.split(r"[-/]", part[0])))
+                hour = int(part[1][:2])
+                # 00 UTC is the hour that ended at midnight UTC: step back one hour, then to the local clock
+                shift = (hour - 1 + clock) // 24
+                found[day + timedelta(shift)].append(value)
+    return found
+
+
+def main(years):
+    cities = [(r["region"], float(r["lat"]), float(r["lon"]), int(r["clock"])) for r in csv.DictReader(open("points.csv", encoding="utf-8"))]
+    near, kept = {}, defaultdict(lambda: defaultdict(list))
+    for year in sorted(years, reverse=True):
+        for attempt in range(5):
+            try:
+                urllib.request.urlretrieve(INMET.format(year), "year.zip")
+                break
+            except Exception as error:
+                print(year, repr(error)[:80], flush=True)
+                time.sleep(20 * (attempt + 1))
+        else:
+            raise SystemExit(f"{year} did not download")
+        used = 0
+        with zipfile.ZipFile("year.zip") as archive:
+            for name in archive.namelist():
+                found = NAME.search(plain(name))
+                if not found:
+                    continue
+                lines = archive.read(name).decode("latin-1").splitlines()
+                code = found[2]
+                try:
+                    lat, lon = head(lines)
+                except (KeyError, ValueError, IndexError):
+                    lat = math.nan
+                if code not in near:  # the newest file with a position decides where the station is
+                    if math.isnan(lat) or math.isnan(lon):
+                        continue
+                    near[code] = sorted((round(far(lat, lon, a, b), 1), region, clock) for region, a, b, clock in cities if far(lat, lon, a, b) <= 50)
+                if near[code]:
+                    used += 1
+                    for day, values in days(lines, near[code][0][2]).items():
+                        kept[code][day] += values
+        os.remove("year.zip")
+        print(year, used, "stations used", flush=True)
+    with open("near.csv", "w", newline="") as out:
+        csv.writer(out).writerows([("station", "region", "km")] + [(c, r, k) for c, all_ in sorted(near.items()) for k, r, _ in all_])
+    with gzip.open("stations.csv.gz", "wt") as out:
+        for code in sorted(kept):
+            for day, values in sorted(kept[code].items()):
+                out.write(f"{code},{day},{len(values)},{max(values)}\n")
+
+
+if __name__ == "__main__":
+    main([int(y) for y in sys.argv[1:]] or range(2008, 2026))
