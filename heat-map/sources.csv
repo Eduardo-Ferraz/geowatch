@@ -1,0 +1,511 @@
+region,name,source,station,km,best_station,best_share,nearest_share,stations,days_filled
+110001,Porto Velho,"grid, no station",,,,,,0,0
+110002,Ariquemes,"grid, no station",,,,,,0,0
+110003,Jaru,"grid, no station",,,,,,0,0
+110004,Ji-Paraná,"grid, no station",,,,,,0,0
+110005,Cacoal,grid,,,A939,0.725,0.725,1,0
+110006,Vilhena,grid,,,A938,0.760,0.760,1,0
+120001,Rio Branco,"grid, no station",,,,,,0,0
+120002,Brasiléia,station,A140,3.6,A140,0.585,0.585,1,2201
+120003,Sena Madureira,"grid, no station",,,,,,0,0
+120004,Cruzeiro do Sul,"grid, no station",,,,,,0,0
+120005,Tarauacá,station,A138,47.2,A138,0.525,0.525,1,2215
+130001,Manaus,grid,,,A101,0.730,0.730,1,0
+130002,São Gabriel da Cachoeira,grid,,,A134,0.712,0.712,1,0
+130003,Coari,"grid, no station",,,,,,0,0
+130004,Manacapuru,grid,,,A119,0.620,0.620,1,0
+130005,Tefé,"grid, no station",,,,,,0,0
+130006,Tabatinga,"grid, no station",,,,,,0,0
+130007,Eirunepé,"grid, no station",,,,,,0,0
+130008,Lábrea,"grid, no station",,,,,,0,0
+130009,Manicoré,"grid, no station",,,,,,0,0
+130010,Parintins,grid,,,A123,0.792,0.792,1,0
+130011,Itacoatiara,grid,,,A121,0.634,0.634,1,0
+140001,Boa Vista,station,A135,1.9,A135,0.562,0.562,1,2256
+140002,Pacaraima,"grid, no station",,,,,,0,0
+140003,Rorainópolis,"grid, no station",,,,,,0,0
+140004,Caracaraí,"grid, no station",,,,,,0,0
+150001,Belém,grid,,,A201,0.639,0.639,1,0
+150002,Cametá,"grid, no station",,,,,,0,0
+150003,Abaetetuba,"grid, no station",,,,,,0,0
+150004,Castanhal,grid,,,A202,0.615,0.615,1,0
+150005,Bragança,station,A226,0.6,A226,0.257,0.257,1,787
+150006,Capanema,station,A226,47.0,A226,0.219,0.219,1,787
+150007,Paragominas,grid,,,A212,0.639,0.639,1,0
+150008,Capitão Poço,"grid, no station",,,,,,0,0
+150009,Marabá,"grid, no station",,,,,,0,0
+150010,Parauapebas,"grid, no station",,,,,,0,0
+150011,Tucuruí,grid,,,A229,0.656,0.656,1,0
+150012,Redenção,"grid, no station",,,,,,0,0
+150013,Tucumã - São Félix do Xingu,"grid, no station",,,,,,0,0
+150014,Xinguara,"grid, no station",,,,,,0,0
+150015,Santarém,"grid, no station",,,,,,0,0
+150016,Itaituba,grid,,,A231,0.765,0.765,1,0
+150017,Oriximiná,"grid, no station",,,,,,0,0
+150018,Altamira,"grid, no station",,,,,,0,0
+150019,Almeirim - Porto de Moz,"grid, no station",,,,,,0,0
+150020,Breves,"grid, no station",,,,,,0,0
+150021,Soure-Salvaterra,"grid, no station",,,,,,0,0
+160001,Macapá,"grid, no station",,,,,,0,0
+160002,Laranjal do Jari,"grid, no station",,,,,,0,0
+160003,Oiapoque,"grid, no station",,,,,,0,0
+160004,Porto Grande,"grid, no station",,,,,,0,0
+170001,Palmas,grid,,,A009,0.703,0.703,1,0
+170002,Porto Nacional,"grid, no station",,,,,,0,0
+170003,Paraíso do Tocantins,"grid, no station",,,,,,0,0
+170004,Miracema do Tocantins,"grid, no station",,,,,,0,0
+170005,Araguaína,grid,,,A021,0.749,0.749,1,0
+170006,Guaraí,grid,,,A020,0.751,0.751,1,0
+170007,Colinas do Tocantins,"grid, no station",,,,,,0,0
+170008,Tocantinópolis,grid,,,A224,0.713,0.713,1,0
+170009,Araguatins,grid,,,A044,0.829,0.829,1,0
+170010,Gurupi,grid,,,A019,0.758,0.758,1,0
+170011,Dianópolis,grid,,,A038,0.818,0.818,1,0
+210001,São Luís,station,A203,7.8,A203,0.339,0.339,1,750
+210002,Pinheiro,"grid, no station",,,,,,0,0
+210003,Chapadinha,grid,,,A206,0.669,0.669,1,0
+210004,Itapecuru Mirim,"grid, no station",,,,,,0,0
+210005,Viana,"grid, no station",,,,,,0,0
+210006,Barreirinhas,station,A218,22.5,A218,0.026,0.026,1,2078
+210007,Tutóia - Araioses,"grid, no station",,,,,,0,0
+210008,Cururupu,"grid, no station",,,,,,0,0
+210009,Santa Inês,"grid, no station",,,,,,0,0
+210010,Bacabal,grid,,,A220,0.823,0.823,1,0
+210011,Governador Nunes Freire,"grid, no station",,,,,,0,0
+210012,Pedreiras,grid,,,A220,0.800,0.800,1,0
+210013,Caxias,grid,,,A237,0.709,0.709,1,0
+210014,Timon,grid,,,A312,0.800,0.800,1,0
+210015,Codó,"grid, no station",,,,,,0,0
+210016,Presidente Dutra,"grid, no station",,,,,,0,0
+210017,São João dos Patos,"grid, no station",,,,,,0,0
+210018,Colinas,grid,,,A222,0.810,0.810,1,0
+210019,Imperatriz,grid,,,A225,0.721,0.721,1,0
+210020,Barra do Corda,grid,,,A221,0.692,0.692,1,0
+210021,Açailândia,"grid, no station",,,,,,0,0
+210022,Balsas,grid,,,A204,0.720,0.720,1,0
+220001,Teresina,grid,,,A312,0.800,0.800,1,0
+220002,Amarante - Água Branca - Regeneração,"grid, no station",,,,,,0,0
+220003,Campo Maior,"grid, no station",,,,,,0,0
+220004,Valença do Piauí,grid,,,A363,0.707,0.707,1,0
+220005,Barras,grid,,,A338,0.809,0.809,1,0
+220006,Parnaíba,station,A308,20.1,A308,0.500,0.500,1,1301
+220007,Piripiri,station,A335,2.6,A335,0.552,0.552,1,903
+220008,Esperantina,grid,,,A338,0.826,0.826,1,0
+220009,Picos,"grid, no station",,,,,,0,0
+220010,Paulistana,grid,,,A330,0.843,0.843,1,0
+220011,Oeiras,grid,,,A354,0.813,0.813,1,0
+220012,Simplício Mendes,"grid, no station",,,,,,0,0
+220013,São Raimundo Nonato,grid,,,A345,0.669,0.669,1,0
+220014,São João do Piauí,grid,,,A331,0.699,0.699,1,0
+220015,Corrente,"grid, no station",,,,,,0,0
+220016,Bom Jesus,grid,,,A326,0.782,0.782,1,0
+220017,Floriano,grid,,,A311,0.748,0.748,1,0
+220018,Uruçuí,grid,,,A346,0.745,0.745,1,0
+220019,Canto do Buriti,grid,,,A365,0.782,0.782,1,0
+230001,Fortaleza,station,A305,11.0,A305,0.392,0.392,1,1672
+230002,Itapipoca,station,A359,1.8,A359,0.525,0.525,1,2403
+230003,Redenção-Acarape,station,A314,13.8,A314,0.478,0.478,1,2236
+230004,Canindé,station,A314,41.8,A314,0.507,0.507,1,2236
+230005,Itapagé,station,A359,22.1,A359,0.418,0.418,1,2403
+230006,Quixadá,station,A325,38.2,A325,0.392,0.392,1,2065
+230007,Russas - Limoeiro do Norte,station,A339,31.8,A339,0.453,0.453,2,1063
+230008,Aracati,station,A339,32.0,A339,0.374,0.374,1,1063
+230009,Iguatu,station,A319,4.4,A319,0.576,0.576,1,1494
+230010,Icó,station,A319,45.7,A319,0.544,0.544,1,1494
+230011,Juazeiro do Norte,station,A315,12.3,A315,0.583,0.583,1,2196
+230012,Brejo Santo,grid,,,A315,0.626,0.626,1,0
+230013,Crateús,grid,,,A342,0.605,0.605,1,0
+230014,Tauá,station,A324,3.9,A324,0.482,0.482,1,2001
+230015,Sobral,"grid, no station",,,,,,0,0
+230016,São Benedito - Ipu - Guaraciaba do Norte - Tianguá,"grid, no station",,,,,,0,0
+230017,Acaraú,station,A360,26.2,A360,0.540,0.540,1,2171
+230018,Camocim,"grid, no station",,,,,,0,0
+240001,Natal,station,A304,5.0,A304,0.439,0.439,1,1210
+240002,Santo Antônio - Passa e Fica - Nova Cruz,station,A352,33.8,A352,0.426,0.426,1,1371
+240003,Canguaretama,station,A352,21.1,A352,0.431,0.431,1,1371
+240004,Santa Cruz,station,A367,0.9,A367,0.453,0.453,1,2800
+240005,João Câmara,"grid, no station",,,,,,0,0
+240006,São Paulo do Potengi,station,A367,46.7,A367,0.385,0.385,1,2800
+240007,Caicó,grid,,,A316,0.694,0.694,1,0
+240008,Currais Novos,"grid, no station",,,,,,0,0
+240009,Mossoró,station,A318,31.2,A318,0.359,0.359,1,1523
+240010,Pau dos Ferros,"grid, no station",,,,,,0,0
+240011,Açu,"grid, no station",,,,,,0,0
+250001,João Pessoa,station,A320,7.7,A320,0.531,0.531,1,1492
+250002,Guarabira,grid,,,A310,0.660,0.660,1,0
+250003,Mamanguape - Rio Tinto,station,A352,30.3,A320,0.491,0.483,2,1371
+250004,Itabaiana,"grid, no station",,,,,,0,0
+250005,Campina Grande,grid,,,A310,0.608,0.606,2,0
+250006,Cuité - Nova Floresta,station,A367,30.9,A367,0.436,0.436,1,2800
+250007,Monteiro,station,A334,1.4,A334,0.595,0.595,1,1002
+250008,Sumé,station,A334,37.0,A334,0.560,0.560,1,1002
+250009,Patos,station,A321,6.9,A321,0.547,0.547,1,1420
+250010,Itaporanga,"grid, no station",,,,,,0,0
+250011,Catolé do Rocha - São Bento,station,A316,40.2,A316,0.531,0.531,1,1520
+250012,Pombal,"grid, no station",,,,,,0,0
+250013,Princesa Isabel,grid,,,A350,0.661,0.661,1,0
+250014,Sousa,station,A333,12.9,A333,0.543,0.543,1,787
+250015,Cajazeiras,station,A333,27.6,A333,0.554,0.554,1,787
+260001,Recife,grid,,,A301,0.671,0.671,1,0
+260002,Goiana ¿ Timbaúba,station,A320,48.2,A320,0.411,0.411,1,1492
+260003,Palmares,grid,,,A357,0.684,0.684,1,0
+260004,Limoeiro,grid,,,A328,0.624,0.624,1,0
+260005,Vitória de Santo Antão,grid,,,A301,0.658,0.658,1,0
+260006,Carpina,grid,,,A301,0.651,0.651,1,0
+260007,Barreiros - Sirinhaém,grid,,,A357,0.636,0.636,1,0
+260008,Surubim,grid,,,A328,0.624,0.624,1,0
+260009,Caruaru,station,A341,10.2,A341,0.554,0.554,1,1085
+260010,Garanhuns,grid,,,A322,0.747,0.747,1,0
+260011,Arcoverde,grid,,,A309,0.762,0.762,1,0
+260012,Belo Jardim ¿ Pesqueira,station,A341,43.8,A341,0.537,0.537,1,1085
+260013,Serra Talhada,grid,,,A350,0.776,0.776,1,0
+260014,Afogados da Ingazeira,"grid, no station",,,,,,0,0
+260015,Petrolina,grid,,,A307,0.720,0.720,1,0
+260016,Araripina,"grid, no station",,,,,,0,0
+260017,Salgueiro,"grid, no station",,,,,,0,0
+260018,Escada - Ribeirão,grid,,,A301,0.717,0.717,1,0
+270001,Maceió,grid,,,A303,0.724,0.724,1,0
+270002,Porto Calvo - São Luís do Quitunde,"grid, no station",,,,,,0,0
+270003,Penedo,station,A421,23.4,A421,0.543,0.543,2,1745
+270004,São Miguel dos Campos,grid,,,A303,0.696,0.196,2,0
+270005,União dos Palmares,"grid, no station",,,,,,0,0
+270006,Atalaia,grid,,,A303,0.692,0.692,1,0
+270007,Arapiraca,grid,,,A327,0.799,0.632,2,0
+270008,Palmeira dos Índios,grid,,,A327,0.810,0.810,2,0
+270009,Delmiro Gouveia,"grid, no station",,,,,,0,0
+270010,Santana do Ipanema,grid,,,A323,0.703,0.703,1,0
+270011,Pão de Açúcar - Olho d'Água das Flores ¿ Batalha,grid,,,A323,0.698,0.698,1,0
+280001,Aracaju,station,A409,5.0,A409,0.220,0.220,1,1068
+280002,Estância,grid,,,A417,0.701,0.701,1,0
+280003,Propriá,station,A421,49.1,A421,0.470,0.470,1,1745
+280004,Itabaiana,grid,,,A420,0.791,0.791,1,0
+280005,Lagarto,grid,,,A417,0.790,0.790,1,0
+280006,Nossa Senhora da Glória,grid,,,A420,0.754,0.754,1,0
+290001,Salvador,station,A401,3.8,A401,0.500,0.500,1,362
+290002,Alagoinhas,"grid, no station",,,,,,0,0
+290003,Santo Antônio de Jesus,grid,,,A406,0.726,0.726,3,0
+290004,Cruz das Almas,grid,,,A406,0.720,0.720,1,0
+290005,Valença,grid,,,A444,0.760,0.760,1,0
+290006,Nazaré ¿ Maragogipe,station,A401,13.0,A401,0.500,0.500,1,362
+290007,Ilhéus ¿ Itabuna,station,A410,17.7,A410,0.589,0.589,1,1786
+290008,Teixeira de Freitas,"grid, no station",,,,,,0,0
+290009,Eunápolis - Porto Seguro,grid,,,A427,0.785,0.785,2,0
+290010,Camacan,grid,,,A437,0.798,0.798,1,0
+290011,Vitória da Conquista,grid,,,A414,0.788,0.788,1,0
+290012,Jequié,grid,,,A407,0.649,0.649,1,0
+290013,Brumado,grid,,,A433,0.682,0.682,1,0
+290014,Ipiaú,grid,,,A445,0.695,0.695,1,0
+290015,Itapetinga,grid,,,A446,0.773,0.773,1,0
+290016,Guanambi,grid,,,A426,0.761,0.761,1,0
+290017,Bom Jesus da Lapa,grid,,,A418,0.814,0.814,1,0
+290018,Barreiras,grid,,,A402,0.856,0.856,1,0
+290019,Santa Maria da Vitoria,grid,,,A416,0.873,0.873,1,0
+290020,Irecê,station,A424,3.1,A424,0.551,0.551,1,768
+290021,Xique-Xique ¿ Barra,grid,,,A429,0.743,0.743,1,0
+290022,Juazeiro,grid,,,A307,0.720,0.720,1,0
+290023,Senhor do Bonfim,grid,,,A428,0.707,0.707,1,0
+290024,Paulo Afonso,"grid, no station",,,,,,0,0
+290025,Ribeira do Pombal,station,A419,48.2,A419,0.571,0.571,1,1568
+290026,Euclides da Cunha,grid,,,A442,0.667,0.667,1,0
+290027,Cícero Dantas,station,A419,33.9,A419,0.536,0.536,1,1568
+290028,Jeremoabo,"grid, no station",,,,,,0,0
+290029,Feira de Santana,grid,,,A413,0.713,0.713,2,0
+290030,Jacobina,grid,,,A440,0.711,0.711,1,0
+290031,Itaberaba,grid,,,A412,0.667,0.614,2,0
+290032,Conceição do Coité,grid,,,A441,0.658,0.658,1,0
+290033,Serrinha,grid,,,A441,0.702,0.702,1,0
+290034,Seabra,station,A425,44.5,A425,0.583,0.583,1,1021
+310001,Belo Horizonte,grid,,,A555,0.820,0.786,3,0
+310002,Sete Lagoas,"grid, no station",,,,,,0,0
+310003,Santa Bárbara - Ouro Preto,grid,,,A513,0.696,0.696,1,0
+310004,Curvelo,grid,,,A538,0.751,0.751,1,0
+310005,Itabira,"grid, no station",,,,,,0,0
+310006,Montes Claros,grid,,,A506,0.808,0.808,1,0
+310007,Janaúba,"grid, no station",,,,,,0,0
+310008,Salinas,grid,,,A552,0.777,0.777,1,0
+310009,Januária,"grid, no station",,,,,,0,0
+310010,Pirapora,grid,,,A545,0.764,0.764,1,0
+310011,São Francisco,"grid, no station",,,,,,0,0
+310012,Espinosa,grid,,,A543,0.786,0.786,1,0
+310013,Teófilo Otoni,grid,,,A527,0.746,0.746,1,0
+310014,Capelinha,grid,,,A541,0.715,0.715,1,0
+310015,Almenara,grid,,,A508,0.719,0.719,1,0
+310016,Diamantina,grid,,,A537,0.724,0.724,1,0
+310017,Araçuaí,"grid, no station",,,,,,0,0
+310018,Pedra Azul,grid,,,A549,0.741,0.741,1,0
+310019,Águas Formosas,"grid, no station",,,,,,0,0
+310020,Governador Valadares,grid,,,A532,0.647,0.647,1,0
+310021,Guanhães,grid,,,A533,0.743,0.743,1,0
+310022,Mantena,grid,,,A540,0.675,0.675,1,0
+310023,Aimorés - Resplendor,grid,,,A534,0.713,0.713,1,0
+310024,Ipatinga,grid,,,A511,0.725,0.725,1,0
+310025,Caratinga,grid,,,A554,0.690,0.690,1,0
+310026,João Monlevade,"grid, no station",,,,,,0,0
+310027,Juiz de Fora,grid,,,A518,0.802,0.802,3,0
+310028,Manhuaçu,grid,,,A556,0.817,0.817,1,0
+310029,Ubá,grid,,,A510,0.755,0.755,1,0
+310030,Ponte Nova,grid,,,A510,0.730,0.730,1,0
+310031,Muriaé,grid,,,A517,0.792,0.792,1,0
+310032,Cataguases,grid,,,A517,0.859,0.859,1,0
+310033,Viçosa,grid,,,A510,0.735,0.735,1,0
+310034,Carangola,"grid, no station",,,,,,0,0
+310035,São João Nepomuceno - Bicas,grid,,,A518,0.802,0.773,2,0
+310036,Além Paraíba,"grid, no station",,,,,,0,0
+310037,Barbacena,grid,,,A502,0.716,0.716,1,0
+310038,Conselheiro Lafaiete,grid,,,A513,0.696,0.696,1,0
+310039,São João del Rei,grid,,,A514,0.647,0.647,1,0
+310040,Varginha,grid,,,A515,0.799,0.799,1,0
+310041,Passos,grid,,,A516,0.807,0.807,1,0
+310042,Alfenas,"grid, no station",,,,,,0,0
+310043,Lavras,"grid, no station",,,,,,0,0
+310044,Guaxupé,"grid, no station",,,,,,0,0
+310045,Três Corações,grid,,,A515,0.809,0.809,1,0
+310046,Três Pontas - Boa Esperança,grid,,,A515,0.768,0.768,1,0
+310047,São Sebastião do Paraíso,grid,,,A516,0.781,0.781,1,0
+310048,Campo Belo,"grid, no station",,,,,,0,0
+310049,Piumhi,"grid, no station",,,,,,0,0
+310050,Pouso Alegre,"grid, no station",,,,,,0,0
+310051,Poços de Caldas,grid,,,A530,0.783,0.783,1,0
+310052,Itajubá,grid,,,A531,0.752,0.752,2,0
+310053,São Lourenço,grid,,,A529,0.812,0.812,2,0
+310054,Caxambu - Baependi,grid,,,A529,0.781,0.781,1,0
+310055,Uberaba,grid,,,A520,0.845,0.845,1,0
+310056,Araxá,grid,,,A505,0.817,0.817,1,0
+310057,Frutal,"grid, no station",,,,,,0,0
+310058,Iturama,"grid, no station",,,,,,0,0
+310059,Uberlândia,grid,,,A507,0.888,0.888,1,0
+310060,Ituiutaba,grid,,,A512,0.779,0.779,1,0
+310061,Monte Carmelo,"grid, no station",,,,,,0,0
+310062,Patos de Minas,"grid, no station",,,,,,0,0
+310063,Unaí,grid,,,A542,0.911,0.911,1,0
+310064,Patrocínio,grid,,,A523,0.894,0.894,1,0
+310065,Divinópolis,"grid, no station",,,,,,0,0
+310066,Formiga,grid,,,A524,0.738,0.738,1,0
+310067,Dores do Indaiá,grid,,,A536,0.771,0.771,1,0
+310068,Pará de Minas,grid,,,A535,0.741,0.741,1,0
+310069,Oliveira,"grid, no station",,,,,,0,0
+310070,Abaeté,grid,,,A536,0.739,0.739,1,0
+320001,Vitória,grid,,,A613,0.738,0.701,2,0
+320002,Afonso Cláudio - Venda Nova do Imigrante - Santa Maria de Jetibá,station,A613,17.7,A613,0.578,0.578,2,453
+320003,São Mateus,grid,,,A616,0.633,0.633,1,0
+320004,Linhares,grid,,,A614,0.670,0.670,1,0
+320005,Colatina,grid,,,A534,0.678,0.678,2,0
+320006,Nova Venécia,grid,,,A623,0.606,0.606,1,0
+320007,Cachoeiro de Itapemirim,grid,,,A617,0.715,0.592,3,0
+320008,Alegre,grid,,,A617,0.735,0.735,1,0
+330001,Rio de Janeiro,grid,,,A621,0.733,0.414,4,0
+330002,Angra dos Reis,station,A619,48.5,A619,0.572,0.572,1,504
+330003,Rio Bonito,grid,,,A624,0.808,0.808,3,0
+330004,Volta Redonda - Barra Mansa,grid,,,A609,0.771,0.771,2,0
+330005,Resende,grid,,,A609,0.771,0.771,1,0
+330006,Valença,grid,,,A611,0.742,0.742,2,0
+330007,Petrópolis,grid,,,A618,0.759,0.630,5,0
+330008,Nova Friburgo,grid,,,A624,0.844,0.844,3,0
+330009,Três Rios - Paraíba do Sul,grid,,,A625,0.860,0.860,4,0
+330010,Campos dos Goytacazes,grid,,,A607,0.680,0.680,2,0
+330011,Itaperuna,grid,,,A604,0.724,0.724,1,0
+330012,Santo Antônio de Pádua,grid,,,A604,0.751,0.751,1,0
+330013,Cabo Frio,grid,,,A659,0.640,0.419,2,0
+330014,Macaé - Rio das Ostras,grid,,,A608,0.731,0.731,1,0
+350001,São Paulo,grid,,,A755,0.849,0.747,2,0
+350002,Santos,"grid, no station",,,,,,0,0
+350003,Sorocaba,grid,,,A713,0.780,0.780,1,0
+350004,Itapeva,grid,,,A714,0.683,0.683,1,0
+350005,Registro,grid,,,A712,0.603,0.603,1,0
+350006,Itapetininga,grid,,,A715,0.659,0.659,1,0
+350007,Avaré,grid,,,A725,0.818,0.818,1,0
+350008,Tatuí,grid,,,A713,0.774,0.774,1,0
+350009,Bauru,grid,,,A705,0.849,0.849,1,0
+350010,Jaú,grid,,,A705,0.805,0.739,2,0
+350011,Botucatu,grid,,,A741,0.705,0.705,1,0
+350012,Lins,grid,,,A727,0.797,0.797,1,0
+350013,Marília,"grid, no station",,,,,,0,0
+350014,Assis,"grid, no station",,,,,,0,0
+350015,Ourinhos,grid,,,A716,0.791,0.791,1,0
+350016,Tupã,"grid, no station",,,,,,0,0
+350017,Piraju,grid,,,A725,0.811,0.811,1,0
+350018,Presidente Prudente,grid,,,A707,0.773,0.773,1,0
+350019,Adamantina - Lucélia,grid,,,A734,0.799,0.799,1,0
+350020,Dracena,"grid, no station",,,,,,0,0
+350021,Presidente Epitácio-Presidente Venceslau,grid,,,A759,0.750,0.750,1,0
+350022,Araçatuba,"grid, no station",,,,,,0,0
+350023,Birigui - Penápolis,grid,,,A735,0.711,0.711,1,0
+350024,Andradina,grid,,,A704,0.793,0.793,1,0
+350025,São José do Rio Preto,"grid, no station",,,,,,0,0
+350026,Catanduva,grid,,,A736,0.844,0.844,1,0
+350027,Votuporanga,grid,,,A729,0.716,0.716,1,0
+350028,Jales,grid,,,A733,0.738,0.738,1,0
+350029,Fernandópolis,grid,,,A733,0.775,0.701,2,0
+350030,Santa Fé do Sul,grid,,,A733,0.762,0.762,1,0
+350031,Ribeirão Preto,grid,,,A747,0.800,0.800,1,0
+350032,Barretos,grid,,,A748,0.828,0.828,1,0
+350033,Franca,grid,,,A753,0.884,0.806,2,0
+350034,São Joaquim da Barra ¿ Orlândia,grid,,,A753,0.901,0.901,2,0
+350035,Ituverava,grid,,,A753,0.913,0.913,1,0
+350036,Araraquara,grid,,,A711,0.789,0.789,1,0
+350037,São Carlos,grid,,,A711,0.789,0.789,1,0
+350038,Campinas,"grid, no station",,,,,,0,0
+350039,Jundiaí,grid,,,A755,0.805,0.805,2,0
+350040,Piracicaba,grid,,,A726,0.713,0.713,1,0
+350041,Bragança Paulista,"grid, no station",,,,,,0,0
+350042,Limeira,grid,,,A726,0.737,0.737,1,0
+350043,Mogi Guaçu,grid,,,A739,0.696,0.696,1,0
+350044,São João da Boa Vista,grid,,,A530,0.772,0.690,3,0
+350045,Araras,grid,,,A726,0.725,0.725,1,0
+350046,Rio Claro,grid,,,A726,0.701,0.701,1,0
+350047,São José do Rio Pardo - Mococa,grid,,,A738,0.701,0.701,1,0
+350048,Amparo,grid,,,A739,0.701,0.701,1,0
+350049,São José dos Campos,grid,,,A728,0.772,0.717,3,0
+350050,Taubaté - Pindamonhangaba,grid,,,A728,0.795,0.795,3,0
+350051,Caraguatatuba - Ubatuba - São Sebastião,station,A740,42.7,A740,0.514,0.514,1,834
+350052,Guaratinguetá,grid,,,A728,0.778,0.778,2,0
+350053,Cruzeiro,grid,,,A529,0.828,0.828,1,0
+410001,Curitiba,grid,,,A807,0.793,0.793,3,0
+410002,Paranaguá,grid,,,A873,0.742,0.742,1,0
+410003,União da Vitória,grid,,,A875,0.791,0.791,1,0
+410004,Guarapuava,grid,,,A823,0.725,0.725,1,0
+410005,Pitanga,station,A822,41.1,A822,0.409,0.409,1,1893
+410006,Cascavel,"grid, no station",,,,,,0,0
+410007,Foz do Iguaçu,grid,,,A846,0.787,0.787,1,0
+410008,Toledo,grid,,,A820,0.641,0.641,1,0
+410009,Francisco Beltrão,grid,,,A843,0.753,0.646,2,0
+410010,Pato Branco,grid,,,A876,0.755,0.627,2,0
+410011,Laranjeiras do Sul - Quedas do Iguaçu,"grid, no station",,,,,,0,0
+410012,Dois Vizinhos,grid,,,A843,0.698,0.698,1,0
+410013,Marechal Cândido Rondon,grid,,,A820,0.677,0.677,1,0
+410014,Maringá,grid,,,A835,0.845,0.845,1,0
+410015,Campo Mourão,"grid, no station",,,,,,0,0
+410016,Umuarama,"grid, no station",,,,,,0,0
+410017,Paranavaí,"grid, no station",,,,,,0,0
+410018,Cianorte,grid,,,A869,0.774,0.774,1,0
+410019,Paranacity - Colorado,grid,,,A850,0.778,0.778,1,0
+410020,Loanda,grid,,,A849,0.804,0.804,1,0
+410021,Londrina,"grid, no station",,,,,,0,0
+410022,Santo Antônio da Platina,grid,,,A716,0.851,0.782,2,0
+410023,Apucarana,"grid, no station",,,,,,0,0
+410024,Cornélio Procópio ¿ Bandeirantes,"grid, no station",,,,,,0,0
+410025,Ivaiporã,station,A822,34.9,A822,0.456,0.456,1,1893
+410026,Ibaiti,grid,,,A871,0.776,0.776,2,0
+410027,Ponta Grossa,grid,,,A819,0.843,0.843,1,0
+410028,Telêmaco Borba,"grid, no station",,,,,,0,0
+410029,Irati,grid,,,A874,0.770,0.681,2,0
+420001,Florianópolis,grid,,,A806,0.774,0.774,1,0
+420002,Criciúma,grid,,,A814,0.798,0.798,2,0
+420003,Tubarão,grid,,,A814,0.775,0.271,2,0
+420004,Araranguá,grid,,,A814,0.792,0.703,2,0
+420005,Lages,"grid, no station",,,,,,0,0
+420006,Curitibanos,grid,,,A860,0.822,0.822,1,0
+420007,Chapecó,grid,,,A858,0.734,0.734,1,0
+420008,Joaçaba - Herval d'Oeste,grid,,,A841,0.763,0.763,1,0
+420009,São Miguel do Oeste,grid,,,A857,0.647,0.647,1,0
+420010,Concórdia,grid,,,A858,0.786,0.775,2,0
+420011,Xanxerê,grid,,,A858,0.724,0.724,1,0
+420012,Maravilha,grid,,,A857,0.679,0.679,1,0
+420013,São Lourenço do Oeste,grid,,,A816,0.665,0.665,1,0
+420014,Caçador,grid,,,A859,0.832,0.832,1,0
+420015,Videira,grid,,,A859,0.772,0.772,2,0
+420016,Joinville,grid,,,A851,0.699,0.699,1,0
+420017,Mafra,grid,,,A862,0.723,0.723,1,0
+420018,São Bento do Sul - Rio Negrinho,grid,,,A862,0.759,0.759,1,0
+420019,Blumenau,grid,,,A817,0.760,0.760,2,0
+420020,Itajaí,grid,,,A868,0.764,0.764,1,0
+420021,Brusque,grid,,,A868,0.795,0.795,2,0
+420022,Rio do Sul,grid,,,A863,0.807,0.807,1,0
+420023,Ibirama - Presidente Getúlio,grid,,,A863,0.757,0.626,2,0
+420024,Ituporanga,grid,,,A863,0.834,0.834,1,0
+430001,Porto Alegre,grid,,,A884,0.927,0.821,2,0
+430002,Novo Hamburgo - São Leopoldo,grid,,,A884,0.942,0.942,3,0
+430003,Tramandaí - Osório,station,A834,29.3,A834,0.588,0.588,1,612
+430004,Taquara - Parobé - Igrejinha,grid,,,A884,0.912,0.912,2,0
+430005,Camaquã,grid,,,A838,0.782,0.782,1,0
+430006,Charqueadas - Triunfo - São Jerônimo,grid,,,A801,0.765,0.765,1,0
+430007,Montenegro,grid,,,A884,0.905,0.905,2,0
+430008,Torres,station,A808,1.9,A808,0.497,0.497,1,1187
+430009,Pelotas,grid,,,A802,0.766,0.766,1,0
+430010,Bagé,grid,,,A827,0.841,0.841,1,0
+430011,Santa Maria,grid,,,A803,0.797,0.797,1,0
+430012,São Gabriel - Caçapava do Sul,grid,,,A832,0.778,0.778,1,0
+430013,Cachoeira do Sul,"grid, no station",,,,,,0,0
+430014,Santiago,grid,,,A833,0.776,0.776,1,0
+430015,Uruguaiana,grid,,,A809,0.872,0.872,1,0
+430016,Santana do Livramento,grid,,,A804,0.857,0.857,1,0
+430017,São Borja,grid,,,A830,0.798,0.798,1,0
+430018,Ijuí,grid,,,A853,0.750,0.750,1,0
+430019,Santa Rosa,grid,,,A810,0.715,0.715,1,0
+430020,Santo Ângelo,"grid, no station",,,,,,0,0
+430021,Três Passos,grid,,,A854,0.768,0.763,2,0
+430022,São Luiz Gonzaga,grid,,,A852,0.834,0.834,1,0
+430023,Três de Maio,grid,,,A805,0.768,0.715,2,0
+430024,Cerro Largo,grid,,,A852,0.834,0.834,2,0
+430025,Passo Fundo,grid,,,A839,0.767,0.767,1,0
+430026,Erechim,grid,,,A828,0.768,0.768,1,0
+430027,Cruz Alta,grid,,,A883,0.819,0.750,2,0
+430028,Carazinho,grid,,,A839,0.762,0.762,1,0
+430029,Frederico Westphalen,grid,,,A854,0.794,0.794,1,0
+430030,Marau,grid,,,A839,0.772,0.772,1,0
+430031,Soledade,grid,,,A837,0.743,0.743,1,0
+430032,Tapejara - Sananduva,grid,,,A839,0.728,0.728,1,0
+430033,Lagoa Vermelha,grid,,,A844,0.799,0.799,1,0
+430034,Palmeira das Missões,grid,,,A856,0.818,0.818,2,0
+430035,Nonoai,"grid, no station",,,,,,0,0
+430036,Caxias do Sul,grid,,,A840,0.830,0.830,2,0
+430037,Bento Gonçalves,grid,,,A882,0.890,0.840,2,0
+430038,Nova Prata - Guaporé,grid,,,A840,0.814,0.814,1,0
+430039,Vacaria,grid,,,A880,0.807,0.807,1,0
+430040,Santa Cruz do Sul,grid,,,A813,0.805,0.805,1,0
+430041,Lajeado,grid,,,A882,0.890,0.890,1,0
+430042,Sobradinho,"grid, no station",,,,,,0,0
+430043,Encantado,grid,,,A882,0.904,0.904,2,0
+500001,Campo Grande,grid,,,A702,0.823,0.823,1,0
+500002,Três Lagoas,grid,,,A704,0.747,0.747,1,0
+500003,Paranaíba - Chapadão do Sul - Cassilândia,grid,,,A710,0.791,0.791,1,0
+500004,Coxim,grid,,,A720,0.821,0.821,1,0
+500005,Dourados,grid,,,A721,0.736,0.736,1,0
+500006,Naviraí - Mundo Novo,grid,,,A752,0.776,0.776,2,0
+500007,Nova Andradina,grid,,,A709,0.784,0.784,1,0
+500008,Ponta Porã,grid,,,A703,0.813,0.813,1,0
+500009,Amambai,grid,,,A750,0.787,0.787,1,0
+500010,Corumbá,grid,,,A724,0.805,0.805,1,0
+500011,Jardim,"grid, no station",,,,,,0,0
+500012,Aquidauana - Anastácio,grid,,,A719,0.669,0.669,1,0
+510001,Cuiabá,grid,,,A901,0.844,0.844,1,0
+510002,Tangará da Serra,"grid, no station",,,,,,0,0
+510003,Diamantino,"grid, no station",,,,,,0,0
+510004,Cáceres,"grid, no station",,,,,,0,0
+510005,Pontes e Lacerda - Comodoro,grid,,,A937,0.671,0.671,1,0
+510006,Mirassol D'oeste,"grid, no station",,,,,,0,0
+510007,Sinop,"grid, no station",,,,,,0,0
+510008,Sorriso,grid,,,A904,0.763,0.763,1,0
+510009,Juína,grid,,,A920,0.719,0.719,1,0
+510010,Alta Floresta,grid,,,A926,0.617,0.617,1,0
+510011,Peixoto de Azevedo - Guarantã do Norte,grid,,,A906,0.778,0.778,1,0
+510012,Juara,"grid, no station",,,,,,0,0
+510013,Barra do Garças,grid,,,A013,0.841,0.841,1,0
+510014,Confresa - Vila Rica,"grid, no station",,,,,,0,0
+510015,Água Boa,grid,,,A908,0.730,0.730,1,0
+510016,Rondonópolis,grid,,,A907,0.798,0.798,1,0
+510017,Primavera do Leste,"grid, no station",,,,,,0,0
+510018,Jaciara,grid,,,A912,0.743,0.743,1,0
+520001,Goiânia,grid,,,A002,0.841,0.841,1,0
+520002,Anápolis,grid,,,A002,0.831,0.831,1,0
+520003,Inhumas - Itaberaí - Anicuns,grid,,,A002,0.796,0.796,1,0
+520004,Catalão,grid,,,A034,0.893,0.893,1,0
+520005,Goiás - Itapuranga,grid,,,A014,0.747,0.747,1,0
+520006,Pires do Rio,grid,,,A033,0.836,0.836,1,0
+520007,Itumbiara,grid,,,A035,0.730,0.730,1,0
+520008,Caldas Novas-Morrinhos,"grid, no station",,,,,,0,0
+520009,Piracanjuba,"grid, no station",,,,,,0,0
+520010,Rio Verde,grid,,,A025,0.758,0.758,1,0
+520011,Jataí-Mineiros,grid,,,A016,0.814,0.814,1,0
+520012,Quirinópolis,"grid, no station",,,,,,0,0
+520013,São Luís de Montes Belos,grid,,,A027,0.815,0.815,1,0
+520014,Iporá,grid,,,A028,0.829,0.829,1,0
+520015,Palmeiras de Goiás,"grid, no station",,,,,,0,0
+520016,Porangatu,"grid, no station",,,,,,0,0
+520017,Uruaçu - Niquelândia,"grid, no station",,,,,,0,0
+520018,Ceres - Rialma - Goianésia,grid,,,A022,0.864,0.864,1,0
+520019,Luziânia,grid,,,A046,0.910,0.821,3,0
+520020,Águas Lindas de Goiás,grid,,,A046,0.926,0.926,2,0
+520021,Posse-Campos Belos,grid,,,A017,0.859,0.859,1,0
+520022,Flores de Goiás,"grid, no station",,,,,,0,0
+530001,Distrito Federal,grid,,,A046,0.934,0.898,4,0
