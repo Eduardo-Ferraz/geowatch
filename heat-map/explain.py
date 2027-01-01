@@ -92,17 +92,26 @@ def main():
                 mine = {k: a for k, a in ((k, c.area(p, rows, w)) for k, rows in groups.items()) if a[3] >= 100}
                 all_ = c.area(p, np.arange(510), w)
                 away = np.array([abs(mine[k][0] - his[k][0]) for k in mine if k[0] == "region" and k in his])
-                same = [0, 0]
+                same, close, other = [0, 0], 0, []
                 for r in regions:
-                    say = []
+                    say, edges = [], set()
                     for table in (mine, his):
                         ways = (("region", r), ("middle", belongs[r][0]), ("state", belongs[r][1]))
                         k = next((k for k in ways if k in table and c.precise(table[k])), None)
+                        if k and once:
+                            edges.update([abs(table[k][1] - 1) <= 0.5 or abs(table[k][2] - 5) <= 0.5])
                         say.append([c.words(table[k], s) if k else "cannot tell" for s in (0, 1)])
                     for s in (0, 1):
                         same[s] += say[0][s] == say[1][s]
+                    if say[0][1] != say[1][1]:
+                        close += True in edges
+                        other.append(r)
                 kept[source, name] = mine
                 print(f"::notice::{way}, {source}, {name}: country {all_[0]:+.2f}%; same dates {c.same_dates(p):+.2f}%; same words {same[0] / 5.1:.1f}% (above 1%: {same[1] / 5.1:.1f}%); regions apart: median {np.median(away):.2f}, 95th {np.percentile(away, 95):.2f}, largest {away.max():.2f}")
+                if once and (source, name) == ("their source, 20 readings or more", "waves"):
+                    print(f"::notice::both choices of theirs: {len(other)} regions with other words, {close} of them with a range that ends within half a point of +1% or +5%: {' '.join(other)}")
+                    far = sorted(((abs(mine[k][0] - his[k][0]), k[1], mine[k][0], his[k][0]) for k in mine if k[0] == "region" and k in his), reverse=True)[:8]
+                    print("::notice::both choices of theirs, farthest regions: " + "; ".join(f"{r} {x:+.1f} here, {y:+.1f} there" for _, r, x, y in far))
         a, b = kept["their source", "waves"], kept["their source, 20 readings or more", "waves"]
         moved = sorted(((abs(a[k][0] - b[k][0]), k[1], a[k][0], b[k][0]) for k in a if k[0] == "region" and k in b), reverse=True)
         print(f"::notice::{way}, days with fewer than 20 readings: {sum(m[0] > 1 for m in moved)} regions move more than 1 point; the most: " + "; ".join(f"{r} {x:+.1f} to {y:+.1f}" for _, r, x, y in moved[:8]))

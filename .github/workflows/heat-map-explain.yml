@@ -24,5 +24,5 @@ jobs:
       - run: pip install -q numpy duckdb
       - run: |
           cp $(find ../grid -name grid.csv.gz) .
-          for f in heat-deaths-own heat-deaths; do curl -sSf -o theirs-$f.csv https://raw.githubusercontent.com/tupizz/geowatch/a2e1dd795a55e137c9c629f8ec75f5d9c78d1c59/docs/$f.csv; done
+          for f in heat-deaths-own heat-deaths; do curl -sSf -o theirs-$f.csv https://raw.githubusercontent.com/tupizz/geowatch/c52aa71407d66a9ae0ce9c1f98f57a7dba7de478/docs/$f.csv; done
           python explain.py theirs-heat-deaths-own.csv theirs-heat-deaths.csv
