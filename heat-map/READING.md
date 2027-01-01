@@ -78,4 +78,8 @@ Same sources and same family of AI model as the first count, so a mistake in eit
 
 ## Changes
 
-None.
+- January 1, 2027, before any death was opened. A second run of the same model reviewed the program on invented deaths and repeated the count with its own code; all 670 areas matched. No choice above changed. Four details of the program were not written here:
+  - any municipality code that starts with 53 counts as Brasília;
+  - station readings outside −15 to 50 °C are dropped;
+  - no number of deaths is published for any area, only if it is 100 or more, because a small number could be found by subtracting one area from another. Areas under 100 get no percentage either;
+  - INMET does not answer GitHub machines, so the stations were read on another computer with the same program.

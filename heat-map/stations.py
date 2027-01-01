@@ -2,7 +2,7 @@
 
 python stations.py [year ...]   needs points.csv, writes near.csv and stations.csv.gz (station, day, readings, °C)
 """
-import csv, gzip, io, math, os, re, sys, time, unicodedata, urllib.request, zipfile
+import csv, functools, gzip, math, os, re, shutil, sys, time, unicodedata, urllib.request, zipfile
 from collections import defaultdict
 from datetime import date, timedelta
 
@@ -27,6 +27,11 @@ def head(lines):
     return number(found["LATITUDE"]), number(found["LONGITUDE"])
 
 
+@functools.cache
+def a_date(text):
+    return date(*map(int, re.split(r"[-/]", text)))
+
+
 def days(lines, clock):
     """Readings and highest value of each local day. The maximum at hour H covers the hour before H."""
     top = next(i for i, x in enumerate(lines) if plain(x).startswith("DATA") and "HORA" in plain(x))
@@ -37,7 +42,7 @@ def days(lines, clock):
         if len(part) > at and part[at].strip():
             value = number(part[at])
             if -15 < value < 50:
-                day = date(*map(int, re.split(r"[-/]", part[0])))
+                day = a_date(part[0])
                 hour = int(part[1][:2])
                 # 00 UTC is the hour that ended at midnight UTC: step back one hour, then to the local clock
                 shift = (hour - 1 + clock) // 24
@@ -51,7 +56,9 @@ def main(years):
     for year in sorted(years, reverse=True):
         for attempt in range(5):
             try:
-                urllib.request.urlretrieve(INMET.format(year), "year.zip")
+                request = urllib.request.Request(INMET.format(year), headers={"User-Agent": "Mozilla/5.0 (Tokens4Humanity)"})
+                with urllib.request.urlopen(request, timeout=120) as page, open("year.zip", "wb") as out:
+                    shutil.copyfileobj(page, out)
                 break
             except Exception as error:
                 print(year, repr(error)[:80], flush=True)
