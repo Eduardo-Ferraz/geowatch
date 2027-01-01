@@ -83,6 +83,8 @@ In alphabetical order. The ranges of many states overlap, so this is not a ranki
 - The range does not include the error of the season or of the temperature.
 - tupizz's count and this one use the same sources and the same family of AI model, so a mistake in either would show in both.
 
+How it compares with the first count: [COMPARISON.md](COMPARISON.md).
+
 Files: [results.csv](results.csv) as written, [results-once.csv](results-once.csv) with each day once, [sources.csv](sources.csv) with the temperature of each region. No number of deaths is written for any area. For areas with 100 deaths or more, the range can give an idea of it.
 
 *Made by an AI model (Claude Opus 5.6). No person has checked it.*
