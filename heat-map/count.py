@@ -76,7 +76,7 @@ def season(dead, calm, states):
     return curve
 
 
-def prepare(dead, heat, states, reach=60, part=0.03, seasonal=True, without=None):
+def prepare(dead, heat, states, reach=60, part=0.03, seasonal=True, without=None, once=False):
     """For each region and month: deaths and usual deaths of the pairs. And what the range needs."""
     hot = np.array([hottest(t, part) for t in heat])
     near = hot.copy()
@@ -101,8 +101,12 @@ def prepare(dead, heat, states, reach=60, part=0.03, seasonal=True, without=None
     by = np.array([SERIAL == m for m in MONTHS], dtype=float)
     times = pair.astype(int)
     times[:, 1:] += pair[:, :-1]
+    pairs = pair.sum(1)
+    if once:  # each day of any pair counts one time, in its own month. From here on, one day takes the place of a pair
+        pair = times > 0
+        times, d2, u2 = pair.astype(int), dead, np.nan_to_num(usual)
     return {"O": (d2 * pair) @ by.T, "E": (u2 * pair) @ by.T, "V": (dead * times ** 2).sum(1), "once": (dead * (times > 0)).sum(1),
-            "pairs": pair.sum(1), "lost": lost, "pair": pair, "calm": calm, "usual": usual, "d2": d2, "u2": u2}
+            "pairs": pairs, "lost": lost, "pair": pair, "alone": once, "calm": calm, "usual": usual, "d2": d2, "u2": u2}
 
 
 def draws(n=2000, seed=18):
@@ -121,13 +125,15 @@ def area(p, rows, weights):
 
 
 precise = lambda a: max(a[0] - a[1], a[2] - a[0]) <= 5 and a[3] >= 100
-words = lambda a: "more deaths" if a[1] > 0 else "no clear rise" if a[2] < 5 else "cannot tell"
+words = lambda a, start=0: "more deaths" if a[1] > start else "no clear rise" if a[2] < 5 else "cannot tell"
 
 
 def same_dates(p):
     """The same dates in the other years in which both days were ordinary. It should give about zero."""
-    both = np.zeros_like(p["calm"])
-    both[:, :-1] = p["calm"][:, :-1] & p["calm"][:, 1:] & np.isfinite(p["usual"][:, :-1]) & np.isfinite(p["usual"][:, 1:])
+    both = p["calm"] & np.isfinite(p["usual"])
+    if not p["alone"]:
+        both[:, :-1] &= both[:, 1:].copy()
+        both[:, -1] = False
     seen = np.zeros((len(both), 366, 3))
     for i, row in enumerate(both):
         for k, x in enumerate((row.astype(float), p["d2"][i] * row, p["u2"][i] * row)):
@@ -137,6 +143,29 @@ def same_dates(p):
         n, a, b = seen[i, DOY[row]].T
         o, e = o + (a[n > 0] / n[n > 0]).sum(), e + (b[n > 0] / n[n > 0]).sum()
     return 100 * (o / e - 1)
+
+
+def write(file, title, counts, groups, p, names, between, belongs):
+    used, said, said1 = Counter(), Counter(), Counter()
+    with open(file, "w", encoding="utf-8", newline="") as out:
+        table = csv.writer(out)
+        table.writerow(("kind", "code", "name", "percent", "low", "high", "deaths", "hot_days", "shown_area", "shown_code", "shown_percent", "shown_low", "shown_high", "words", "words_if_above_1"))
+        for kind, v in counts.items():
+            for g, a in v.items():
+                # no number of deaths: the small ones could be found by subtracting one area from another
+                line = [kind, g, names.get(g) or between.get(g) or g, *([f"{x:.2f}" for x in a[:3]] if a[3] >= 100 else [""] * 3), "100 or more" if a[3] >= 100 else "under 100", int(p["pairs"][groups[kind][g]].sum())]
+                if kind == "region":
+                    ways = (("region", g), ("intermediate", belongs[g][0]), ("state", belongs[g][1]))
+                    best = next(((k, c) for k, c in ways if precise(counts[k][c])), None)
+                    a = counts[best[0]][best[1]] if best else None
+                    both = [words(a, start) if best else "cannot tell" for start in (0, 1)]
+                    used[best[0] if best else "none"] += 1
+                    said[both[0]] += 1
+                    said1[both[1]] += 1
+                    line += [*(best or ("none", "")), *([f"{x:.2f}" for x in a[:3]] if best else [""] * 3), *both]
+                table.writerow(line)
+    counted = lambda c: ", ".join(f"{k} {n}" for k, n in sorted(c.items()))
+    print(f"::notice::{title}, areas shown: {counted(used)}; words: {counted(said)}; words if a rise must start above 1%: {counted(said1)}")
 
 
 def main():
@@ -157,31 +186,16 @@ def main():
     if all(v >= 100 for v in left.values()):  # with one small reason, none is named
         print("left out:", left)
     w, everyone = draws(), np.arange(len(regions))
-    p = prepare(dead, heat, states)
     show = lambda a: f"{a[0]:+.2f}% ({a[1]:+.2f} to {a[2]:+.2f})"
-    print("::notice::country: " + show(area(p, everyone, w)) + f"; pairs {p['pairs'].sum()}, left out {p['lost'].sum()}; same dates when not hot {same_dates(p):+.2f}%")
     groups = {"region": {r: [i] for i, r in enumerate(regions)}, "intermediate": {g: np.flatnonzero(inter == g) for g in sorted(set(inter))},
               "state": {s: np.flatnonzero(states == s) for s in sorted(set(states))}}
-    counts = {k: {g: area(p, rows, w) for g, rows in v.items()} for k, v in groups.items()}
-    used, said = Counter(), Counter()
-    with open("results.csv", "w", encoding="utf-8", newline="") as out:
-        table = csv.writer(out)
-        table.writerow(("kind", "code", "name", "percent", "low", "high", "deaths", "hot_days", "shown_area", "shown_code", "shown_percent", "shown_low", "shown_high", "words"))
-        for kind, v in counts.items():
-            for g, a in v.items():
-                rows = groups[kind][g]
-                # no number of deaths: the small ones could be found by subtracting one area from another
-                line = [kind, g, names.get(g) or between.get(g) or g, *([f"{x:.2f}" for x in a[:3]] if a[3] >= 100 else [""] * 3), "100 or more" if a[3] >= 100 else "under 100", int(p["pairs"][rows].sum())]
-                if kind == "region":
-                    ways = (("region", g), ("intermediate", belongs[g][0]), ("state", belongs[g][1]))
-                    best = next(((k, c) for k, c in ways if precise(counts[k][c])), None)
-                    said_now = words(counts[best[0]][best[1]]) if best else "cannot tell"
-                    used[best[0] if best else "none"] += 1
-                    said[said_now] += 1
-                    line += [*best, *(f"{x:.2f}" for x in counts[best[0]][best[1]][:3]), said_now] if best else ["none", "", "", "", "", said_now]
-                table.writerow(line)
-    print("::notice::areas shown: " + ", ".join(f"{k} {n}" for k, n in used.items()) + "; words: " + ", ".join(f"{k} {n}" for k, n in said.items()))
-    tests = {"without November 2023": area(prepare(dead, heat, states, without=2023 * 12 + 10), everyone, w)}
+    for title, file, once in (("as written", "results.csv", False), ("each day once", "results-once.csv", True)):
+        p = prepare(dead, heat, states, once=once)
+        print(f"::notice::{title}, country: " + show(area(p, everyone, w)) + f"; pairs {p['pairs'].sum()}, left out {p['lost'].sum()}; same dates when not hot {same_dates(p):+.2f}%")
+        counts = {k: {g: area(p, rows, w) for g, rows in v.items()} for k, v in groups.items()}
+        write(file, title, counts, groups, p, names, between, belongs)
+    tests = {"without November 2023": area(prepare(dead, heat, states, without=2023 * 12 + 10), everyone, w),
+             "without November 2023, each day once": area(prepare(dead, heat, states, without=2023 * 12 + 10, once=True), everyone, w)}
     for title, options in (("28 days each side", {"reach": 28}), ("without the season", {"seasonal": False}), ("hottest 5%", {"part": 0.05})):
         q = prepare(dead, heat, states, **options)
         tests[title] = area(q, everyone, w)

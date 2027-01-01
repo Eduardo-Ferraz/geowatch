@@ -22,7 +22,7 @@ def invented(rise, size=None):
     return warm, r.poisson(size[:, None] * wave * growth * (1 + rise * felt)).astype(float)
 
 
-def slow(i, dead, warm, curve, reach=60):
+def slow(i, dead, warm, curve, reach=60, once=False):
     hot = [d for d in range(DAYS) if warm[i, d] >= sorted(warm[i])[-round(0.03 * DAYS)]]
     near = {d + k for d in hot for k in range(4)}
     calm = [d not in near and not c.PANDEMIC[d] for d in range(DAYS)]
@@ -34,34 +34,42 @@ def slow(i, dead, warm, curve, reach=60):
         s = curve[c.DOY]
         return np.mean(dead[i, around]) * s[d] / np.mean(s[around])
 
-    o = e = 0
+    used = []
     for d in hot:
         if d + 1 < DAYS and not c.PANDEMIC[d] and not c.PANDEMIC[d + 1] and usual(d) and usual(d + 1):
-            o, e = o + dead[i, d] + dead[i, d + 1], e + usual(d) + usual(d + 1)
-    return o, e
+            used += [d, d + 1]
+    used = set(used) if once else used
+    return sum(dead[i, d] for d in used), sum(usual(d) for d in used)
 
 
 def test_same_as_the_slow_version():
     warm, dead = invented(0.1)
-    p = c.prepare(dead, warm, states)
-    curve = c.season(dead, p["calm"], states)
-    for i in (0, 7, 30):
-        o, e = slow(i, dead, warm, curve[states[i]])
-        assert o == p["O"][i].sum() and abs(e - p["E"][i].sum()) < 1e-6
+    for once in (False, True):
+        p = c.prepare(dead, warm, states, once=once)
+        curve = c.season(dead, p["calm"], states)
+        for i in (0, 7, 30):
+            o, e = slow(i, dead, warm, curve[states[i]], once=once)
+            assert o == p["O"][i].sum() and abs(e - p["E"][i].sum()) < 1e-6
+            assert not once or p["V"][i] == o == p["once"][i]
 
 
 def test_finds_the_rise_that_was_put_in():
     w, everyone = c.draws(), np.arange(N)
     for rise in (0, 0.08):
-        found, without, same = [], [], []
+        found, without, same, single, single_same = [], [], [], [], []
         for _ in range(4):
             warm, dead = invented(rise, np.full(N, 30.0))
             p = c.prepare(dead, warm, states)
             found.append(c.area(p, everyone, w)[0])
             same.append(c.same_dates(p))
+            q = c.prepare(dead, warm, states, once=True)
+            single.append(c.area(q, everyone, w)[0])
+            single_same.append(c.same_dates(q))
             without.append(c.area(c.prepare(dead, warm, states, seasonal=False), everyone, w)[0])
         print(rise, "found", np.round(found, 2), "same dates", np.round(same, 2), "without the season", np.round(without, 2))
+        print("   each day once", np.round(single, 2), "same dates", np.round(single_same, 2))
         assert abs(np.mean(found) - 100 * rise) < 0.5 and abs(np.mean(same)) < 0.5
+        assert abs(np.mean(single) - 100 * rise) < 0.5 and abs(np.mean(single_same)) < 0.5
 
 
 def test_range_holds_the_truth_about_as_often_as_it_says():
@@ -76,6 +84,7 @@ def test_range_holds_the_truth_about_as_often_as_it_says():
 
 def test_words_and_limit():
     assert c.words((3, 0.1, 6, 200)) == "more deaths" and c.words((1, 0, 4.9, 200)) == "no clear rise"
+    assert c.words((3, 0.5, 6, 200), 1) == "cannot tell" and c.words((2, 0.5, 4, 200), 1) == "no clear rise" and c.words((3, 1.1, 6, 200), 1) == "more deaths"
     assert c.words((3, -1, 5, 200)) == "cannot tell" and c.words((-4, -6, -1, 200)) == "no clear rise"
     assert c.precise((3, -2, 8, 100)) and not c.precise((3, -2.1, 7, 100)) and not c.precise((3, 1, 5, 99))
 

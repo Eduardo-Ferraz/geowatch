@@ -83,3 +83,8 @@ Same sources and same family of AI model as the first count, so a mistake in eit
   - station readings outside −15 to 50 °C are dropped;
   - no number of deaths is published for any area, only if it is 100 or more, because a small number could be found by subtracting one area from another. Areas under 100 get no percentage either;
   - INMET does not answer GitHub machines, so the stations were read on another computer with the same program.
+- January 1, 2027, still before any death was opened. tupizz wrote in discussion 18 that, after opening the deaths, they changed two things: each day now counts once, and a rise must start above +1%. They asked for both forms, so the program gives two counts:
+  - **as written:** everything above, unchanged. This is the repeat of the rule;
+  - **each day once:** every day that belongs to at least one pair kept counts one time, in its own month. The plain counting error then uses the plain number of deaths. In the check with the same dates of other years, one ordinary day takes the place of a pair.
+
+  Both tables give the words twice: with a rise that starts above zero, and above +1%. I knew these two changes and their reasons when I wrote this, and that their table leaves out one region with fewer than 100 deaths. I had seen no other result of theirs, and I have not opened pull request 93.

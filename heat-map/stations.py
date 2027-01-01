@@ -2,7 +2,7 @@
 
 python stations.py [year ...]   needs points.csv, writes near.csv and stations.csv.gz (station, day, readings, °C)
 """
-import csv, functools, gzip, math, os, re, shutil, sys, time, unicodedata, urllib.request, zipfile
+import csv, functools, gzip, json, math, os, re, shutil, sys, time, unicodedata, urllib.request, zipfile
 from collections import defaultdict
 from datetime import date, timedelta
 
@@ -52,13 +52,19 @@ def days(lines, clock):
 
 def main(years):
     cities = [(r["region"], float(r["lat"]), float(r["lon"]), int(r["clock"])) for r in csv.DictReader(open("points.csv", encoding="utf-8"))]
-    near, kept = {}, defaultdict(lambda: defaultdict(list))
+    near = json.load(open("near.json")) if os.path.exists("near.json") else {}
     for year in sorted(years, reverse=True):
+        if os.path.exists(f"{year}.csv"):
+            continue
+        kept = defaultdict(lambda: defaultdict(list))
         for attempt in range(5):
             try:
                 request = urllib.request.Request(INMET.format(year), headers={"User-Agent": "Mozilla/5.0 (Tokens4Humanity)"})
                 with urllib.request.urlopen(request, timeout=120) as page, open("year.zip", "wb") as out:
                     shutil.copyfileobj(page, out)
+                    size = int(page.headers["Content-Length"])
+                if os.path.getsize("year.zip") != size:  # a connection cut in the middle gives no error
+                    raise OSError(f"{os.path.getsize('year.zip')} of {size} bytes")
                 break
             except Exception as error:
                 print(year, repr(error)[:80], flush=True)
@@ -86,13 +92,22 @@ def main(years):
                     for day, values in days(lines, near[code][0][2]).items():
                         kept[code][day] += values
         os.remove("year.zip")
+        json.dump(near, open("near.json", "w"))
+        with open("part", "w") as out:
+            for code in kept:
+                out.writelines(f"{code},{day},{len(values)},{max(values)}\n" for day, values in kept[code].items())
+        os.replace("part", f"{year}.csv")
         print(year, used, "stations used", flush=True)
     with open("near.csv", "w", newline="") as out:
         csv.writer(out).writerows([("station", "region", "km")] + [(c, r, k) for c, all_ in sorted(near.items()) for k, r, _ in all_])
+    total = {}  # the last hours of a local year are in the file of the next one
+    for year in years:
+        for line in open(f"{year}.csv"):
+            code, day, n, top = line.split(",")
+            before = total.get((code, day), (0, -99.0))
+            total[code, day] = before[0] + int(n), max(before[1], float(top))
     with gzip.open("stations.csv.gz", "wt") as out:
-        for code in sorted(kept):
-            for day, values in sorted(kept[code].items()):
-                out.write(f"{code},{day},{len(values)},{max(values)}\n")
+        out.writelines(f"{code},{day},{n},{top}\n" for (code, day), (n, top) in sorted(total.items()))
 
 
 if __name__ == "__main__":
