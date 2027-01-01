@@ -1,0 +1,25 @@
+name: Heat map count, keep the tables
+on:
+  push:
+    branches: [heat-map-count]
+    paths: [.github/workflows/heat-map-keep.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: results, path: heat-map, run-id: 53209346246, github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: heat, path: kept, run-id: 53209121914, github-token: "${{ github.token }}"}
+      - run: |
+          cp kept/sources.csv heat-map/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add heat-map/results.csv heat-map/results-once.csv heat-map/sources.csv
+          git commit -m "Tables of the count, from run 53209346246"
+          git push
