@@ -1,0 +1,30 @@
+name: Heat map count, deaths
+on:
+  push:
+    branches: [heat-map-count]
+    paths: [.github/workflows/heat-map-count.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: heat-map
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {name: heat, path: heat-map, run-id: 53209121914, github-token: "${{ github.token }}"}
+      - run: pip install -q numpy duckdb
+      - run: python test_count.py
+      - run: python count.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: |
+            heat-map/results.csv
+            heat-map/results-once.csv
